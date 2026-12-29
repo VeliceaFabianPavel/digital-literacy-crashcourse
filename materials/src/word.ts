@@ -5,7 +5,8 @@ import { unzipSync, zipSync, type Zippable } from 'fflate';
 const HEADING = { title: HeadingLevel.TITLE, h1: HeadingLevel.HEADING_1, h2: HeadingLevel.HEADING_2 } as const;
 const ALIGN = { left: AlignmentType.LEFT, center: AlignmentType.CENTER, right: AlignmentType.RIGHT } as const;
 const FONT = 'Calibri';
-const DATE = new Date('2027-04-09T08:00:00');
+/** The date that all practice files carry. */
+export const DATE = new Date('2027-04-09T08:00:00');
 
 const run = (r: Run): TextRun => new TextRun({ text: r.text, ...(r.b && { bold: true }), ...(r.i && { italics: true }), ...(r.u && { underline: {} }), ...(r.size && { size: r.size * 2 }) });
 
