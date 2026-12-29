@@ -153,16 +153,23 @@ export function sendToPrinter(pc: Pc, name: string, printerId: string, copies = 
   for (let i = 1; i < copies; i += 1) printer.jobs.push({ id: `${id}-${i}`, name, status: 'waiting' });
   runQueue(pc, printerId);
   if (printer.jobs.length) notify(pc, 'Printers', `${name} was not printed`, printer.online ? 'The printer needs your attention.' : 'The printer is offline.');
-  else notify(pc, 'Printers', 'Document printed', `${name} was sent to ${printer.name}.`);
 }
 
 /** Prints what is waiting. A job with an error, an empty paper tray or a printer that is off stops everything behind it. */
 export function runQueue(pc: Pc, printerId: string): void {
   const printer = pc.system.printers.find((p) => p.id === printerId);
-  while (printer?.online && printer.paper && printer.jobs[0] && printer.jobs[0].status !== 'error') {
+  if (!printer) return;
+  const names = new Set<string>();
+  while (printer.online && printer.paper && printer.jobs[0] && printer.jobs[0].status !== 'error') {
     const done = printer.jobs.shift();
-    if (done) pc.system.printed.push({ name: done.name, printer: printerId });
+    if (!done) break;
+    pc.system.printed.push({ name: done.name, printer: printerId });
+    names.add(done.name);
   }
+  if (!names.size) return;
+  // The older message says that nothing was printed, and that is not true any more.
+  for (const n of pc.notices) if (n.app === 'Printers') n.banner = false;
+  for (const name of names) notify(pc, 'Printers', 'Document printed', `${name} was sent to ${printer.name}.`);
 }
 
 export function cancelJobs(pc: Pc, printerId: string, job?: string): void {
