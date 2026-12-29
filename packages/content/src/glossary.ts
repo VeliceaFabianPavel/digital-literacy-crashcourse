@@ -9,6 +9,21 @@ export const TERMS: Record<string, Term> = {
   'recycle bin': { word: 'Recycle Bin', meaning: 'The place where deleted files wait. You can take them out again until the bin is emptied.' },
   'zip file': { word: 'Zip file', meaning: 'One file with other files packed inside. Take the files out ("extract") before you work with them.' },
   'usb stick': { word: 'USB stick', meaning: 'A small memory that you plug into a PC to carry files. Also called a USB drive or memory stick.' },
+  browser: { word: 'Browser', meaning: 'The app that shows websites. Edge, Chrome, Firefox and Safari are browsers.' },
+  address: { word: 'Address', meaning: 'The name of a page on the web, such as lumenbakery.example. The part before the first single slash says whose page it is.' },
+  tab: { word: 'Tab', meaning: 'One page inside the browser window. The names of the tabs are at the top, next to each other.' },
+  bookmark: { word: 'Bookmark', meaning: 'A page that you saved with the star. Also called a favourite. It opens with one click.' },
+  advert: { word: 'Advert', meaning: 'A text or picture that a company paid for. Also called an ad.' },
+  source: { word: 'Source', meaning: 'The place where a piece of information comes from first: the person, office or company that really knows it.' },
+  ai: { word: 'AI', meaning: 'Short for artificial intelligence: a program that learned from very many texts and can write new ones. It does not know if they are true.' },
+  cookie: { word: 'Cookie', meaning: 'A small note that a website keeps in your browser, for example to remember your language. Some cookies follow you for adverts.' },
+  notification: { word: 'Notification', meaning: 'A short message in the corner of the screen from an app or a website.' },
+  attachment: { word: 'Attachment', meaning: 'A file that you send together with an email.' },
+  cc: { word: 'Cc', meaning: 'A line for people who should know about an email but do not need to answer. Everybody sees this line. The letters stand for "carbon copy".' },
+  bcc: { word: 'Bcc', meaning: 'A line for people who get the email in secret. Nobody else sees their address. The letters stand for "blind carbon copy".' },
+  'group chat': { word: 'Group chat', meaning: 'A place where several people write short messages, and everybody in the group reads them.' },
+  mute: { word: 'Mute', meaning: 'To switch off the microphone, so that the others do not hear you. "Unmute" switches it on again.' },
+  'shared link': { word: 'Shared link', meaning: 'An address that opens a file of yours. You decide who can use it and if they can change the file.' },
 };
 
 export const termKey = (word: string): string => word.toLowerCase();

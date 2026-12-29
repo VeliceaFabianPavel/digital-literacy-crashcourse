@@ -4,7 +4,7 @@
 - [x] Phase 1: design page, workspace, company facts, content types, parity page
 - [x] Phase 2: desktop, windows, Start, File Explorer, Notepad, Settings
 - [x] Phase 3: teaching engine, day 1, first practice file with its check
-- [ ] Phase 4: browser, email, meeting, chat; days 2 and 3
+- [x] Phase 4: browser, email, meeting, chat; days 2 and 3
 - [ ] Phase 5: word processor and spreadsheet; day 4
 - [ ] Phase 6: security and AI; days 5 and 6
 - [ ] Phase 7: troubleshooting and final assessment

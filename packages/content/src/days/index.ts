@@ -1,8 +1,10 @@
 import type { Skill } from '../types.ts';
 import { DAY1 } from './day1.ts';
+import { DAY2 } from './day2.ts';
+import { DAY3 } from './day3.ts';
 import { DAYS } from './info.ts';
 
-export const SKILLS: Skill[] = [...DAY1];
+export const SKILLS: Skill[] = [...DAY1, ...DAY2, ...DAY3];
 
 export { DAYS };
 
