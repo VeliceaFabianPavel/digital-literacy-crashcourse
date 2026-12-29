@@ -23,6 +23,13 @@ export const TERMS: Record<string, Term> = {
   bcc: { word: 'Bcc', meaning: 'A line for people who get the email in secret. Nobody else sees their address. The letters stand for "blind carbon copy".' },
   'group chat': { word: 'Group chat', meaning: 'A place where several people write short messages, and everybody in the group reads them.' },
   mute: { word: 'Mute', meaning: 'To switch off the microphone, so that the others do not hear you. "Unmute" switches it on again.' },
+  style: { word: 'Style', meaning: 'A ready-made look with a name, such as Heading 1. The program then knows what this line is, and all headings look the same.' },
+  pdf: { word: 'PDF', meaning: 'A file that looks the same on every PC and on paper. Good for reading and printing, not for changing.' },
+  version: { word: 'Version', meaning: 'The state of a file at one moment. Many programs keep the older ones, so you can go back.' },
+  cell: { word: 'Cell', meaning: 'One box in a spreadsheet. Its address is the letter of the column and the number of the row, such as B2.' },
+  formula: { word: 'Formula', meaning: 'A calculation in a cell. It begins with an equal sign, such as =B2*C2, and calculates again when the numbers change.' },
+  filter: { word: 'Filter', meaning: 'It hides the rows that you do not need at the moment. Nothing is deleted.' },
+  cv: { word: 'CV', meaning: 'One or two pages about your work, school and skills. You send it when you apply for a job. Also called a resume.' },
   'shared link': { word: 'Shared link', meaning: 'An address that opens a file of yours. You decide who can use it and if they can change the file.' },
 };
 

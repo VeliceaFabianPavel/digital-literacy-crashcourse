@@ -11,7 +11,9 @@ const LINK = /\[\[(.+?)\]\]/g;
 const EMPTY_WORDS = /\b(unlock|seamless|journey|empower|dive into|amazing|effortless|game.?changer|leverage)\b/i;
 
 const plainText = z.string().min(1).refine((s) => !EMPTY_WORDS.test(s), { error: (issue) => `This text uses an empty word: "${issue.input}"` });
-const instruction = plainText.refine((s) => !s.includes('!'), { error: 'An instruction has no exclamation mark.' });
+/** The error values of a spreadsheet, such as #VALUE!, are names and not shouting. */
+const ERROR_VALUES = /#(VALUE|DIV\/0|REF|NUM|NULL)!/g;
+const instruction = plainText.refine((s) => !s.replace(ERROR_VALUES, '').includes('!'), { error: 'An instruction has no exclamation mark.' });
 const competence = z.enum(COMPETENCE_IDS as [string, ...string[]]);
 const competences = z.array(competence).min(1);
 const test = z.custom<(...args: never[]) => unknown>((f) => typeof f === 'function');
@@ -20,6 +22,7 @@ const target = z.string().min(1);
 const action = z.discriminatedUnion('do', [
   z.object({ do: z.enum(['click', 'double', 'right', 'hover']), t: target, ctrl: z.boolean().optional(), shift: z.boolean().optional() }),
   z.object({ do: z.literal('type'), t: target, text: z.string(), add: z.boolean().optional(), enter: z.boolean().optional() }),
+  z.object({ do: z.literal('write'), t: target, text: z.string().min(1) }),
   z.object({ do: z.literal('press'), keys: z.string().min(1), t: target.optional() }),
   z.object({ do: z.literal('drag'), t: target, to: target }),
   z.object({ do: z.literal('select'), t: target, text: z.string().min(1) }),

@@ -27,7 +27,7 @@ export async function readHandIn(file: File, accept: 'docx' | 'xlsx' | 'zip'): P
   };
   const bytes = new Uint8Array(await file.arrayBuffer());
   try {
-    return { name: file.name, parts: unzipSync(bytes, { filter }) };
+    return { name: file.name, bytes, parts: unzipSync(bytes, { filter }) };
   } catch (error) {
     if (error instanceof HandInError) throw error;
     throw new HandInError(t.real.broken, { cause: error });

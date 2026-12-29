@@ -1,5 +1,6 @@
 import type { RealTask } from '../types.ts';
 import { checkFolder } from './folder.ts';
+import { checkCv, checkLetter, checkOrders, ORDERS } from './office.ts';
 
 /** Work on his own PC, with files that he downloads and brings back. */
 export const REAL_TASKS: RealTask[] = [
@@ -146,6 +147,65 @@ export const REAL_TASKS: RealTask[] = [
       'If you see an old profile that you do not need, sign in there and close it, or set it to private.',
     ],
     confirm: ['I know what others find when they search for me.'],
+  },
+  {
+    id: 'real-letter',
+    day: 4,
+    title: 'Repair a letter in Word',
+    minutes: 10,
+    competences: ['3.1', '3.2'],
+    skills: ['letter'],
+    why: 'The same work as in the practice PC, now in the real Word.',
+    file: 'letter-with-mistakes.docx',
+    steps: [
+      'Download the file and open it. If Word shows a yellow bar at the top, click "Enable Editing".',
+      'Give the line "Information for new customers" the style Title.',
+      'Give "How to order", "Delivery" and "Invoices" the style Heading 1.',
+      'Make a list with points out of the three ways to order.',
+      'Correct the five spelling mistakes.',
+      'One phone number is wrong. Compare it with the first line, and correct it.',
+      'Save the file and bring it here.',
+    ],
+    check: { accept: 'docx', run: checkLetter },
+  },
+  {
+    id: 'real-orders',
+    day: 4,
+    title: 'Finish an order list in Excel',
+    minutes: 12,
+    competences: ['1.3', '3.1', '3.4'],
+    skills: ['sum', 'chart'],
+    why: 'Twelve orders, and nobody has added them up. You need two formulas and one chart.',
+    file: 'orders-april.xlsx',
+    steps: [
+      'Download the file and open it. If Excel shows a yellow bar at the top, click "Enable Editing".',
+      'In F2, calculate quantity times price with a formula. Copy it down to the last order.',
+      `In F${ORDERS.sum}, add up all the totals.`,
+      'Look at the small list on the right. It has numbers now, because its formulas use your totals.',
+      'Select H1 to I6. Click the tab Insert and choose a column chart.',
+      'Give the chart a title that says what one sees.',
+      'Save the file and bring it here.',
+    ],
+    check: { accept: 'xlsx', run: checkOrders },
+  },
+  {
+    id: 'real-cv',
+    day: 4,
+    title: 'Write your own CV',
+    minutes: 20,
+    competences: ['3.1', '3.2', '2.6'],
+    skills: ['cv', 'pdf'],
+    why: 'You keep this one. When you see a job that you like, the CV is ready.',
+    file: 'my-cv.docx',
+    steps: [
+      'Download the template and open it. The headings have their styles already.',
+      'Write your own words in every place with square brackets. Delete a line that you do not need.',
+      'Put the newest job first. For each job, write what you did, with a number if you know one.',
+      'Read it once aloud. Then look for red lines.',
+      'Save it, and bring it here. The check stays on this PC and nobody else sees your CV.',
+      'When everything is right, make a PDF: File, Export, "Create PDF/XPS". Put your name in the file name.',
+    ],
+    check: { accept: 'docx', run: checkCv },
   },
 ];
 

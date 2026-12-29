@@ -39,4 +39,15 @@ export const DAYS: Day[] = [
       { heading: 'Share a file', lines: ['Who can open it? "Only people you choose"', 'What may they do? View means read, edit means change'] },
     ],
   },
+  {
+    n: 4,
+    title: 'Documents and spreadsheets',
+    goal: 'You write a clear letter and a CV, and you let a spreadsheet calculate, sort and draw.',
+    sheet: [
+      { heading: 'Documents', lines: ['Heading: click into the line, choose the style Heading 1', 'Red line: right mouse button on the word. Names and numbers you check yourself', 'Ctrl + Enter: new page', 'File, Export, "Create PDF/XPS": a PDF for reading and printing', 'File, Info, "Version History": go back to an older text'] },
+      { heading: 'Formulas', lines: ['=B2*C2: B2 times C2', '=SUM(D2:D6): add up from D2 to D6', 'Small square at the corner of the cell, double-click: copy the formula down', 'F4: B1 becomes $B$1 and stays fixed'] },
+      { heading: 'Errors', lines: ['#VALUE!: a word where a number should be', '#DIV/0!: divided by an empty cell', '#NAME?: typing mistake in the formula', '#####: the column is too narrow'] },
+      { heading: 'Lists and charts', lines: ['Sort: click one cell in the list first', 'Filter: Ctrl + Shift + L. Rows are hidden, not deleted', 'Columns compare, a line shows time, a pie shows parts of a whole'] },
+    ],
+  },
 ];

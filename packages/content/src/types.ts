@@ -9,6 +9,8 @@ export type Action =
   | { do: 'click' | 'double' | 'right' | 'hover'; t: string; ctrl?: boolean; shift?: boolean }
   /** Types into a box. What was in the box before is replaced, unless `add` is set. On a line of a document the text goes to its end. */
   | { do: 'type'; t: string; text: string; add?: boolean; enter?: boolean }
+  /** Types where the cursor is, over the selected words, without a click. */
+  | { do: 'write'; t: string; text: string }
   /** Presses keys, written as "Ctrl+C". `t` is the thing to click first, when the keys need one. */
   | { do: 'press'; keys: string; t?: string }
   | { do: 'drag'; t: string; to: string }
@@ -91,6 +93,7 @@ export interface Skill {
 /** A file that he brings back. `parts` holds the files inside a zip, a Word or an Excel file by their path. */
 export interface HandedIn {
   name: string;
+  bytes: Uint8Array;
   parts: Record<string, Uint8Array>;
 }
 /** One thing that the check looked at, with an exact answer. */

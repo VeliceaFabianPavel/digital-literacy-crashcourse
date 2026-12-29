@@ -3,7 +3,7 @@ import { checkFolder, marker, MESSY, type MessyFile } from '../src/real/folder.t
 
 const bytes = (no: number) => new TextEncoder().encode(`something ${marker(no)} something`);
 const good = (f: MessyFile) => `Sorted/${f.shelf}/${f.rename ? `${f.rename.who} invoice ${f.rename.month}.pdf` : f.name}`;
-const hand = (path: (f: MessyFile) => string | null) => checkFolder({ name: 'x.zip', parts: Object.fromEntries(MESSY.flatMap((f) => { const p = path(f); return p ? [[p, bytes(f.no)]] : []; })) });
+const hand = (path: (f: MessyFile) => string | null) => checkFolder({ name: 'x.zip', bytes: new Uint8Array(), parts: Object.fromEntries(MESSY.flatMap((f) => { const p = path(f); return p ? [[p, bytes(f.no)]] : []; })) });
 const wrong = (points: { ok: boolean; text: string }[]) => points.filter((p) => !p.ok).map((p) => p.text);
 
 describe('the messy folder', () => {
@@ -29,6 +29,6 @@ describe('the messy folder', () => {
     expect(wrong(hand((f) => (f.name === 'scan0052.pdf' ? 'Invoices/Dalby.pdf' : good(f))))[0]).toContain('and the month');
   });
   it('recognises a zip that is not from the course', () => {
-    expect(checkFolder({ name: 'x.zip', parts: { 'a.txt': new TextEncoder().encode('hello') } })[0]?.text).toContain('none of the files');
+    expect(checkFolder({ name: 'x.zip', bytes: new Uint8Array(), parts: { 'a.txt': new TextEncoder().encode('hello') } })[0]?.text).toContain('none of the files');
   });
 });

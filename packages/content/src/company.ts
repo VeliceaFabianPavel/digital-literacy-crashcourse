@@ -40,6 +40,23 @@ export const CUSTOMERS = {
   station: { ...at('Old Station Kitchen', 'bookings', 'oldstation.example'), town: 'Eastholt', contact: 'Sofia Brandt' },
 } as const;
 
+/** Smaller customers, for lists that need many names. */
+export const SMALL_CUSTOMERS = [
+  { name: 'Mill Lane Tea Room', town: 'Eastholt' },
+  { name: 'Bridge Café', town: 'Millbrook' },
+  { name: 'The Green Oven', town: 'Port Alder' },
+  { name: 'Rowan Street Deli', town: 'Eastholt' },
+  { name: 'Sunday Pancakes', town: 'Millbrook' },
+  { name: 'Hill Farm Shop', town: 'Eastholt' },
+  { name: 'Quay Coffee', town: 'Port Alder' },
+] as const;
+
+/** People who apply for work. */
+export const APPLICANTS = {
+  lena: { name: 'Lena Marsh', address: 'lena.marsh@post.example' },
+  karim: { name: 'Karim Doyle', address: 'karim.doyle@post.example' },
+} as const;
+
 export const SUPPLIERS = {
   northmill: at('Northmill Flour Co.', 'accounts', 'northmill.example'),
   kestrel: at('Kestrel Packaging', 'invoices', 'kestrelpack.example'),
