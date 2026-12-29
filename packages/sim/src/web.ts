@@ -28,6 +28,9 @@ export type WebBlock =
   | { kind: 'button'; text: string; action: WebAction; quiet?: boolean }
   | { kind: 'form'; id: string; fields: Field[]; submit: string; next: string }
   | { kind: 'signin'; site: string; service: string; fake: boolean; next: string }
+  /** The page of an account: password, second step, passkeys and devices. It asks for the sign-in first. */
+  | { kind: 'account'; site: string; service: string }
+  | { kind: 'signup'; site: string; service: string; next: string }
   | { kind: 'alarm'; title: string; lines: string[]; phone: string };
 
 export type SiteStyle = 'plain' | 'shop' | 'news' | 'public' | 'blog' | 'forum' | 'reference' | 'service' | 'junk';

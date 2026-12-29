@@ -89,5 +89,5 @@ export function submitForm(pc: Pc, url: string, form: string, values: Record<str
 export function signInFrom(item: VaultItem | undefined, how: 'password' | 'passkey', user: string, password: string): string | null {
   if (!item) return 'There is no account with this name.';
   if (how === 'passkey') return item.passkey ? null : 'There is no passkey for this account.';
-  return item.user.toLowerCase() === user.trim().toLowerCase() && item.password === password ? null : 'The user name or the password is not correct.';
+  return item.user.toLowerCase() === user.trim().toLowerCase() && (item.own || item.password === password) ? null : 'The user name or the password is not correct.';
 }

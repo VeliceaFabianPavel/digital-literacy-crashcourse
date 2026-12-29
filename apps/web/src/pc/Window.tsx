@@ -193,8 +193,10 @@ export function WindowFrame({ w, front }: { w: Win; front: boolean }) {
   const store = usePcStore();
   const App = APPS[w.app];
   const room = roomOf(store.screen);
-  const rect = w.state === 'max' ? { x: 0, y: 0, ...room } : w.zone ? zoneRect(w.zone, room) : w.rect;
-  const full = w.state === 'max' || w.zone !== null;
+  // A web page can take the whole screen, even the taskbar. Bad websites use this to look like Windows itself.
+  const whole = w.app === 'browser' && w.data.full;
+  const rect = whole ? { x: 0, y: 0, ...store.screen } : w.state === 'max' ? { x: 0, y: 0, ...room } : w.zone ? zoneRect(w.zone, room) : w.rect;
+  const full = whole || w.state === 'max' || w.zone !== null;
 
   const resize = (x: -1 | 0 | 1, y: -1 | 0 | 1) => (event: PointerEvent) => {
     event.stopPropagation();
@@ -252,7 +254,7 @@ export function WindowFrame({ w, front }: { w: Win; front: boolean }) {
       >
         <App id={w.id} />
       </Suspense>
-      {w.state !== 'max' && EDGES.map((e) => <div key={e.name} className={css.edge} style={e.style} data-t={`edge-${e.name}`} onPointerDown={resize(e.x, e.y)} />)}
+      {w.state !== 'max' && !whole && EDGES.map((e) => <div key={e.name} className={css.edge} style={e.style} data-t={`edge-${e.name}`} onPointerDown={resize(e.x, e.y)} />)}
     </section>
   );
 }

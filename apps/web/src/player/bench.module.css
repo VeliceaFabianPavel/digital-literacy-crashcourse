@@ -37,6 +37,10 @@
 .desk h2 { font-size: 0.9375rem; }
 .desk button { display: flex; align-items: center; gap: 12px; }
 .desk svg { flex: none; }
+.phone { border: 2px solid var(--ink); border-radius: 14px; padding: 10px 14px 12px; background: var(--sheet); }
+.phone h3 { margin: 0 0 6px; font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft); }
+.phone p { margin: 2px 0 6px; font-size: 0.9375rem; }
+.phoneAnswer { display: grid; gap: 6px; }
 .ring { position: fixed; z-index: 50; pointer-events: none; border: 3px solid var(--ink); outline: 4px solid var(--yellow); border-radius: 6px; }
 .pointer { position: fixed; z-index: 60; pointer-events: none; left: 0; top: 0; width: 28px; height: 28px; will-change: translate; }
 .pointer[data-down] svg { scale: 0.82; }

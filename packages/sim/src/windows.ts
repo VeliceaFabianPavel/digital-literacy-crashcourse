@@ -40,7 +40,7 @@ function startData(app: AppId): AppData[AppId] {
     explorer: { folder: 'home', back: [], forward: [], selected: [], anchor: null, sort: { key: 'name', down: false }, view: 'details', query: '', renaming: null },
     notepad: { file: null, text: '', saved: '' },
     settings: { page: 'home', back: [] },
-    browser: { tabs: [{ id: 't1', url: HOME, back: [], forward: [], private: false }], active: 't1', panel: null, typed: null, next: 2 },
+    browser: { tabs: [{ id: 't1', url: HOME, back: [], forward: [], private: false }], active: 't1', panel: null, typed: null, next: 2, full: false },
     mail: { folder: 'inbox', open: null, query: '', compose: null, writing: false, rules: false },
     word: { file: null, doc: blankDoc, saved: blankDoc, undo: [], redo: [], sel: null, tab: 'Home', panel: null, zoom: 100 },
     sheet: { file: null, book: emptyBook(), saved: emptyBook(), undo: [], redo: [], sheet: 0, cell: 'A1', range: 'A1', editing: null, tab: 'Home', panel: null },

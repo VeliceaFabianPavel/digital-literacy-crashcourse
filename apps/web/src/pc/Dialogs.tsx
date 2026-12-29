@@ -1,6 +1,6 @@
 import { ChevronDown16Regular, Dismiss16Regular, DocumentPdf24Regular, ErrorCircle24Filled, Info24Filled, Link20Regular, Print24Regular, Warning24Filled } from '@fluentui/react-icons';
 import {
-  answerUnsaved, children, descendants, deleteForever, extract, finishSaveAs, folderSize, note, pagesOf, pathOf, print, renameTo, saveName, SCOPES, share, shareLink, sizeInKb,
+  answerUnsaved, children, createPasskey, descendants, deleteForever, extract, finishSaveAs, folderSize, note, pagesOf, pathOf, print, renameTo, saveName, SCOPES, share, shareLink, sizeInKb,
   sorted, splitName, transfer, typeName, win, windowsPath, docText, type Dialog, type FsNode, type Pc, type Scope,
 } from '@lumen/sim';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
@@ -37,6 +37,8 @@ export function Box({ title, wide, close, foot, children: content }: { title: st
             e.stopPropagation();
             shut();
           }
+          // Enter in a field does what the coloured button does, as in Windows.
+          if (e.key === 'Enter' && e.target instanceof HTMLInputElement && !e.defaultPrevented) box.current?.querySelector<HTMLButtonElement>('button[data-accent]')?.click();
         }}
       >
         <div className={css.bar}>
@@ -177,12 +179,12 @@ function SaveAs({ d }: { d: Of<'save-as'> }) {
     );
   }
   return (
-    <Box title="Save As" wide foot={<><Button t="save" accent onClick={go}>Save</Button><Button t="cancel" onClick={close}>Cancel</Button></>}>
+    <Box title="Save As" wide foot={<><Button t="save" accent data-accent="" onClick={go}>Save</Button><Button t="cancel" onClick={close}>Cancel</Button></>}>
       <Crumbs id={d.folder} />
       <FilePicker folder={d.folder} go={(folder) => change({ folder })} pick={(n) => change({ name: splitName(n.name).base })} accept={(n) => splitName(n.name).ext === splitName(name).ext} />
       <div className={css.fields}>
         <label htmlFor="save-name">File name:</label>
-        <Field id="save-name" t="save-name" value={d.name} data-focus="" onFocus={(e) => e.target.select()} onChange={(e) => change({ name: e.target.value })} onKeyDown={(e) => { if (e.key === 'Enter') go(); }} />
+        <Field id="save-name" t="save-name" value={d.name} data-focus="" onFocus={(e) => e.target.select()} onChange={(e) => change({ name: e.target.value })} />
         <span>Save as type:</span>
         {canPdf ? (
           <Select
@@ -363,6 +365,21 @@ function Run({ d }: { d: Of<'run'> }) {
   );
 }
 
+/** Windows asks for the PIN before it makes a passkey. The PIN stays in this window and is thrown away. */
+function Passkey({ d }: { d: Of<'passkey'> }) {
+  const { after, close } = useDialog();
+  const service = usePc((pc) => pc.accounts[d.site]?.service ?? d.site);
+  const [pin, setPin] = useState('');
+  return (
+    <Box title="Windows Security" foot={<><Button t="ok" accent data-accent="" disabled={pin.length < 4} onClick={after((pc) => createPasskey(pc, d.site))}>OK</Button><Button t="cancel" onClick={close}>Cancel</Button></>}>
+      <h2>Making sure it's you</h2>
+      <p>Set up your passkey to sign in to “{d.site}” ({service}).</p>
+      <p>Enter the PIN of this PC. In this exercise, any four numbers work.</p>
+      <Field t="pin" type="password" inputMode="numeric" autoComplete="off" aria-label="PIN" data-focus="" value={pin} onChange={(e) => setPin(e.target.value)} />
+    </Box>
+  );
+}
+
 function Note({ d }: { d: Of<'note'> }) {
   const { close } = useDialog();
   return (
@@ -388,6 +405,7 @@ export function DialogHost({ dialog: d }: { dialog: Dialog }) {
     case 'share': return <Share d={d} />;
     case 'sort': return <SortDialog d={d} />;
     case 'table': return <TableDialog d={d} />;
+    case 'passkey': return <Passkey d={d} />;
     case 'run': return <Run d={d} />;
   }
 }

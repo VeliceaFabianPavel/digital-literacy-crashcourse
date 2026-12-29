@@ -49,6 +49,13 @@ export function endTask(pc: Pc, id: string): void {
   }
 }
 
+/** Windows Security > Virus & threat protection. */
+export function startScan(pc: Pc): void {
+  pc.security.scanning = true;
+}
+export function finishScan(pc: Pc): void {
+  Object.assign(pc.security, { scanning: false, scanned: true });
+}
 export function removeThreat(pc: Pc): void {
   const { threat } = pc.security;
   if (threat) pc.security.threat = { ...threat, removed: true };

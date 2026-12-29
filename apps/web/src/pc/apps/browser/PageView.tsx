@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Picture } from '../../pictures.tsx';
 import { usePc, usePcStore } from '../../store.ts';
 import css from '../browser.module.css';
+import { Account, SignUp } from './Account.tsx';
 import { SignIn } from './SignIn.tsx';
 
 type Change = (change: (data: BrowserData, pc: Pc) => void) => void;
@@ -117,6 +118,8 @@ function Block({ block, tools }: { block: WebBlock; tools: Tools }) {
     }
     case 'form': return <Form block={block} tools={tools} />;
     case 'signin': return <SignIn block={block} page={tools.page} go={tools.go} />;
+    case 'account': return <Account block={block} page={tools.page} go={tools.go} />;
+    case 'signup': return <SignUp block={block} go={tools.go} />;
     case 'alarm':
       return (
         <div className={css.alarm} role="alert">

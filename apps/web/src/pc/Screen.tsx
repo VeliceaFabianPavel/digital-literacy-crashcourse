@@ -188,6 +188,7 @@ function Everything() {
   const dialog = usePc((pc) => pc.dialog);
   const brightness = usePc((pc) => pc.system.brightness);
   const night = usePc((pc) => pc.system.nightLight);
+  const whole = usePc((pc) => { const w = active(pc); return w?.app === 'browser' && w.data.full; });
   return (
     <>
       <Wall />
@@ -195,7 +196,7 @@ function Everything() {
       {windows.map((w) => <WindowFrame key={w.id} w={w} front={w.id === front} />)}
       <div className={css.snapPreview} />
       <Assist />
-      <Taskbar />
+      {!whole && <Taskbar />}
       {shell.start && <Start />}
       {shell.panel === 'quick' && <Quick />}
       {shell.panel === 'wifi' && <WifiPanel />}
@@ -258,7 +259,9 @@ export function Screen({ store, live = true, label = 'Practice PC' }: { store: P
     let alone = false;
     const mine = (event: KeyboardEvent) => {
       const at = event.target;
-      return at === document.body || (at instanceof Node && box.current?.contains(at));
+      if (!(at instanceof Element) || at === document.body || box.current?.contains(at)) return true;
+      // After a click on a button of the course, such as Check, his next shortcut is still meant for the practice PC.
+      return !at.closest('input, textarea, select, [contenteditable], dialog, [role=dialog]') && !['Enter', ' ', 'Tab'].includes(event.key);
     };
     const down = (event: KeyboardEvent) => {
       if (!mine(event) || event.defaultPrevented) return;

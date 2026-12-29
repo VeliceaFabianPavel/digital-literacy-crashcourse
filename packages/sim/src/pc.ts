@@ -1,3 +1,4 @@
+import type { Account } from './accounts.ts';
 import { emptyFs, type Fs, type FsNode, type Sort } from './fs.ts';
 import { emptyMailbox, type Compose, type Mailbox, type Person } from './mail.ts';
 import type { Doc, Span } from './doc.ts';
@@ -22,7 +23,7 @@ export interface ExplorerData {
 }
 export interface NotepadData { file: string | null; text: string; saved: string }
 export interface SettingsData { page: string; back: string[] }
-export interface BrowserData { tabs: Tab[]; active: string; panel: 'downloads' | 'history' | 'menu' | null; typed: string | null; next: number }
+export interface BrowserData { tabs: Tab[]; active: string; panel: 'downloads' | 'history' | 'menu' | null; typed: string | null; next: number; full: boolean }
 export interface MailData { folder: string; open: string | null; query: string; compose: Compose | null; writing: boolean; rules: boolean }
 export interface WordData {
   file: string | null;
@@ -54,7 +55,7 @@ export interface ChatData { channel: string; draft: string }
 export interface AssistantData { draft: string; attached: string | null }
 export interface TaskmgrData { page: 'processes' | 'startup'; selected: string | null }
 export interface SnipData { mode: 'rectangle' | 'window' | 'full'; image: Snip | null; choosing: boolean; saved: boolean }
-export interface SecurityData { page: 'home' | 'virus' | 'account' | 'browser' }
+export interface SecurityData { page: 'home' | 'virus' | 'account' | 'firewall' | 'browser' }
 export interface PasswordsData { open: string | null; adding: boolean }
 
 export interface Snip { of: string; title: string; marked: boolean }
@@ -116,6 +117,7 @@ export type Dialog =
   | { kind: 'share'; file: string; access: Access; scope: Scope; who: string; step: 'main' | 'settings' }
   | { kind: 'sort'; win: string; col: number; down: boolean }
   | { kind: 'table'; win: string; range: string }
+  | { kind: 'passkey'; site: string }
   | { kind: 'run'; file: string };
 
 export type Access = 'view' | 'edit';
@@ -183,18 +185,20 @@ export interface VaultItem {
   name: string;
   user: string;
   password: string;
-  /** The same password is used somewhere else, or it is on a list of leaked ones. */
-  weak: 'reused' | 'leaked' | null;
+  /** He typed this password himself, so it is not kept here. */
+  own?: boolean;
   passkey: boolean;
 }
 
 export interface PhoneMessage { id: string; from: string; text: string; at: string }
 export interface Phone {
-  shown: boolean;
   messages: PhoneMessage[];
   /** "Are you trying to sign in?" */
   prompt: { service: string; place: string } | null;
   answered: { service: string; approved: boolean }[];
+  /** The code that was sent last, until it is used. */
+  code: string | null;
+  sent: number;
 }
 
 export interface ChatLine { id: string; who: string; text: string; at: string; reaction?: string }
@@ -270,6 +274,8 @@ export interface Pc {
   versions: Record<string, Version[]>;
   vault: { items: VaultItem[]; nextId: number };
   phone: Phone;
+  /** Accounts at the services of the practice web, by the owner of the address. */
+  accounts: Record<string, Account>;
   chat: { channels: Channel[]; nextId: number };
   meeting: Meeting | null;
   assistant: { turns: Turn[] };
@@ -352,7 +358,8 @@ export function newPc(now: string, owner: Person, pinned: AppId[]): Pc {
     shares: {},
     versions: {},
     vault: { items: [], nextId: 1 },
-    phone: { shown: false, messages: [], prompt: null, answered: [] },
+    phone: { messages: [], prompt: null, answered: [], code: null, sent: 0 },
+    accounts: {},
     chat: { channels: [], nextId: 1 },
     meeting: null,
     assistant: { turns: [] },

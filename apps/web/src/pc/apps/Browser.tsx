@@ -76,6 +76,7 @@ export default function Browser({ id }: { id: string }) {
     else if (e.ctrlKey && key === 'tab') change((d) => { const at = d.tabs.findIndex((t) => t.id === d.active); d.active = d.tabs[(at + (e.shiftKey ? -1 : 1) + d.tabs.length) % d.tabs.length]?.id ?? d.active; });
     else if (e.altKey && key === 'arrowleft') change((d, pc) => step(pc, d, 'back'));
     else if (e.altKey && key === 'arrowright') change((d, pc) => step(pc, d, 'forward'));
+    else if (key === 'f11' || (key === 'escape' && data?.full)) change((d) => { d.full = !d.full; });
     else if (key === 'f5' || (e.ctrlKey && key === 'r')) setLoading((n) => n + 1);
     else return false;
     return true;
@@ -94,6 +95,7 @@ export default function Browser({ id }: { id: string }) {
   });
   const toggle = (panel: 'downloads' | 'history') => change((d) => { d.panel = d.panel === panel ? null : panel; });
 
+  if (data.full && page) return <div ref={scroller} className={css.scroll} data-t="page"><PageView page={page} go={go} open={open} change={change} /></div>;
   return (
     <>
       <TitleBar id={id}>

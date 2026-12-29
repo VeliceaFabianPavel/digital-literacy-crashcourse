@@ -108,7 +108,14 @@
 .choices label { font-weight: 400; }
 .fill { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 8px 12px; background: #eef3f8; border: 1px solid #9db4cb; font-size: var(--t13); }
 .fill button { min-height: 28px; padding: 2px 12px; border: 1px solid #1f4f63; background: #fff; color: #1f4f63; font: inherit; }
-.alarm { padding: 20px; background: #a4140d; color: #fff; }
+.account section { padding: 4px 0 12px; border-top: 1px solid #ccc; }
+.account table { width: 100%; }
+.textLink { padding: 0; border: 0; background: none; color: #1a3fae; font: inherit; text-decoration: underline; justify-self: start; }
+.said { padding: 8px 12px; background: #e6f2e6; border: 1px solid #6ea36e; }
+.page:has(.alarm) { display: flex; flex-direction: column; background: #a4140d; }
+.page:has(.alarm) .body { flex: 1; display: grid; place-content: center; max-width: none; text-align: center; }
+.page[data-style='junk']:has(.alarm) .body h1 { color: #fff; }
+.alarm { max-width: 620px; padding: 20px; color: #fff; }
 .alarm h2 { margin: 0 0 10px; font-size: var(--t28); }
 .alarm button { min-height: 44px; margin-right: 10px; padding: 8px 22px; border: 0; background: #ffd900; color: #1b1b1b; font: inherit; font-weight: 700; }
 .number { font-size: var(--t28); font-weight: 700; }

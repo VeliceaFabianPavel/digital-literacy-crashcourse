@@ -1,3 +1,4 @@
+export * from './accounts.ts';
 export * from './doc.ts';
 export * from './files.ts';
 export * from './fs.ts';

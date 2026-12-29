@@ -1,8 +1,9 @@
 import { Key16Regular } from '@fluentui/react-icons';
-import { navigate, note, owner, readAddress, signInFrom, winOf, type WebBlock, type WebPage } from '@lumen/sim';
+import { navigate, note, owner, readAddress, signInFrom, winOf, type Pc, type WebBlock, type WebPage } from '@lumen/sim';
 import { useState } from 'react';
 import { usePc, usePcStore } from '../../store.ts';
 import css from '../browser.module.css';
+import { CodeForm } from './CodeForm.tsx';
 
 /**
  * A sign-in form of an invented service. The password stays in this component and is compared or thrown away.
@@ -14,6 +15,7 @@ export function SignIn({ block, page, go }: { block: Extract<WebBlock, { kind: '
   const [user, setUser] = useState('');
   const [password, setPassword] = useState('');
   const [problem, setProblem] = useState<string | null>(null);
+  const [asking, setAsking] = useState(false);
   const { host } = readAddress(page.url);
   const enter = (how: 'password' | 'passkey') => {
     if (how === 'password' && (!user.trim() || !password)) {
@@ -30,18 +32,22 @@ export function SignIn({ block, page, go }: { block: Extract<WebBlock, { kind: '
       setProblem(answer);
       return;
     }
-    store.update((pc) => {
-      if (!pc.web.signedIn.includes(block.site)) pc.web.signedIn.push(block.site);
-      const w = winOf(pc, 'browser');
-      if (w) navigate(pc, w.data, block.next);
-    });
+    if (how === 'password' && store.get().accounts[block.site]?.twoStep) setAsking(true);
+    else store.update((pc) => letIn(pc, how));
   };
+  const letIn = (pc: Pc, how: 'password' | 'passkey' | 'code') => {
+    if (!pc.web.signedIn.includes(block.site)) pc.web.signedIn.push(block.site);
+    note(pc, `signed-in:${block.site}:${how}`);
+    const w = winOf(pc, 'browser');
+    if (w) navigate(pc, w.data, block.next);
+  };
+  if (asking) return <CodeForm service={block.service} button="Sign in" done={(pc) => letIn(pc, 'code')} />;
   return (
     <form className={css.form} noValidate onSubmit={(e) => { e.preventDefault(); enter('password'); }}>
       {mine && !block.fake && (
         <div className={css.fill}>
           <Key16Regular /> <span>Password manager: <b>{mine.name}</b></span>
-          {mine.password && <button type="button" data-t="fill" onClick={() => { setUser(mine.user); setPassword(mine.password); setProblem(null); }}>Fill in</button>}
+          {(mine.password || mine.own) && <button type="button" data-t="fill" onClick={() => { setUser(mine.user); setPassword(mine.password || '************'); setProblem(null); }}>Fill in</button>}
           {mine.passkey && <button type="button" data-t="use-passkey" onClick={() => enter('passkey')}>Use passkey</button>}
         </div>
       )}

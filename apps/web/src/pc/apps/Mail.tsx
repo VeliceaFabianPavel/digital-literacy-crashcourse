@@ -3,7 +3,7 @@ import {
   Folder16Regular, FolderArrowRight16Regular, Mail16Regular, MailInbox16Regular, MailInboxDismiss16Regular, MailUnread16Regular, Search16Regular, Send16Regular, ShieldError16Regular,
 } from '@fluentui/react-icons';
 import {
-  FIXED_FOLDERS, focus, folderName, inFolder, messageOf, navigate, newTab, openApp, openMessage, partText, patchMessage, putAway, reportMessage, saveAttachment, searchMail, winOf, write, type MailData, type Message, type Pc,
+  FIXED_FOLDERS, focus, folderName, inFolder, messageOf, navigate, newTab, note, openApp, openMessage, partText, patchMessage, putAway, reportMessage, saveAttachment, searchMail, winOf, write, type MailData, type Message, type Pc,
 } from '@lumen/sim';
 import { useState, type ReactNode } from 'react';
 import { dragLabel, MAIL_DROP } from '../drag.ts';
@@ -35,6 +35,10 @@ function openLink(pc: Pc, href: string, screen: { w: number; h: number }): void 
 function Reading({ message }: { message: Message }) {
   const { update, screen } = usePcStore();
   const [over, setOver] = useState<string | null>(null);
+  const look = (href: string) => {
+    setOver(href);
+    update((pc) => note(pc, `looked-at:${href}`));
+  };
   const line = (label: string, people: Message['to']) => people.length > 0 && <p>{label}: {people.map((p) => p.name).join('; ')}</p>;
   return (
     <article className={css.reading} aria-label={message.subject}>
@@ -66,9 +70,9 @@ function Reading({ message }: { message: Message }) {
               className={part.button ? css.linkButton : undefined}
               href={`#${part.href}`}
               data-t={`mail-link:${part.text}`}
-              onPointerEnter={() => setOver(part.href)}
+              onPointerEnter={() => look(part.href)}
               onPointerLeave={() => setOver(null)}
-              onFocus={() => setOver(part.href)}
+              onFocus={() => look(part.href)}
               onBlur={() => setOver(null)}
               onClick={(e) => { e.preventDefault(); update((pc) => openLink(pc, part.href, screen)); }}
             >

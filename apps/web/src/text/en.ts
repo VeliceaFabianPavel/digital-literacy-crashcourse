@@ -153,6 +153,13 @@ export const en = {
     paperFull: 'The printer has paper',
     router: 'Turn the Wi-Fi box off and on again',
     routerBusy: 'The Wi-Fi box is starting…',
+    phone: 'Your phone',
+    phoneEmpty: 'No new messages.',
+    asks: (service: string) => `${service}: are you trying to sign in?`,
+    yes: 'Yes, it is me',
+    no: 'No, it is not me',
+    allowed: 'You said yes. The sign-in went through.',
+    refused: 'You said no. The sign-in was stopped.',
   },
   demo: {
     play: 'Play',

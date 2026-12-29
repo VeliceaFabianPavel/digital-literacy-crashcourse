@@ -1,0 +1,27 @@
+.layout { flex: 1; min-height: 0; display: grid; grid-template-columns: 230px 1fr; font-size: var(--t14); }
+.layout nav { padding: 8px; overflow: auto; }
+.layout nav button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 36px; padding: 4px 10px; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; font-size: var(--t13); text-align: left; }
+.layout nav button:hover, .layout nav button[aria-current] { background: var(--w-hover); }
+.layout nav button[aria-current] { font-weight: 600; }
+.layout nav svg { flex: none; }
+.page { padding: 10px 28px 30px; overflow: auto; background: var(--w-layer); }
+.page h1 { margin: 6px 0 8px; font-size: var(--t28); font-weight: 600; }
+.page h2 { margin: 22px 0 8px; font-size: var(--t18); font-weight: 600; }
+.page p { margin: 12px 0; max-width: 560px; }
+.state { display: flex; align-items: center; gap: 8px; }
+.state svg { flex: none; color: var(--w-green); }
+.state[data-bad] svg { color: var(--w-red); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin-top: 18px; }
+.tiles button { display: grid; justify-items: start; align-content: start; gap: 6px; min-height: 124px; padding: 14px; border: 1px solid var(--w-line); border-radius: 4px; background: var(--w-card); color: inherit; font: inherit; text-align: left; }
+.tiles button:hover { background: var(--w-bg); }
+.tiles b { font-weight: 600; }
+.tiles small { color: var(--w-text-2); font-size: var(--t12); }
+.tiles svg { color: var(--w-accent); }
+.meter { width: 320px; max-width: 100%; height: 4px; margin: 10px 0; background: var(--w-line); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--w-accent); transform-origin: left; animation: scan 2.6s linear both; }
+@keyframes scan { from { transform: scaleX(0); } }
+.threat { display: grid; grid-template-columns: 1fr auto; max-width: 560px; margin: 0 0 12px; padding: 10px 14px; border: 1px solid var(--w-line); border-radius: 4px; }
+.threat small { grid-row: 2; color: var(--w-text-2); }
+.threat span { color: var(--w-red); font-weight: 600; }
+.link { padding: 0; border: 0; background: none; color: var(--w-accent); font: inherit; }
+.link:hover { text-decoration: underline; }
