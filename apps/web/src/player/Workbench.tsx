@@ -48,6 +48,9 @@ export const TooSmall = ({ children }: { children?: ReactNode }) => (
 export function Workbench({ store, mode, title, watch = false, reset, leave, clicked, children }: { store: PcStore; mode: string; title: string; watch?: boolean; reset?: () => void; leave: () => void; clicked?: (at: { x: number; y: number }) => void; children: ReactNode }) {
   const pc = useSyncExternalStore(store.subscribe, store.get);
   const [full, toggleFull] = useFullScreen();
+  useEffect(() => {
+    if (import.meta.env.MODE === 'e2e') Object.assign(window, { practicePc: store.get });
+  }, [store]);
   return (
     <div className={css.bench}>
       <header className={css.strip}>

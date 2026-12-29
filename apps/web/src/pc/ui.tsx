@@ -33,6 +33,7 @@ export function MenuList({ entries, close, className }: { entries: MenuEntry[]; 
         const { label, t = label, icon, keys, checked, off, on, sub } = entry;
         return (
           <div key={t} style={{ position: 'relative' }} onPointerEnter={() => setOpen(sub ? t : null)}>
+            {/* biome-ignore lint/a11y/useAriaPropsSupportedByRole: aria-checked is only set when the role is menuitemcheckbox */}
             <button
               type="button"
               role={checked === undefined ? 'menuitem' : 'menuitemcheckbox'}

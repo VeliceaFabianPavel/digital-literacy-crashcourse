@@ -26,7 +26,7 @@ export function StepLines({ steps, index, only = 2 }: { steps: Step[]; index: nu
 
 export const Pointer = ({ demo }: { demo: Demo }) => (
   <div ref={demo.pointer} className={css.pointer} aria-hidden="true">
-    <svg width="24" height="28" viewBox="0 0 24 28"><path d="M2 2v20l5.2-4.8 3.6 8.3 4-1.7-3.6-8.200H18z" fill="#fff" stroke="#000" strokeWidth="1.6" strokeLinejoin="round" /></svg>
+    <svg width="24" height="28" viewBox="0 0 24 28" aria-hidden="true"><path d="M2 2v20l5.2-4.8 3.6 8.3 4-1.7-3.6-8.200H18z" fill="#fff" stroke="#000" strokeWidth="1.6" strokeLinejoin="round" /></svg>
   </div>
 );
 

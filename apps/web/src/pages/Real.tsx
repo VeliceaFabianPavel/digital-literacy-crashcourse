@@ -45,6 +45,7 @@ function HandIn({ task, tries, checked }: { task: RealTask; tries: number; check
   const left = points?.filter((p) => !p.ok).length ?? 0;
   return (
     <>
+      {/* biome-ignore lint/a11y/noStaticElementInteractions: dropping a file is a second way, the file button below does the same */}
       <div
         className={css.drop}
         data-over={over ? '' : undefined}

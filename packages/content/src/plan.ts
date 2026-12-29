@@ -1,4 +1,4 @@
-import { DAYS, skillById, skillsOf } from './days/index.ts';
+import { skillById, skillsOf } from './days/index.ts';
 import { dueSkills, type CourseState, type SkillState } from './progress.ts';
 import { REAL_TASKS } from './real/index.ts';
 import type { Skill } from './types.ts';
@@ -14,6 +14,8 @@ export interface Line {
   /** Why the line is there, when it is not new work of this day. */
   note?: string;
 }
+
+export const LAST_DAY = 7;
 
 /** About ten minutes of review. The rest waits for the next day. */
 const REVIEWS_PER_DAY = 4;
@@ -55,7 +57,7 @@ export function linesOf(day: number, state: CourseState, today: string, isNow: b
     const known = state.skills[skill.id]?.known;
     lines.push({ kind: 'skill', id: skill.id, title: skill.title, minutes: skill.minutes, done: next === null, to: `/learn/${skill.id}/${next ?? 'lesson'}`, ...(known && { note: 'You showed this in the first look' }) });
   }
-  if (day === DAYS.length) lines.push({ kind: 'final', id: 'final', title: 'Final assessment: one working morning', minutes: 45, done: state.finalDone, to: '/assessment' });
+  if (day === LAST_DAY) lines.push({ kind: 'final', id: 'final', title: 'Final assessment: one working morning', minutes: 45, done: state.finalDone, to: '/assessment' });
   for (const real of REAL_TASKS) {
     const late = isNow && real.day < day && !state.real[real.id]?.done;
     if (real.day !== day && !late) continue;
@@ -67,7 +69,7 @@ export function linesOf(day: number, state: CourseState, today: string, isNow: b
 
 /** The day can end when its skills are done. Work on his own PC may move to the next day. */
 export const canEnd = (day: number, state: CourseState): boolean =>
-  skillsOf(day).every((s) => nextStep(state, s) === null) && (day < DAYS.length || state.finalDone);
+  skillsOf(day).every((s) => nextStep(state, s) === null) && (day < LAST_DAY || state.finalDone);
 
 export const doneOn = (state: CourseState, day: number): Skill[] => skillsOf(day).filter((s) => state.skills[s.id]?.alone);
 

@@ -231,7 +231,7 @@ const nameAgain: Task = {
     typeEnter('rename-box', 'Returns 2027', 'Type: Returns 2027. Then press Enter.', (pc) => has(pc, 'Documents/Returns 2027')),
   ],
   other: [go.click('task:explorer'), go.click('nav:Documents'), go.right('file:New folder'), go.click('menu:Rename'), go.typeEnter('rename-box', 'Returns 2027')],
-  wrong: { act: [go.click('task:explorer'), go.click('nav:Documents'), go.click('new'), go.click('menu:Folder'), go.typeEnter('rename-box', 'Retuns')], expect: 'called "Returns 2027"' },
+  wrong: { act: [go.click('task:explorer'), go.click('nav:Documents'), go.click('new'), go.click('menu:Folder'), go.typeEnter('rename-box', 'Retuns')], expect: 'letter by letter' },
   hints: { question: 'Folders change their name in the same way as files. Do you remember the key?', area: 'The folder is in Documents.' },
   reply: 'Good. Everything in this office has a name from now on.',
 };

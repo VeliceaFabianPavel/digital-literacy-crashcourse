@@ -1,4 +1,4 @@
-import { canEnd, dayOf, DAYS, linesOf, type Line } from '@lumen/content';
+import { canEnd, dayOf, DAYS, LAST_DAY, linesOf, type Line } from '@lumen/content';
 import { Link, useParams } from 'react-router';
 import css from '../course/course.module.css';
 import { MentorNote } from '../course/MentorNote.tsx';
@@ -34,7 +34,7 @@ export function Today() {
   const lines = linesOf(n, course, today(), isNow);
   const next = lines.findIndex((l) => !l.done && (l.kind !== 'end' || canEnd(n, course)));
   const minutes = lines.reduce((sum, l) => sum + l.minutes, 0);
-  const finished = Boolean(course.days[DAYS.length]) && params.n === undefined;
+  const finished = Boolean(course.days[LAST_DAY]) && params.n === undefined;
   return (
     <Page>
       <div className={css.sheet}>

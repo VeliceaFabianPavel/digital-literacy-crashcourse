@@ -65,7 +65,6 @@ function Assist() {
   if (!assist) return null;
   const r = zoneRect(assist.zone, roomOf(store.screen));
   return (
-    // biome-ignore lint/a11y/noStaticElementInteractions: Esc closes this too
     <div className={css.assist} style={{ left: r.x, top: r.y, width: r.w, height: r.h }} data-flyout onPointerDown={(e) => { if (e.target === e.currentTarget) store.update((pc) => { pc.shell.assist = null; }); }}>
       {windows.filter((w) => w.id !== assist.besides).sort((a, b) => b.z - a.z).map((w) => (
         <button key={w.id} type="button" data-t={`assist:${w.app}`} onClick={() => store.update((pc) => { snap(pc, w.id, assist.zone); pc.shell.assist = null; })}>

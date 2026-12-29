@@ -69,29 +69,29 @@ function useDialog() {
     update,
     close: () => update((pc) => { pc.dialog = null; }),
     /** Closes the dialog and then does something. */
-    then: (work: (pc: Pc) => void) => () => update((pc) => { pc.dialog = null; work(pc); }),
+    after: (work: (pc: Pc) => void) => () => update((pc) => { pc.dialog = null; work(pc); }),
     change: (change: Record<string, unknown>) => update((pc) => { if (pc.dialog) Object.assign(pc.dialog, change); }),
   };
 }
 
 function Clash({ d }: { d: Of<'clash'> }) {
-  const { then } = useDialog();
+  const { after } = useDialog();
   const from = usePc((pc) => pathOf(pc.fs, pc.fs.nodes[d.ids[0] ?? '']?.parent ?? '').split('/').at(-1));
   const to = usePc((pc) => pc.fs.nodes[d.dest]?.name);
   return (
     <Box title="Replace or Skip Files">
       <p>{d.cut ? 'Moving' : 'Copying'} {d.ids.length} {d.ids.length === 1 ? 'item' : 'items'} from <b>{from}</b> to <b>{to}</b></p>
       <h2>The destination already has a file named “{d.name}”</h2>
-      <button type="button" className={css.choice} data-t="replace" onClick={then((pc) => { note(pc, 'replaced-file'); transfer(pc, d.ids, d.dest, d.cut, 'replace'); })}>Replace the file in the destination</button>
-      <button type="button" className={css.choice} data-t="skip" onClick={then((pc) => { transfer(pc, d.ids, d.dest, d.cut, 'skip'); })}>Skip this file</button>
+      <button type="button" className={css.choice} data-t="replace" onClick={after((pc) => { note(pc, 'replaced-file'); transfer(pc, d.ids, d.dest, d.cut, 'replace'); })}>Replace the file in the destination</button>
+      <button type="button" className={css.choice} data-t="skip" onClick={after((pc) => { transfer(pc, d.ids, d.dest, d.cut, 'skip'); })}>Skip this file</button>
     </Box>
   );
 }
 
 function Extension({ d }: { d: Of<'extension'> }) {
-  const { then, close } = useDialog();
+  const { after, close } = useDialog();
   return (
-    <Box title="Rename" foot={<><Button t="yes" onClick={then((pc) => { note(pc, 'extension-changed'); renameTo(pc, d.id, d.name); })}>Yes</Button><Button t="no" data-focus="" onClick={close}>No</Button></>}>
+    <Box title="Rename" foot={<><Button t="yes" onClick={after((pc) => { note(pc, 'extension-changed'); renameTo(pc, d.id, d.name); })}>Yes</Button><Button t="no" data-focus="" onClick={close}>No</Button></>}>
       <Message sign="warning">
         <p>If you change a file name extension, the file might become unusable.</p>
         <p style={{ marginTop: 10 }}>Are you sure you want to change it?</p>
@@ -101,12 +101,12 @@ function Extension({ d }: { d: Of<'extension'> }) {
 }
 
 function ConfirmDelete({ d }: { d: Of<'confirm-delete'> }) {
-  const { then, close } = useDialog();
+  const { after, close } = useDialog();
   const nodes = usePc((pc) => pc.fs.nodes);
   const items = d.ids ? d.ids.flatMap((id) => nodes[id] ?? []) : Object.values(nodes).filter((n) => n.parent === 'bin');
   const one = items.length === 1 ? items[0] : undefined;
   return (
-    <Box title={one ? (one.kind === 'folder' ? 'Delete Folder' : 'Delete File') : 'Delete Multiple Items'} foot={<><Button t="yes" data-focus="" onClick={then((pc) => deleteForever(pc, d.ids))}>Yes</Button><Button t="no" onClick={close}>No</Button></>}>
+    <Box title={one ? (one.kind === 'folder' ? 'Delete Folder' : 'Delete File') : 'Delete Multiple Items'} foot={<><Button t="yes" data-focus="" onClick={after((pc) => deleteForever(pc, d.ids))}>Yes</Button><Button t="no" onClick={close}>No</Button></>}>
       <Message sign="warning">
         <p>{one ? `Are you sure you want to permanently delete this ${one.kind === 'folder' ? 'folder' : 'file'}?` : `Are you sure you want to permanently delete these ${items.length} items?`}</p>
         {one && <p style={{ marginTop: 10 }}>{one.name}<br /><small>{typeName(one)}, {shownDate(one.modified)}</small></p>}
@@ -231,9 +231,9 @@ function Print({ d }: { d: Of<'print'> }) {
     <Box title="Print" wide foot={<><Button t="print" accent data-accent="" onClick={() => update((pc) => print(pc, d.win, d.printer, d.copies))}>Print</Button><Button t="cancel" onClick={close}>Cancel</Button></>}>
       <div className={css.print}>
         <div>
-          <label>
+          <label htmlFor="print-copies">
             Copies
-            <Field t="copies" type="number" min={1} max={20} value={d.copies} onChange={(e) => change({ copies: Math.max(1, Math.min(20, Number(e.target.value) || 1)) })} />
+            <Field id="print-copies" t="copies" type="number" min={1} max={20} value={d.copies} onChange={(e) => change({ copies: Math.max(1, Math.min(20, Number(e.target.value) || 1)) })} />
           </label>
           <div style={{ display: 'grid', gap: 4, marginBottom: 10 }}>
             Printer
@@ -275,13 +275,13 @@ function Properties({ d }: { d: Of<'properties'> }) {
 }
 
 function Extract({ d }: { d: Of<'extract'> }) {
-  const { then, close } = useDialog();
+  const { after, close } = useDialog();
   const node = usePc((pc) => pc.fs.nodes[d.id]);
   const parent = usePc((pc) => windowsPath(pc.fs, node?.parent ?? 'downloads'));
   const [name, setName] = useState(d.name);
   const notPart = useNotPart();
   return (
-    <Box title="Extract Compressed (Zipped) Folders" foot={<><Button t="extract" accent onClick={then((pc) => extract(pc, d.id, name))}>Extract</Button><Button t="cancel" onClick={close}>Cancel</Button></>}>
+    <Box title="Extract Compressed (Zipped) Folders" foot={<><Button t="extract" accent onClick={after((pc) => extract(pc, d.id, name))}>Extract</Button><Button t="cancel" onClick={close}>Cancel</Button></>}>
       <h2>Select a Destination and Extract Files</h2>
       <label htmlFor="extract-to">Files will be extracted to this folder:</label>
       <span style={{ display: 'flex', gap: 8 }}>
@@ -327,7 +327,6 @@ function Share({ d }: { d: Of<'share'> }) {
         <p>Who would you like this link to work for?</p>
         <div role="radiogroup" aria-label="Who" style={{ display: 'grid', gap: 6 }}>
           {(Object.keys(SCOPES) as Scope[]).map((s) => (
-            // biome-ignore lint/a11y/useSemanticElements: a button that looks like the one in the real window
             <button key={s} type="button" role="radio" aria-checked={d.scope === s} className={css.radio} data-t={`scope:${s}`} onClick={() => change({ scope: s })}><i />{SCOPES[s]}</button>
           ))}
         </div>
@@ -350,12 +349,12 @@ function Share({ d }: { d: Of<'share'> }) {
 }
 
 function Run({ d }: { d: Of<'run'> }) {
-  const { then, close } = useDialog();
+  const { after, close } = useDialog();
   const node = usePc((pc) => pc.fs.nodes[d.file]);
   if (node?.content?.type !== 'program') return null;
   const { title, bad } = node.content;
   return (
-    <Box title="Open File - Security Warning" foot={<><Button t="run" onClick={then((pc) => { note(pc, bad ? 'ran-bad-program' : 'ran-program'); if (bad) pc.security.threat = { name: title, file: node.name, removed: false }; })}>Run</Button><Button t="cancel" data-focus="" onClick={close}>Cancel</Button></>}>
+    <Box title="Open File - Security Warning" foot={<><Button t="run" onClick={after((pc) => { note(pc, bad ? 'ran-bad-program' : 'ran-program'); if (bad) pc.security.threat = { name: title, file: node.name, removed: false }; })}>Run</Button><Button t="cancel" data-focus="" onClick={close}>Cancel</Button></>}>
       <Message sign="warning">
         <h2>The publisher could not be verified. Are you sure you want to run this software?</h2>
         <dl className={css.facts} style={{ marginTop: 12 }}><dt>Name</dt><dd>{node.name}</dd><dt>Publisher</dt><dd>Unknown Publisher</dd><dt>Type</dt><dd>Application</dd></dl>

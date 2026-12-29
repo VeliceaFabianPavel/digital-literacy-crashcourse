@@ -14,8 +14,8 @@
 .search { position: relative; width: 210px; }
 .search input { height: 32px; width: 100%; border: 1px solid var(--w-line); border-bottom-color: var(--w-line-strong); border-radius: 4px; padding: 0 30px 0 10px; font: inherit; font-size: var(--t13); background: var(--w-layer); color: var(--w-text); }
 .search button { position: absolute; right: 3px; top: 3px; width: 26px; height: 26px; border: 0; background: none; color: inherit; display: grid; place-items: center; }
-.commands { display: flex; align-items: center; gap: 2px; padding: 4px 8px; background: var(--w-card); border-bottom: 1px solid var(--w-line); flex: none; font-size: var(--t13); }
-.command { min-width: 36px; height: 32px; padding: 0 9px; display: flex; align-items: center; justify-content: center; gap: 7px; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; white-space: nowrap; }
+.commands { container-type: inline-size; min-height: 41px; display: flex; align-items: center; gap: 2px; padding: 4px 8px; background: var(--w-card); border-bottom: 1px solid var(--w-line); flex: none; font-size: var(--t13); }
+.command { min-width: 36px; height: 32px; padding: 0 9px; display: flex; align-items: center; justify-content: center; gap: 7px; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; white-space: nowrap; flex: none; }
 .command:hover:not(:disabled) { background: var(--w-hover); }
 .command:disabled { color: #a5a5a5; }
 .split { width: 1px; height: 20px; margin: 0 4px; background: var(--w-line); }
@@ -42,3 +42,6 @@
 .gauge i { display: block; height: 100%; background: #26a0da; }
 .gauge i[data-full] { background: #da2626; }
 .status { display: flex; gap: 18px; align-items: center; min-height: 24px; padding: 0 12px; background: var(--w-layer); border-top: 1px solid var(--w-line); font-size: var(--t12); flex: none; }
+@container (max-width: 960px) {
+  .commands[data-bin] .word { display: none; }
+}

@@ -8,7 +8,9 @@
       "recommended": true,
       "suspicious": { "noExplicitAny": "error", "noArrayIndexKey": "off" },
       "correctness": { "noUnusedImports": "error", "noUnusedVariables": "error" },
-      "style": { "noNonNullAssertion": "off" }
+      "style": { "noNonNullAssertion": "off", "noDescendingSpecificity": "off" },
+      "complexity": { "noImportantStyles": "off" },
+      "a11y": { "noAutofocus": "off", "useSemanticElements": "off" }
     }
   }
 }

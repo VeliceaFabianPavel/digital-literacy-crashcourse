@@ -2,9 +2,7 @@ import { dateToSerial, fail, formatGeneral, formatDate, isError, readEntry, seri
 
 /** A function argument: one value, or a block of cells. */
 export type Arg = Value | Value[][];
-export interface Lazy {
-  (): Arg;
-}
+export type Lazy = () => Arg;
 
 class Stop extends Error {
   readonly value: CellError;

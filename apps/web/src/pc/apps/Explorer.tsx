@@ -166,6 +166,7 @@ export default function Explorer({ id }: { id: string }) {
     </button>
   );
 
+  const count = zip ? zip.entries.length : items.length;
   return (
     <>
       <TitleBar id={id}>
@@ -187,7 +188,7 @@ export default function Explorer({ id }: { id: string }) {
           <button type="button" aria-label={data.query ? 'Clear the search' : 'Search'} data-t="clear-search" onClick={() => change((d) => { d.query = ''; })}>{data.query ? <Dismiss16Regular /> : <Search16Regular />}</button>
         </div>
       </div>
-      <div className={css.commands} role="toolbar" aria-label="Commands">
+      <div className={css.commands} data-bin={inBin || undefined} role="toolbar" aria-label="Commands">
         <Drop
           t="new"
           label="New"
@@ -209,8 +210,8 @@ export default function Explorer({ id }: { id: string }) {
         <button type="button" className={css.command} aria-label="Share" title="Share" data-t="share" disabled={chosen[0]?.kind !== 'file' || inBin} onClick={run((pc) => { pc.dialog = { kind: 'share', file: data.selected[0] ?? '', access: 'edit', scope: 'anyone', who: '', step: 'main' }; })}><Share16Regular /></button>
         <button type="button" className={css.command} aria-label="Delete" title="Delete (Delete)" data-t="delete" disabled={!one} onClick={run((pc) => deleteItems(pc, data.selected, false))}><Delete16Regular /></button>
         <span className={css.split} />
-        <Drop t="sort" label="Sort" className={css.command} entries={sortEntries(store, id)}><ArrowSort16Regular /> Sort <ChevronDown16Regular /></Drop>
-        <Drop t="view" label="View" className={css.command} entries={viewEntries(store, id, notPart)}><Eye16Regular /> View <ChevronDown16Regular /></Drop>
+        <Drop t="sort" label="Sort" className={css.command} entries={sortEntries(store, id)}><ArrowSort16Regular /> <span className={css.word}>Sort</span> <ChevronDown16Regular /></Drop>
+        <Drop t="view" label="View" className={css.command} entries={viewEntries(store, id, notPart)}><Eye16Regular /> <span className={css.word}>View</span> <ChevronDown16Regular /></Drop>
         {inBin && (
           <>
             <button type="button" className={css.command} data-t="empty-bin" disabled={!items.length} onClick={run((pc) => { pc.dialog = { kind: 'confirm-delete', ids: null }; })}><Delete16Regular /> Empty Recycle Bin</button>
@@ -237,7 +238,7 @@ export default function Explorer({ id }: { id: string }) {
         >
           <MoreHorizontal16Regular />
         </Drop>
-        <button type="button" className={css.command} style={{ marginLeft: 'auto' }} onClick={notPart('Details pane')}><PanelRight16Regular /> Details</button>
+        <button type="button" className={css.command} style={{ marginLeft: 'auto' }} onClick={notPart('Details pane')}><PanelRight16Regular /> <span className={css.word}>Details</span></button>
       </div>
       <div className={css.middle}>
         <nav className={css.side} aria-label="Navigation pane">
@@ -295,7 +296,7 @@ export default function Explorer({ id }: { id: string }) {
         </div>
       </div>
       <footer className={css.status}>
-        <span>{zip ? zip.entries.length : items.length} items</span>
+        <span>{count} {count === 1 ? 'item' : 'items'}</span>
         {one && <span>{chosen.length} {chosen.length === 1 ? 'item' : 'items'} selected {bytes > 0 && sizeInKb(bytes)}</span>}
       </footer>
     </>

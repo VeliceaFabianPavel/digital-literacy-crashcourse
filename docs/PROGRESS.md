@@ -1,0 +1,13 @@
+# Progress
+
+- [x] Phase 0: references read, capture script written. No pictures were available, so Microsoft Support pages are the source. The firefighter guide was found in the repository `pompieri-roman`; `reference/course-v1.html` does not exist.
+- [x] Phase 1: design page, workspace, company facts, content types, parity page
+- [x] Phase 2: desktop, windows, Start, File Explorer, Notepad, Settings
+- [x] Phase 3: teaching engine, day 1, first practice file with its check
+- [ ] Phase 4: browser, email, meeting, chat; days 2 and 3
+- [ ] Phase 5: word processor and spreadsheet; day 4
+- [ ] Phase 6: security and AI; days 5 and 6
+- [ ] Phase 7: troubleshooting and final assessment
+- [ ] Phase 8: all practice files and the mentor handbook
+- [ ] Phase 9: server, sync, mentor page, static build, deployment
+- [ ] Phase 10: full pass

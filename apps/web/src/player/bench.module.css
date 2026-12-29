@@ -11,7 +11,7 @@
 .pc[data-watch] { outline: 6px solid var(--yellow); outline-offset: -6px; z-index: 1; }
 .who { font-size: 0.875rem; color: var(--ink-soft); }
 .who b { color: var(--ink); font-size: 1rem; }
-.ask { white-space: pre-line; }
+.ask { white-space: pre-line; margin-top: 4px; }
 .lines { list-style: none; margin: 0 -16px; padding: 0; border-top: 1px solid var(--rule); }
 .lines li { display: grid; grid-template-columns: 26px 1fr; gap: 6px; padding: 7px 16px; border-bottom: 1px solid var(--rule); font-size: 0.9375rem; color: var(--ink-soft); }
 .lines li[data-now] { background: var(--yellow); color: var(--ink); padding: 14px 16px; font-size: 1.0625rem; }

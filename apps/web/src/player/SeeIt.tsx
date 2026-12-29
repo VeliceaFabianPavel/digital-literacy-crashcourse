@@ -1,6 +1,6 @@
 import type { Task } from '@lumen/content/types';
 import type { Pc } from '@lumen/sim';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { createPcStore } from '../pc/store.ts';
 import { t } from '../text/en.ts';
 import css from './bench.module.css';
@@ -12,11 +12,14 @@ import { useDemo } from './useDemo.ts';
 import { Workbench } from './Workbench.tsx';
 
 /** A demonstration of one task. `children` is what he can do next. */
-export function SeeIt({ task, day, looks, mode, leave, children }: { task: Task; day: number; looks: Pc['system'] | undefined; mode: string; leave: () => void; children: (finished: boolean) => ReactNode }) {
+export function SeeIt({ task, day, looks, mode, leave, finished, children }: { task: Task; day: number; looks: Pc['system'] | undefined; mode: string; leave: () => void; finished?: (pc: Pc) => void; children: (finished: boolean) => ReactNode }) {
   const [start] = useState(() => startOf(task, day, looks));
   const [store] = useState(() => createPcStore(start));
   const demo = useDemo(store, start, task.guide);
   const step = task.guide[demo.index];
+  useEffect(() => {
+    if (demo.finished) finished?.(store.get());
+  }, [demo.finished, finished, store]);
   return (
     <Workbench store={store} mode={mode} title={task.title} watch leave={leave}>
       <Asks from={task.from} text={task.ask} />

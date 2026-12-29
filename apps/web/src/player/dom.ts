@@ -25,8 +25,12 @@ const pointer = (el: EventTarget, type: string, at: { clientX: number; clientY: 
 const mouse = (el: Element, type: string, at: { clientX: number; clientY: number }, extra: MouseEventInit = {}) =>
   el.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true, composed: true, view: window, ...at, ...extra }));
 
+/** During a demonstration the screen cannot take the real focus, so the last thing that was clicked keeps it here. */
+let focused: HTMLElement | null = null;
+
 function focusNear(el: HTMLElement): void {
-  el.closest<HTMLElement>('input, textarea, button, [contenteditable="true"], [tabindex]')?.focus({ preventScroll: true });
+  focused = el.closest<HTMLElement>('input, textarea, button, [contenteditable="true"], [tabindex]');
+  focused?.focus({ preventScroll: true });
 }
 
 function clickOn(el: HTMLElement, extra: MouseEventInit): void {
@@ -53,7 +57,8 @@ export function setValue(el: HTMLElement, value: string): void {
 export function pressKeys(text: string, screen: HTMLElement): void {
   const { key, ...mods } = readKeys(text);
   const active = document.activeElement;
-  const el = active instanceof HTMLElement && screen.contains(active) ? active : screen;
+  const kept = focused?.isConnected && screen.contains(focused) ? focused : screen;
+  const el = active instanceof HTMLElement && screen.contains(active) ? active : kept;
   const init = { bubbles: true, cancelable: true, key, ...mods };
   const unused = el.dispatchEvent(new KeyboardEvent('keydown', init));
   if (unused && key === 'Enter') {
@@ -150,6 +155,9 @@ export async function perform(action: Action, screen: HTMLElement, desk: ParentN
     case 'drag': {
       const to = find(action.to);
       if (!to) return;
+      // The practice screen finds out what lies under the pointer, and the browser does not look inside an inert part.
+      const main = screen.closest<HTMLElement>('main[inert]');
+      if (main) main.inert = false;
       const a = middle(el);
       const b = middle(to);
       pointer(el, 'pointerdown', a);
@@ -161,6 +169,7 @@ export async function perform(action: Action, screen: HTMLElement, desk: ParentN
       }
       pointer(window, 'pointerup', b);
       show({ x: b.clientX, y: b.clientY }, false);
+      if (main) main.inert = true;
     }
   }
 }

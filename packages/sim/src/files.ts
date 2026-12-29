@@ -191,7 +191,10 @@ export function deleteForever(pc: Pc, ids: string[] | null): void {
   note(pc, 'deleted-forever');
 }
 
-export const restoreItems = (pc: Pc, ids: string[]): void => restore(pc.fs, ids);
+export function restoreItems(pc: Pc, ids: string[]): void {
+  restore(pc.fs, ids);
+  for (const w of pc.windows) if (w.app === 'explorer') w.data.selected = w.data.selected.filter((id) => !ids.includes(id));
+}
 
 export const undoFiles = (pc: Pc): string | null => undo(pc.fs);
 export const redoFiles = (pc: Pc): string | null => redo(pc.fs);

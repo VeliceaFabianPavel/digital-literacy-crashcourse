@@ -72,6 +72,7 @@ export function FileItem({ node, place, order, look, children }: { node: FsNode;
   };
 
   return (
+    // biome-ignore lint/a11y/useKeyWithClickEvents: the list that holds the files handles the arrow keys, Enter and typing
     <div
       role="option"
       aria-selected={selected}

@@ -14,7 +14,9 @@ const ARROWS: Record<string, 'Left' | 'Right' | 'Up' | 'Down'> = { ArrowLeft: 'L
 /** Copy, cut, paste, rename, delete, undo and the arrow keys for a list of files. */
 export function fileKeys(event: KeyboardEvent, store: PcStore, place: Place, items: string[], columns: number, folder: string): boolean {
   if (isTyping(event)) return false;
-  const { selected, anchor } = place === 'desktop' ? store.get().desktop : (win(store.get(), place.win)?.data as { selected: string[]; anchor: string | null });
+  const list = place === 'desktop' ? store.get().desktop : (win(store.get(), place.win)?.data as { selected: string[]; anchor: string | null } | undefined);
+  if (!list) return false;
+  const { selected, anchor } = list;
   const run = (change: (pc: Pc) => void) => {
     store.update(change);
     return true;

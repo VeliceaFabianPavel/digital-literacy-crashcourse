@@ -1,6 +1,7 @@
 node_modules/
 dist/
 dist-static/
+dist-e2e/
 reference/
 data/
 apps/web/public/materials/
