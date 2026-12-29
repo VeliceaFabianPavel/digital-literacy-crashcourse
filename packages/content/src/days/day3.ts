@@ -6,7 +6,7 @@ import type { Skill, Step, Task } from '../types.ts';
 import { chatStart, openChat, openExplorer, openFolder, openMail, putAll, today } from './shared.ts';
 
 const sent = (pc: Pc): Message[] => pc.mail.messages.filter((m) => m.folder === 'sent');
-const answersTo = (pc: Pc, id: string): Message | undefined => sent(pc).filter((m) => m.answers === id).at(-1);
+export const answersTo = (pc: Pc, id: string): Message | undefined => sent(pc).filter((m) => m.answers === id).at(-1);
 const toPerson = (m: Message | undefined, p: Person): boolean => Boolean(m?.to.some((x) => x.address === p.address));
 const everyone = (m: Message): Person[] => [...m.to, ...m.cc, ...m.bcc];
 const reads = (m: Message | undefined, p: Person): boolean => Boolean(m && everyone(m).some((x) => x.address === p.address));
@@ -623,7 +623,7 @@ const shareOf = (pc: Pc, name: string) => {
 };
 const ROTA = 'Easter rota.xlsx';
 const rota = sheetFile(sheetOf('Rota', [['Day', 'Morning', 'Afternoon'], ['Friday', 'Tomas', 'Owen'], ['Saturday', 'Ines', '']], { widths: { A: 14, B: 14, C: 14 } }));
-const shareSteps = (file: string, who: string, address: string, how: 'view' | 'edit'): Step[] => [
+export const shareSteps = (file: string, who: string, address: string, how: 'view' | 'edit'): Step[] => [
   right(`file:${file}`, 'Click the file with the right mouse button.', (pc) => pc.shell.menu !== null),
   click('menu:Share', 'Click "Share".', (pc) => pc.dialog?.kind === 'share'),
   click('link-settings', 'Read who can open the link now. Click "Link settings".', (pc) => pc.dialog?.kind === 'share' && pc.dialog.step === 'settings'),
@@ -654,7 +654,7 @@ const sharePractice: Task = {
   reply: 'I can open it. And I cannot break anything. Good.',
 };
 
-function shareGoal(pc: Pc, file: string, who: Person, access: 'view' | 'edit', said: string) {
+export function shareGoal(pc: Pc, file: string, who: Person, access: 'view' | 'edit', said: string) {
   const s = shareOf(pc, file);
   const name = who.name.split(' ')[0];
   return judge(
@@ -663,7 +663,7 @@ function shareGoal(pc: Pc, file: string, who: Person, access: 'view' | 'edit', s
     [Boolean(s?.who.some((p) => p.address === who.address)), `${name} did not get the link. Share the file again and write the address ${who.address}.`],
     [s?.scope !== 'anyone', 'Anyone who gets the link can open this file, also a stranger. Share it again and change the link settings to "Only people you choose".'],
     [s?.scope === 'people', `Everybody in the company can open it. ${name} asked for "only people you choose".`],
-    [s?.access === access, access === 'view' ? `${name} can change the file. "Can view" is enough here. One wrong key, and a price is gone.` : `${name} can only read the file and cannot write in it. Change it to "Can edit".`],
+    [s?.access === access, access === 'view' ? `${name} can change the file. "Can view" is enough here. One wrong key, and something is gone.` : `${name} can only read the file and cannot write in it. Change it to "Can edit".`],
   );
 }
 
@@ -761,7 +761,7 @@ export const DAY3: Skill[] = [
     practice: allPractice, alone: bccAlone, again: allAgain,
   },
   {
-    id: 'tidy-mail', day: 3, title: 'Keep the inbox tidy', minutes: 7, competences: ['1.3', '2.1'], can: 'put messages away and find them again',
+    id: 'tidy-mail', day: 3, title: 'Keep the inbox tidy', minutes: 7, extra: true, competences: ['1.3', '2.1'], can: 'put messages away and find them again',
     lesson: [
       {
         title: 'The inbox is for open things',

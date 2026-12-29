@@ -3,6 +3,13 @@ import type { WebPage } from '@lumen/sim';
 /** Newspapers, blogs, forums and shops: some are careful, some are old, and some want his money. */
 export const VOICES: WebPage[] = [
   {
+    url: 'vantalk.example/green-badge', title: 'Port Alder wants €120 from every van', site: 'VanTalk, a blog', style: 'junk', author: 'Rick', date: '2 February 2027', words: 'port alder green badge van vans old town cost price euro start may', snippet: 'From 1 May every van pays €120. They want us all to stop working.',
+    blocks: [
+      { kind: 'p', text: 'It is a scandal. From 1 May every van needs a green badge for the old town of Port Alder, and it costs €120. My cousin knows somebody in the town hall.' },
+      { kind: 'p', text: 'Tell all drivers. Nobody asked us.' },
+    ],
+  },
+  {
     url: 'millbrookcourier.example/kestrel', title: 'Kestrel Packaging moves to a bigger hall', site: 'Millbrook Courier', style: 'news', author: 'Dina Farrow', date: '10 April 2027', words: 'kestrel packaging closing closes moving move eastholt news', snippet: '"We are growing, not closing", says owner Paul Venn.',
     blocks: [
       { kind: 'p', text: 'Kestrel Packaging leaves its old building at Dock Road on 3 May. "We are growing, not closing", owner Paul Venn told the Courier. All 34 people keep their jobs.' },

@@ -1,6 +1,6 @@
 import { basePc } from '../src/base.ts';
 import { describe, expect, it } from 'vitest';
-import { ALL_QUESTIONS, ALL_TASKS, COMPETENCE_IDS, DAYS, LAST_DAY, REAL_TASKS, SKILLS } from '../src/index.ts';
+import { ALL_QUESTIONS, ALL_TASKS, COMPETENCE_IDS, DAYS, FINAL_TASKS, LAST_DAY, REAL_TASKS, SKILLS, startMorning } from '../src/index.ts';
 import { validateContent } from '../src/schema.ts';
 
 describe('the course content', () => {
@@ -8,12 +8,22 @@ describe('the course content', () => {
     expect(validateContent).not.toThrow();
   });
 
-  it.runIf(DAYS.length === LAST_DAY).each(COMPETENCE_IDS)('has practice on the PC for competence %s', (id) => {
+  it.each(COMPETENCE_IDS)('has practice on the PC for competence %s', (id) => {
     expect(ALL_TASKS.filter((t) => t.competences.includes(id)).map((t) => t.id)).not.toEqual([]);
   });
 
-  it.runIf(DAYS.length === LAST_DAY)('asks a question for every area', () => {
+  it('asks a question for every area', () => {
     expect(new Set(ALL_QUESTIONS.map((q) => q.competence[0]))).toEqual(new Set(['1', '2', '3', '4', '5']));
+  });
+
+  it('has seven days', () => {
+    expect(DAYS.map((d) => d.n)).toEqual(Array.from({ length: LAST_DAY }, (_, i) => i + 1));
+  });
+
+  it('has nothing done at the start of the final assessment', () => {
+    const pc = basePc(LAST_DAY);
+    startMorning(pc);
+    for (const task of FINAL_TASKS) expect(task.goal(pc), task.id).toMatchObject({ ok: false });
   });
 
   it('has work on the own PC on every day', () => {

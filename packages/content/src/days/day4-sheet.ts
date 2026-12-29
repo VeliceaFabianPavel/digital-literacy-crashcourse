@@ -266,12 +266,12 @@ const pairs = (pc: Pc, path: string, list: List): boolean => {
   const l = look(pc, path);
   return list.every(([name, n]) => rows(2, list.length + 1).some((r) => l?.value(`A${r}`) === name && l.value(`B${r}`) === n));
 };
-const chartOf = (pc: Pc, path: string) => {
+export const chartOf = (pc: Pc, path: string) => {
   const l = look(pc, path);
   const chart = l?.sheet.charts.at(-1);
   return l && chart ? { ...chart, data: chartData(l.sheet, chart.range, l.value, l.shown) } : null;
 };
-const named = (title: string | undefined, word: string): boolean => Boolean(title?.toLowerCase().includes(word));
+export const named = (title: string | undefined, word: string): boolean => Boolean(title?.toLowerCase().includes(word));
 const titleSteps = (title: string, word: string): Step[] => [
   click('chart-title', 'Click the title of the chart.'),
   typeEnter('chart-title-box', title, `Type "${title}" and press Enter.`, (pc) => named(activeSheetOf(pc)?.charts.at(-1)?.title, word)),
@@ -479,6 +479,7 @@ export const SHEET_SKILLS: Skill[] = [
     day: 4,
     title: 'A fixed cell, and what errors mean',
     minutes: 16,
+    extra: true,
     competences: ['3.1', '3.4', '5.1', '3.2'],
     can: 'use one cell for a whole list, and repair a sheet with errors',
     lesson: [

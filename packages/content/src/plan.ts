@@ -11,6 +11,8 @@ export interface Line {
   minutes: number;
   done: boolean;
   to: string;
+  /** For when he has time. */
+  extra: boolean;
   /** Why the line is there, when it is not new work of this day. */
   note?: string;
 }
@@ -42,34 +44,35 @@ export function reviewsOn(state: CourseState, today: string): { skill: string; d
   return [...did, ...due.map((skill) => ({ skill, done: false }))].slice(0, Math.max(REVIEWS_PER_DAY, did.length));
 }
 
-/** Everything on the docket of one day, in the order of work. */
+/** Everything on the docket of one day, in the order of work. What he can leave out stands after the end of the day. */
 export function linesOf(day: number, state: CourseState, today: string, isNow: boolean): Line[] {
   const lines: Line[] = [];
-  if (day === 1) lines.push({ kind: 'check', id: 'check', title: 'First look: what do you know already?', minutes: 10, done: state.checked, to: '/check' });
+  const add = (line: Omit<Line, 'extra'>, extra = false) => lines.push({ ...line, extra });
+  if (day === 1) add({ kind: 'check', id: 'check', title: 'First look: what do you know already?', minutes: 10, done: state.checked, to: '/check' });
   if (isNow) {
     for (const { skill, done } of reviewsOn(state, today)) {
       const title = skillById(skill)?.title ?? skill;
-      lines.push({ kind: 'review', id: skill, title, minutes: 2, done, to: `/review/${skill}`, note: 'Again, from an earlier day' });
+      add({ kind: 'review', id: skill, title, minutes: 2, done, to: `/review/${skill}`, note: 'Again, from an earlier day' });
     }
   }
   for (const skill of skillsOf(day)) {
     const next = nextStep(state, skill);
     const known = state.skills[skill.id]?.known;
-    lines.push({ kind: 'skill', id: skill.id, title: skill.title, minutes: skill.minutes, done: next === null, to: `/learn/${skill.id}/${next ?? 'lesson'}`, ...(known && { note: 'You showed this in the first look' }) });
+    add({ kind: 'skill', id: skill.id, title: skill.title, minutes: skill.minutes, done: next === null, to: `/learn/${skill.id}/${next ?? 'lesson'}`, ...(known && { note: 'You showed this in the first look' }) }, skill.extra);
   }
-  if (day === LAST_DAY) lines.push({ kind: 'final', id: 'final', title: 'Final assessment: one working morning', minutes: 45, done: state.finalDone, to: '/assessment' });
+  if (day === LAST_DAY) add({ kind: 'final', id: 'final', title: 'Final assessment: one working morning', minutes: 45, done: state.finalDone, to: '/assessment' });
   for (const real of REAL_TASKS) {
-    const late = isNow && real.day < day && !state.real[real.id]?.done;
+    const late = isNow && !real.extra && real.day < day && !state.real[real.id]?.done;
     if (real.day !== day && !late) continue;
-    lines.push({ kind: 'real', id: real.id, title: real.title, minutes: real.minutes, done: state.real[real.id]?.done ?? false, to: `/real/${real.id}`, note: late ? `On your own PC, from day ${real.day}` : 'On your own PC' });
+    add({ kind: 'real', id: real.id, title: real.title, minutes: real.minutes, done: state.real[real.id]?.done ?? false, to: `/real/${real.id}`, note: late ? `On your own PC, from day ${real.day}` : 'On your own PC' }, real.extra);
   }
-  lines.push({ kind: 'end', id: 'end', title: `Finish day ${day}`, minutes: 5, done: Boolean(state.days[day]), to: `/day/${day}/end` });
-  return lines;
+  add({ kind: 'end', id: 'end', title: `Finish day ${day}`, minutes: 5, done: Boolean(state.days[day]), to: `/day/${day}/end` });
+  return [...lines.filter((l) => !l.extra), ...lines.filter((l) => l.extra)];
 }
 
-/** The day can end when its skills are done. Work on his own PC may move to the next day. */
+/** The day can end when its skills are done, without the extra ones. Work on his own PC may move to the next day. */
 export const canEnd = (day: number, state: CourseState): boolean =>
-  skillsOf(day).every((s) => nextStep(state, s) === null) && (day < LAST_DAY || state.finalDone);
+  skillsOf(day).every((s) => s.extra || nextStep(state, s) === null) && (day < LAST_DAY || state.finalDone);
 
 export const doneOn = (state: CourseState, day: number): Skill[] => skillsOf(day).filter((s) => state.skills[s.id]?.alone);
 

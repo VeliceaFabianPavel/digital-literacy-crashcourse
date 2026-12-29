@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bestTime, canEnd, currentDay, dueSkills, fold, linesOf, nextStep, reviewsOn, skillById, skillsOf, type CourseEvent, type TaskMode } from '../src/index.ts';
+import { bestTime, canEnd, currentDay, dueSkills, fold, LAST_DAY, linesOf, nextStep, reviewsOn, skillById, skillsOf, type CourseEvent, type TaskMode } from '../src/index.ts';
 
 let no = 0;
 const id = () => {
@@ -71,6 +71,22 @@ describe('the plan of a day', () => {
     const state = fold([...known, { id: id(), at: '2027-04-12T18:00:00Z', kind: 'day', day: 1 }]);
     expect(canEnd(1, state)).toBe(true);
     expect(linesOf(2, state, '2027-04-13', true).some((l) => l.id === 'real-folder' && l.note?.includes('day 1'))).toBe(true);
+  });
+
+  it('puts what he can leave out after the end of the day, and the day ends without it', () => {
+    const core = skillsOf(4).filter((s) => !s.extra).map((s) => did(`${s.id}.alone`, 'check', '2027-04-15'));
+    const state = fold(core);
+    const lines = linesOf(4, state, '2027-04-15', true);
+    expect(canEnd(4, state)).toBe(true);
+    expect(lines.slice(lines.findIndex((l) => l.kind === 'end') + 1).every((l) => l.extra)).toBe(true);
+    expect(linesOf(5, state, '2027-04-16', true).some((l) => l.id === 'real-orders')).toBe(false);
+  });
+
+  it('keeps the core of a day near one hour', () => {
+    for (let day = 1; day < LAST_DAY; day += 1) {
+      const minutes = linesOf(day, fold([]), '2027-04-12', false).filter((l) => !l.extra).reduce((n, l) => n + l.minutes, 0);
+      expect(minutes, `day ${day}`).toBeLessThanOrEqual(day === 4 ? 90 : 75);
+    }
   });
 
   it('compares him only with his own best time without help', () => {

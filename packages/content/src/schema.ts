@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { COMPETENCE_IDS } from './competences.ts';
 import { DAYS, SKILLS } from './days/index.ts';
+import { FINAL } from './final.ts';
 import { TERMS, termKey } from './glossary.ts';
 import { REAL_TASKS } from './real/index.ts';
 
@@ -31,7 +32,7 @@ const action = z.discriminatedUnion('do', [
 ]);
 
 const task = z.object({
-  id: z.string().regex(/^[a-z-]+\.(practice|alone|again|final)$/),
+  id: z.string().regex(/^[a-z-]+\.(practice|alone|again)$/),
   title: plainText,
   minutes: z.number().positive(),
   competences,
@@ -90,14 +91,31 @@ const real = z.object({
 
 const day = z.object({ n: z.number().int(), title: instruction, goal: instruction, sheet: z.array(z.object({ heading: instruction, lines: z.array(instruction).min(1) })) });
 
-const course = z.object({ days: z.array(day), skills: z.array(skill), real: z.array(real) }).superRefine((c, ctx) => {
-  const ids = [...c.skills.flatMap((s) => [s.id, s.practice.id, s.alone.id, s.again.id, ...s.questions.map((q) => q.id)]), ...c.real.map((r) => r.id)];
+const request = z.object({
+  id: z.string().min(1),
+  title: plainText,
+  from: z.enum(['ines', 'tomas', 'priya', 'owen', 'ruth']),
+  ask: plainText,
+  start: test,
+  tasks: z.array(z.object({
+    id: z.string().regex(/^[a-z-]+\.final$/),
+    title: instruction,
+    competences,
+    skills: z.array(z.enum(SKILLS.map((s) => s.id) as [string, ...string[]])).min(1),
+    goal: test,
+    way: z.array(action).min(1),
+    wrong: z.object({ act: z.array(action), expect: z.string().min(1) }),
+  })).min(1),
+});
+
+const course = z.object({ days: z.array(day), skills: z.array(skill), real: z.array(real), final: z.array(request) }).superRefine((c, ctx) => {
+  const ids = [...c.skills.flatMap((s) => [s.id, s.practice.id, s.alone.id, s.again.id, ...s.questions.map((q) => q.id)]), ...c.real.map((r) => r.id), ...c.final.flatMap((r) => r.tasks.map((x) => x.id))];
   for (const id of ids.filter((x, i) => ids.indexOf(x) !== i)) ctx.addIssue({ code: 'custom', message: `The id ${id} is used twice.` });
   for (const s of c.skills) if (![s.practice, s.alone, s.again].every((x) => x.id.startsWith(`${s.id}.`))) ctx.addIssue({ code: 'custom', message: `The tasks of ${s.id} must start with its id.` });
 });
 
 /** Runs before every build. A mistake in the lessons stops the build with a sentence that says where. */
 export function validateContent(): void {
-  const result = course.safeParse({ days: DAYS, skills: SKILLS, real: REAL_TASKS });
+  const result = course.safeParse({ days: DAYS, skills: SKILLS, real: REAL_TASKS, final: FINAL });
   if (!result.success) throw new Error(`The course content has mistakes:\n${z.prettifyError(result.error)}`);
 }

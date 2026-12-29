@@ -532,7 +532,7 @@ export const REPAIR_SKILLS: Skill[] = [
     practice: mistakePractice, alone: mistakeAlone, again: mistakeAgain,
   },
   {
-    id: 'keep-safe', day: 5, title: 'Small habits that keep the PC safe', minutes: 10, competences: ['4.1', '4.2'], can: 'keep Windows up to date and decide what each app may use',
+    id: 'keep-safe', day: 5, title: 'Small habits that keep the PC safe', minutes: 10, extra: true, competences: ['4.1', '4.2'], can: 'keep Windows up to date and decide what each app may use',
     lesson: [
       {
         title: 'Update, lock, look',

@@ -25,7 +25,7 @@ function headingProblem(doc: Doc | undefined, names: string[]): string | null {
   const missing = names.find((n) => styleOf(doc, n) !== 'h1');
   return missing ? `"${missing}" is not a heading yet. Click into the line and choose the style Heading 1.` : null;
 }
-const typoProblem = (doc: Doc | undefined): string | null => {
+export const typoProblem = (doc: Doc | undefined): string | null => {
   const first = doc && typos(doc)[0];
   return first ? `There is still a spelling mistake: "${first.word}". The red line under a word shows it.` : null;
 };
@@ -35,7 +35,7 @@ const exportPdf = (path: string): Step[] => [
   click('create-pdf', 'Click "Create PDF/XPS".', (pc) => pc.dialog?.kind === 'save-as'),
   click('save', 'Look at the name and the folder. Click Save.', (pc) => Boolean(at(pc, path))),
 ];
-const pdfRoute = [go.press('F12'), go.click('save-type'), go.click('menu:PDF (*.pdf)'), go.click('save')];
+export const pdfRoute = [go.press('F12'), go.click('save-type'), go.click('menu:PDF (*.pdf)'), go.click('save')];
 
 /* 1. A letter that looks right */
 
@@ -594,6 +594,7 @@ export const CV_SKILL: Skill = {
   day: 4,
   title: 'A CV that helps you',
   minutes: 18,
+  extra: true,
   competences: ['3.1', '3.2', '2.6'],
   can: 'make a CV that is clear, correct and not too private',
   lesson: [

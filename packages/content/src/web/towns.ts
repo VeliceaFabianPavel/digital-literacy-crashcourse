@@ -64,8 +64,16 @@ export const TOWNS: WebPage[] = [
   },
   { url: `${MILLBROOK}/have-your-say/thanks`, title: 'Your answer is on the list', site: TOWN, style: 'public', blocks: [{ kind: 'p', text: 'The council reads all answers before 12 May. You find the decision on this page.' }] },
   {
+    url: 'portalder.example/van-badge', title: 'Green badge for vans in the old town', site: 'Town of Port Alder', style: 'public', date: '14 April 2027', words: 'port alder green badge van vans old town cost price euro start june may rule', snippet: 'What the badge costs, who needs it, and when it starts.',
+    blocks: [
+      { kind: 'p', text: 'From 1 June 2027, vans need a green badge to drive into the old town. The first plan was 1 May. The council moved the date on 13 April.' },
+      { kind: 'table', rows: [['Badge', 'Price for one year'], ['Van up to 3.5 tonnes', '€35'], ['Bigger van', '€120']] },
+      { kind: 'p', text: 'Delivery vans of shops and suppliers are usually lighter than 3.5 tonnes. The weight is in the papers of the van.' },
+    ],
+  },
+  {
     url: 'portalder.example', title: 'Port Alder', site: 'Town of Port Alder', style: 'public', words: 'port alder town harbour', snippet: 'News and services of the town.',
-    blocks: [{ kind: 'links', items: [{ text: 'Harbour bridge', url: 'portalder.example/bridge' }, { text: 'Spring market 2027', url: 'portalder.example/market' }] }],
+    blocks: [{ kind: 'links', items: [{ text: 'Green badge for vans', url: 'portalder.example/van-badge' }, { text: 'Harbour bridge', url: 'portalder.example/bridge' }, { text: 'Spring market 2027', url: 'portalder.example/market' }] }],
   },
   {
     url: 'portalder.example/bridge', title: 'Harbour bridge is open again', site: 'Town of Port Alder', style: 'public', date: '11 April 2027', words: 'port alder harbour bridge open closed road repair', snippet: 'Since 9 April cars and vans can cross the bridge again.',

@@ -59,6 +59,29 @@ export interface Task {
   keep?: string;
 }
 
+/** One result that the final assessment looks at. Nobody helps him with it, and he reads the verdict only at the end. */
+export interface FinalTask {
+  id: string;
+  title: string;
+  competences: string[];
+  /** What he should repeat when this did not work. */
+  skills: string[];
+  goal: (pc: Pc) => Verdict;
+  /** One correct way, played by the tests. */
+  way: Action[];
+  wrong: { act: Action[]; expect: string };
+}
+
+/** A request on the morning of the assessment. The three emails are one request with three results. */
+export interface FinalRequest {
+  id: string;
+  title: string;
+  from: Colleague;
+  ask: string;
+  start: (pc: Pc) => void;
+  tasks: FinalTask[];
+}
+
 export interface Question {
   id: string;
   competence: string;
@@ -78,6 +101,8 @@ export interface Skill {
   day: number;
   title: string;
   minutes: number;
+  /** For when he has time. The day can end without it. */
+  extra?: true;
   competences: string[];
   /** "This morning you could not do this. Now you can": the end of that sentence. */
   can: string;
@@ -108,6 +133,7 @@ export interface RealTask {
   day: number;
   title: string;
   minutes: number;
+  extra?: true;
   competences: string[];
   skills: string[];
   why: string;

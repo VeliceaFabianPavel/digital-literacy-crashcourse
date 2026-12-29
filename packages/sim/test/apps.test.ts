@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
-  acceptPerson, activeTab, answerPermission, answerUnsaved, applyRules, askSaveAs, checkMessage, checkUpdates, children, cleanStorage, closeTab, commitRename, createFile, createFolder, deleteItems, deliver, endTask, find, finishSaveAs, fromAddressBar,
+  acceptPerson, activeTab, answerPermission, answerUnsaved, applyRules, askRestart, askSaveAs, checkMessage, checkUpdates, children, cleanStorage, closeTab, commitRename, createFile, createFolder, deleteItems, deliver, endTask, find, finishSaveAs, fromAddressBar,
   installUpdates, joinMeeting, leaveMeeting, navigate, newPc, newTab, OFFICE_PRINTER, openApp, openChannel, openMessage, paste, presentWindow, print, putAway, queryOf, readRecipients, reportMessage, requestClose, restartPc, restoreItems, saidIn, save, say,
-  searchMail, searchStart, sendToPrinter, shareableWindows, signInFrom, startMessage, step, submitForm, suggest, toClipboard, transfer, trySend, updatesReady, winOf, write, type Pc,
+  searchMail, searchStart, sendToPrinter, shareableWindows, signInFrom, snipText, startMessage, step, submitForm, suggest, takeSnip, toClipboard, transfer, trySend, updatesReady, winOf, write, type Pc,
 } from '../src/index.ts';
 
 const me = { name: 'Office', address: 'office@lumenbakery.example' };
@@ -288,5 +288,57 @@ describe('system', () => {
     expect(searchStart(pc, 'print')[0]).toMatchObject({ kind: 'setting', page: 'printers' });
     expect(searchStart(pc, 'phone list')[0]).toMatchObject({ kind: 'file' });
     expect(searchStart(pc, 'screenshot')[0]).toMatchObject({ kind: 'app', app: 'snip' });
+  });
+
+  it('asks before a restart that would lose work', () => {
+    openApp(pc, 'notepad');
+    askRestart(pc);
+    expect(pc.shell.locked).toBe(true);
+    pc.shell.locked = false;
+    openApp(pc, 'notepad', { text: 'Not saved', saved: '' });
+    askRestart(pc);
+    expect(pc.dialog?.kind).toBe('restart');
+    expect(pc.facts).not.toContain('lost-work');
+    restartPc(pc);
+    expect(pc.facts).toContain('lost-work');
+  });
+
+  it('brings back after a restart what starts together with Windows', () => {
+    pc.system.load.push({ id: 'deals', name: 'Deal Finder Helper', cpu: 70, memory: 600 });
+    restartPc(pc);
+    expect(pc.system.load).toHaveLength(1);
+    for (const s of pc.system.startup) s.on = false;
+    restartPc(pc);
+    expect(pc.system.load).toEqual([]);
+  });
+
+  it('makes the printer that was used last the default, until he switches this off', () => {
+    openApp(pc, 'notepad');
+    pc.system.defaultPrinter = 'pdf';
+    print(pc, winOf(pc, 'notepad')?.id ?? '', OFFICE_PRINTER, 1);
+    expect(pc.system.defaultPrinter).toBe(OFFICE_PRINTER);
+    pc.system.manageDefault = false;
+    print(pc, winOf(pc, 'notepad')?.id ?? '', 'pdf', 1);
+    expect(pc.system.defaultPrinter).toBe(OFFICE_PRINTER);
+  });
+
+  it('keeps a message back while there is no internet', () => {
+    pc.chat.channels = [{ id: 'all', name: 'Everyone', people: [], unread: false, lines: [] }];
+    pc.system.airplane = true;
+    expect(say(pc, 'all', 'Hello')).toBe(false);
+    pc.system.airplane = false;
+    expect(say(pc, 'all', 'Hello')).toBe(true);
+    expect(saidIn(pc, 'Everyone')).toEqual(['Hello']);
+  });
+
+  it('saves a screenshot as a file and copies it', () => {
+    openApp(pc, 'snip');
+    const snip = { title: 'Message', w: 200, h: 100, items: [{ x: 8, y: 20, size: 14, text: 'Error 4071' }] };
+    takeSnip(pc, snip);
+    takeSnip(pc, snip);
+    const files = children(pc.fs, find(pc.fs, 'Pictures/Screenshots')?.id ?? '');
+    expect(files.map((f) => f.name).sort()).toEqual(['Screenshot 2027-04-12 0900 (1).png', 'Screenshot 2027-04-12 0900.png']);
+    expect(files[0]?.content?.type === 'image' && snipText(files[0].content.image)).toBe('Error 4071');
+    expect(pc.clipboard?.kind).toBe('snip');
   });
 });

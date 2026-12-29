@@ -347,7 +347,7 @@ export const OFFICE_SKILLS: Skill[] = [
     practice: licencePractice, alone: licenceAlone, again: licenceAgain,
   },
   {
-    id: 'mail-rule', day: 6, title: 'Let Mail sort for you', minutes: 11, competences: ['3.4', '1.3'], can: 'write a rule that sorts your email, and find a rule that goes wrong',
+    id: 'mail-rule', day: 6, title: 'Let Mail sort for you', minutes: 11, extra: true, competences: ['3.4', '1.3'], can: 'write a rule that sorts your email, and find a rule that goes wrong',
     lesson: [
       {
         title: 'When this, then that',

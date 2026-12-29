@@ -285,7 +285,7 @@ export const FRAUD_SKILLS: Skill[] = [
     practice: phishingPractice, alone: phishingAlone, again: phishingAgain,
   },
   {
-    id: 'scam-screen', day: 5, title: 'Red screens and false bosses', minutes: 12, competences: ['4.1', '5.1', '2.1'], can: 'stay calm when a page or a message wants to scare you',
+    id: 'scam-screen', day: 5, title: 'Red screens and false bosses', minutes: 12, extra: true, competences: ['4.1', '5.1', '2.1'], can: 'stay calm when a page or a message wants to scare you',
     lesson: [
       {
         title: 'A page can shout, but it cannot see your PC',

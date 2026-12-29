@@ -212,7 +212,7 @@ export const MISSPELLINGS: Record<string, string> = {
   wenesday: 'Wednesday', wensday: 'Wednesday', writting: 'writing', custumer: 'customer',
   custumers: 'customers', orderd: 'ordered', shedule: 'schedule', schedual: 'schedule', managment: 'management',
   excelent: 'excellent', availible: 'available', avaliable: 'available', confrim: 'confirm',
-  discription: 'description', greatful: 'grateful', informations: 'information', oportunity: 'opportunity',
+  discription: 'description', greatful: 'grateful', erlier: 'earlier', informations: 'information', oportunity: 'opportunity',
   packege: 'package', packeges: 'packages', regrads: 'regards', reguards: 'regards', somthing: 'something',
   thankyou: 'thank you', warehosue: 'warehouse', warehouze: 'warehouse',
 };
