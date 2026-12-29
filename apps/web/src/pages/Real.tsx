@@ -1,10 +1,12 @@
-import { realById, type Point, type RealTask } from '@lumen/content';
+import { realById, type HandedIn, type Point, type RealTask } from '@lumen/content';
 import { useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router';
+import { useAccount } from '../course/account.ts';
 import css from '../course/course.module.css';
 import { putThing } from '../course/db.ts';
 import { record, useCourse } from '../course/store.ts';
 import { DoneBox, Head, Page } from '../course/ui.tsx';
+import { api, ApiError, OfflineError } from '../lib/api.ts';
 import { HandInError, readHandIn } from '../lib/handin.ts';
 import { play } from '../lib/sound.ts';
 import { Tick } from '../player/parts.tsx';
@@ -22,27 +24,53 @@ export const Points = ({ points }: { points: Point[] }) => (
   </ul>
 );
 
+/** Sends a file only after this click. */
+function Send({ task, file }: { task: string; file: HandedIn }) {
+  const [said, setSaid] = useState<string | null>(null);
+  const send = async () => {
+    try {
+      await api('POST', `files?task=${task}&name=${encodeURIComponent(file.name)}`, file.bytes as Uint8Array<ArrayBuffer>);
+      setSaid(t.real.sent);
+    } catch (error) {
+      if (error instanceof OfflineError) setSaid(t.real.notSent);
+      else if (error instanceof ApiError) setSaid(t.real.signedOut);
+      else throw error;
+    }
+  };
+  return (
+    <div className={css.actions}>
+      {said !== t.real.sent && <button type="button" className={css.other} onClick={() => void send()}>{t.real.send}</button>}
+      <span role="status">{said}</span>
+    </div>
+  );
+}
+
 function HandIn({ task, tries, checked }: { task: RealTask; tries: number; checked: (ok: boolean) => void }) {
   const [points, setPoints] = useState<Point[] | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [over, setOver] = useState(false);
+  const [file, setFile] = useState<HandedIn | null>(null);
+  const { account } = useAccount();
+  const canSend = account?.role === 'learner';
   const { check } = task;
   if (!check) return null;
-  const take = async (file: File | undefined) => {
-    if (!file) return;
+  const take = async (picked: File | undefined) => {
+    if (!picked) return;
     setProblem(null);
     try {
-      const handed = await readHandIn(file, check.accept);
+      const handed = await readHandIn(picked, check.accept);
       const found = check.run(handed);
       const ok = found.every((p) => p.ok);
       // His best file goes into the folder that he downloads at the end. It stays in this browser.
       if (ok) await putThing(`handed:${task.id}`, handed.bytes);
       setPoints(found);
+      setFile(handed);
       play(ok ? 'done' : 'look');
       checked(ok);
     } catch (error) {
       if (!(error instanceof HandInError)) throw error;
       setPoints(null);
+      setFile(null);
       setProblem(error.message);
     }
   };
@@ -59,7 +87,7 @@ function HandIn({ task, tries, checked }: { task: RealTask; tries: number; check
       >
         <label htmlFor="hand-in"><b>{t.real.drop}</b></label>
         <input id="hand-in" type="file" accept={`.${check.accept}`} onChange={(e) => { void take(e.target.files?.[0]); e.target.value = ''; }} />
-        <p className={`${css.small} ${css.soft}`}>{t.real.stays}</p>
+        <p className={`${css.small} ${css.soft}`}>{canSend ? t.real.staysOr : t.real.stays}</p>
       </div>
       <div role="status">
         {problem && <p className={css.meaning}>{problem}</p>}
@@ -71,6 +99,7 @@ function HandIn({ task, tries, checked }: { task: RealTask; tries: number; check
           </>
         )}
       </div>
+      {canSend && file && <Send key={`${file.name}${tries}`} task={task.id} file={file} />}
       {left > 0 && tries > 1 && <button type="button" className={css.link} onClick={() => checked(true)}>{t.real.finishAnyway}</button>}
     </>
   );

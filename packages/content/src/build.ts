@@ -52,7 +52,7 @@ export const invoiceDoc = ({ no, from, to = COMPANY.name, date, lines, due }: In
     para(due ? `Please pay by ${shortDate(due)}.` : 'Please pay within 30 days.'),
   ]);
 
-type Entry = string | number | Partial<Cell>;
+export type Entry = string | number | Partial<Cell>;
 
 /** A worksheet from rows of plain values. The first row is bold when `header` is on. */
 export function sheetOf(name: string, rows: Entry[][], { header = true, widths = {}, currency = [] }: { header?: boolean; widths?: Record<string, number>; currency?: string[] } = {}): Sheet {

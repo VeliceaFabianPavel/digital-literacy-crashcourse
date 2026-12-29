@@ -44,6 +44,9 @@ export function reviewsOn(state: CourseState, today: string): { skill: string; d
   return [...did, ...due.map((skill) => ({ skill, done: false }))].slice(0, Math.max(REVIEWS_PER_DAY, did.length));
 }
 
+/** Work on his own PC that he did not do moves to the next day. Only this many tasks at once, so that a day stays a day. */
+const LATE_AT_ONCE = 2;
+
 /** Everything on the docket of one day, in the order of work. What he can leave out stands after the end of the day. */
 export function linesOf(day: number, state: CourseState, today: string, isNow: boolean): Line[] {
   const lines: Line[] = [];
@@ -61,10 +64,9 @@ export function linesOf(day: number, state: CourseState, today: string, isNow: b
     add({ kind: 'skill', id: skill.id, title: skill.title, minutes: skill.minutes, done: next === null, to: `/learn/${skill.id}/${next ?? 'lesson'}`, ...(known && { note: 'You showed this in the first look' }) }, skill.extra);
   }
   if (day === LAST_DAY) add({ kind: 'final', id: 'final', title: 'Final assessment: one working morning', minutes: 45, done: state.finalDone, to: '/assessment' });
-  for (const real of REAL_TASKS) {
-    const late = isNow && !real.extra && real.day < day && !state.real[real.id]?.done;
-    if (real.day !== day && !late) continue;
-    add({ kind: 'real', id: real.id, title: real.title, minutes: real.minutes, done: state.real[real.id]?.done ?? false, to: `/real/${real.id}`, note: late ? `On your own PC, from day ${real.day}` : 'On your own PC' }, real.extra);
+  const late = isNow ? REAL_TASKS.filter((r) => !r.extra && r.day < day && !state.real[r.id]?.done).slice(0, LATE_AT_ONCE) : [];
+  for (const real of [...late, ...REAL_TASKS.filter((r) => r.day === day)]) {
+    add({ kind: 'real', id: real.id, title: real.title, minutes: real.minutes, done: state.real[real.id]?.done ?? false, to: `/real/${real.id}`, note: real.day < day ? `On your own PC, from day ${real.day}` : 'On your own PC' }, real.extra);
   }
   add({ kind: 'end', id: 'end', title: `Finish day ${day}`, minutes: 5, done: Boolean(state.days[day]), to: `/day/${day}/end` });
   return [...lines.filter((l) => !l.extra), ...lines.filter((l) => l.extra)];

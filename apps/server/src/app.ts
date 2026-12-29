@@ -24,7 +24,7 @@ const sync = z.object({ era: z.string().max(80).nullable(), since: z.number().in
 const fileInfo = z.object({ task: z.string().regex(/^real-[a-z-]{1,40}$/), name: z.string().min(1).max(120) });
 const noteText = z.object({ text: z.string().max(1000) });
 
-const POLICY = "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'";
+const POLICY = "default-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'";
 
 export interface Options { store: Store; webDir: string; secure: boolean }
 

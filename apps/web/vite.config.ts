@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import { createReadStream, existsSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
+import { offline } from './offline.ts';
 
 const OUT: Record<string, string> = { static: 'dist-static', e2e: 'dist-e2e' };
 
@@ -24,7 +25,7 @@ const referencePictures: Plugin = {
 };
 
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), referencePictures, { name: 'lumen-content', buildStart: validateContent }],
+  plugins: [react(), referencePictures, { name: 'lumen-content', buildStart: validateContent }, ...(mode === 'e2e' ? [] : [offline(mode === 'static')])],
   base: mode === 'static' ? (process.env.BASE_PATH ?? '/digital-literacy-crashcourse/') : '/',
   build: { outDir: OUT[mode] ?? 'dist', emptyOutDir: true, target: 'es2023' },
   server: { port: 5173, proxy: { '/api': 'http://localhost:8790' } },

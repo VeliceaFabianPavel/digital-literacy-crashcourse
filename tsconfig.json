@@ -17,5 +17,6 @@
     "verbatimModuleSyntax": true,
     "skipLibCheck": true
   },
+  "exclude": ["apps/web/src/worker"],
   "include": ["apps/*/src", "apps/web/*.ts", "packages/*/src", "packages/*/test", "apps/*/test", "materials/src", "tests", "*.ts"]
 }

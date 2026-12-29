@@ -48,7 +48,7 @@ export function Today() {
           <h1>{finished ? t.today.finished : day.title}</h1>
           <p className={css.meta}>{t.today.day(n)}, {t.today.about(minutes)}<br />{t.today.lines(core.filter((l) => l.done).length, core.length)}</p>
           <p className={css.goal}>{finished ? t.today.finishedText : day.goal}</p>
-          {isNow && minutes > LONG && <p>{t.today.long}</p>}
+          {isNow && minutes > LONG && <p className={css.long}>{t.today.long}</p>}
         </div>
         <ol className={css.lines}>
           {core.map((line, i) => <LineRow key={`${line.kind}${line.id}`} line={line} no={i + 1} now={i === next && n <= current} waits={line.kind === 'end' && !canEnd(n, course)} />)}
