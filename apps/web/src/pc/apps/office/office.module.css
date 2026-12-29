@@ -1,0 +1,35 @@
+.quick { display: flex; align-items: center; gap: 2px; padding: 0 6px 0 12px; }
+.quick button { width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: 4px; background: none; color: inherit; }
+.quick button:first-of-type { margin-left: 8px; }
+.quick button:hover { background: var(--w-press); }
+.quick button:disabled { color: #a0a0a0; background: none; }
+.name { flex: none; max-width: 46%; margin: 0; align-self: center; padding-left: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--t13); }
+.name span { margin-left: 8px; color: var(--w-text-2); font-size: var(--t12); }
+.tabs { display: flex; flex: none; align-items: center; padding: 0 8px; background: var(--w-mica); font-size: var(--t13); overflow: hidden; }
+.tabs > button { position: relative; flex: none; min-height: 30px; padding: 0 10px; border: 0; background: none; color: inherit; font: inherit; }
+.tabs > button:hover { background: var(--w-hover); }
+.tabs > button[aria-selected='true'] { font-weight: 600; }
+.tabs > button[aria-selected='true']::after { content: ''; position: absolute; left: 9px; right: 9px; bottom: 0; height: 3px; background: var(--w-accent); }
+.tabs > .share { display: flex; align-items: center; gap: 6px; margin-left: auto; min-height: 26px; border-radius: 4px; background: var(--w-accent); color: var(--w-on-accent); }
+.tabs > .share:hover { background: var(--w-accent-hover); }
+.ribbon { display: flex; flex: none; min-height: 72px; margin: 4px 6px; padding: 4px 2px 2px; border: 1px solid var(--w-line); border-radius: 8px; background: var(--w-layer); font-size: var(--t12); }
+.group { display: flex; flex-direction: column; justify-content: space-between; padding: 0 8px; border-right: 1px solid var(--w-line); }
+.group:last-child { border-right: 0; }
+.group > div { display: flex; flex: 1; align-items: center; gap: 2px; }
+.group small { color: var(--w-text-2); font-size: var(--t11); text-align: center; }
+.tool { min-width: 28px; min-height: 28px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 0 5px; border: 1px solid transparent; border-radius: 4px; background: none; color: inherit; font: inherit; }
+.tool:hover { background: var(--w-hover); }
+.tool[aria-pressed='true'] { background: var(--w-press); border-color: var(--w-line-strong); }
+.tool:disabled { color: #9a9a9a; background: none; }
+.words { white-space: nowrap; }
+.panelTool { position: relative; }
+.panelBox { position: absolute; top: calc(100% + 4px); left: 0; z-index: 60; padding: 8px; background: var(--w-layer); border: 1px solid var(--w-line); border-radius: 8px; box-shadow: var(--w-shadow-small); }
+.backstage { flex: 1; min-height: 0; display: grid; grid-template-columns: 170px 1fr; font-size: var(--t14); background: var(--w-layer); }
+.backstage nav { display: grid; align-content: start; gap: 1px; padding: 8px; background: var(--w-bg); overflow: auto; }
+.backstage nav button { display: flex; align-items: center; gap: 10px; min-height: 32px; padding: 0 10px; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; text-align: left; }
+.backstage nav button:hover { background: var(--w-hover); }
+.backstage nav button[aria-current='true'] { background: var(--w-accent-soft); font-weight: 600; }
+.backstage section { padding: 20px 28px; overflow: auto; }
+.backstage h2 { margin: 0 0 14px; font-size: var(--t28); font-weight: 400; }
+.backstage h3 { margin: 0 0 6px; font-size: var(--t18); font-weight: 600; }
+.backstage p { margin: 0 0 14px; max-width: 60ch; }

@@ -82,6 +82,8 @@ export function save(pc: Pc, id: string): void {
   const node = 'file' in w.data && w.data.file ? pc.fs.nodes[w.data.file] : undefined;
   const content = contentOf(pc, w);
   if (!content || w.app === 'viewer') return;
+  // The first save of a document that was there before keeps the old text as a version too.
+  if (node && w.app === 'word' && !pc.versions[node.id]) pc.versions[node.id] = [{ at: node.modified, by: pc.user, doc: w.data.saved }];
   if (!node?.parent) askSaveAs(pc, id);
   else markSaved(pc, w, writeFile(pc.fs, node.parent, node.name, content, pc.now));
 }

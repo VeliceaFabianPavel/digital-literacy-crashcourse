@@ -1,0 +1,37 @@
+import type { PcStore } from './store.ts';
+
+type Box = HTMLInputElement | HTMLTextAreaElement;
+const isBox = (el: EventTarget | null): el is Box => el instanceof HTMLTextAreaElement || (el instanceof HTMLInputElement && /^(text|search|url|email|tel|)$/.test(el.type));
+
+/** Writes into a box so that React hears about it. */
+export function setBox(el: Box, value: string): void {
+  const proto = el instanceof HTMLInputElement ? HTMLInputElement.prototype : HTMLTextAreaElement.prototype;
+  Object.getOwnPropertyDescriptor(proto, 'value')?.set?.call(el, value);
+  el.dispatchEvent(new Event('input', { bubbles: true }));
+}
+
+function replaceSelection(el: Box, text: string): void {
+  // The command of the browser keeps Ctrl+Z working. It needs the real focus, which a demonstration does not have.
+  if (document.activeElement === el && document.execCommand('insertText', false, text)) return;
+  const start = el.selectionStart ?? el.value.length;
+  setBox(el, el.value.slice(0, start) + text + el.value.slice(el.selectionEnd ?? start));
+  el.setSelectionRange(start + text.length, start + text.length);
+}
+
+/** Copy, cut and paste in boxes. The practice PC has one clipboard for all its apps, apart from the clipboard of the real PC. */
+export function boxKeys(event: KeyboardEvent, store: PcStore): boolean {
+  const el = event.target;
+  if (!isBox(el) || !event.ctrlKey || event.altKey || event.shiftKey) return false;
+  const key = event.key.toLowerCase();
+  if (key === 'a') el.select();
+  else if (key === 'c' || key === 'x') {
+    const text = el.value.slice(el.selectionStart ?? 0, el.selectionEnd ?? 0);
+    if (!text) return true;
+    store.update((pc) => { pc.clipboard = { kind: 'text', text }; });
+    if (key === 'x') replaceSelection(el, '');
+  } else if (key === 'v') {
+    const { clipboard } = store.get();
+    if (clipboard?.kind === 'text' || clipboard?.kind === 'cells') replaceSelection(el, clipboard.text);
+  } else return false;
+  return true;
+}

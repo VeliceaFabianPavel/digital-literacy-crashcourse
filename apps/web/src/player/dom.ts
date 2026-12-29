@@ -1,5 +1,6 @@
 import { findTarget } from '@lumen/content/target';
 import type { Action } from '@lumen/content/types';
+import { setBox } from '../pc/clipboard.ts';
 
 const KEY_NAMES: Record<string, string> = { Left: 'ArrowLeft', Right: 'ArrowRight', Up: 'ArrowUp', Down: 'ArrowDown', Esc: 'Escape', Space: ' ', Win: 'Meta', Ctrl: 'Control' };
 
@@ -45,9 +46,7 @@ function clickOn(el: HTMLElement, extra: MouseEventInit): void {
 
 export function setValue(el: HTMLElement, value: string): void {
   if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) {
-    const proto = el instanceof HTMLInputElement ? HTMLInputElement.prototype : HTMLTextAreaElement.prototype;
-    Object.getOwnPropertyDescriptor(proto, 'value')?.set?.call(el, value);
-    el.dispatchEvent(new Event('input', { bubbles: true }));
+    setBox(el, value);
     return;
   }
   el.dispatchEvent(new InputEvent('beforeinput', { bubbles: true, cancelable: true, inputType: 'insertText', data: value }));

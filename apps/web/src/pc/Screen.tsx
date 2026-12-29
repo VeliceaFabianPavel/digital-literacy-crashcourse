@@ -1,6 +1,7 @@
 import { active, closeFlyouts, desktopItems, finishWriting, focus, addMinutes, pick, snap, switchOrder, titleOf, zoneRect, type Pc } from '@lumen/sim';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ContextMenu } from './Menus.tsx';
+import { boxKeys } from './clipboard.ts';
 import { DialogHost } from './Dialogs.tsx';
 import { FileItem } from './FileItem.tsx';
 import { AppIcon } from './icons.tsx';
@@ -264,7 +265,7 @@ export function Screen({ store, live = true, label = 'Practice PC' }: { store: P
       alone = event.key === 'Meta';
       const { shell, dialog } = store.get();
       if (shell.locked) return;
-      if (shellKeys(event, store)) {
+      if (shellKeys(event, store) || boxKeys(event, store)) {
         event.preventDefault();
         return;
       }
