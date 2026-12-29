@@ -99,7 +99,7 @@ export function Drop({ t, label, className, entries, children, align = 'left' }:
       </button>
       {open && (
         <div style={{ position: 'absolute', top: '100%', [align]: 0, zIndex: 60 }}>
-          <MenuList entries={entries} close={() => setOpen(false)} />
+          <MenuList entries={entries} close={() => setOpen(false)} className={cx(align === 'right' && css.fromRight)} />
         </div>
       )}
     </div>

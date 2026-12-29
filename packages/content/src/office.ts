@@ -18,12 +18,12 @@ export function docOfFile(pc: Pc, path: string): Doc | undefined {
   const open = pc.windows.find((w) => w.app === 'word' && w.data.file !== null && w.data.file === node?.id);
   return open?.app === 'word' ? open.data.doc : savedDoc(pc, path);
 }
-export function savedDoc(pc: Pc, path: string): Doc | undefined {
+function savedDoc(pc: Pc, path: string): Doc | undefined {
   const content = at(pc, path)?.content;
   return content?.type === 'doc' || content?.type === 'pdf' ? content.doc : undefined;
 }
 export const isSaved = (pc: Pc, path: string): boolean => docOfFile(pc, path) === savedDoc(pc, path);
-export const saved = (path: string) => (pc: Pc): boolean => Boolean(at(pc, path)) && isSaved(pc, path);
+const saved = (path: string) => (pc: Pc): boolean => Boolean(at(pc, path)) && isSaved(pc, path);
 export const save = (path: string, say = 'Press Ctrl and S. The file is saved.'): Step => press('Ctrl+S', say, saved(path));
 export const NOT_SAVED = 'Everything on the screen is right, but the file is not saved yet. Press Ctrl+S.';
 

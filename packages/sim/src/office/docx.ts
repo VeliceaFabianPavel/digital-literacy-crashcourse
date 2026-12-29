@@ -2,7 +2,7 @@ import { docOf, joinRuns, type Block, type Doc, type ParaStyle, type Paragraph, 
 import { all, child, elements, encode, parseXml, textOf, type Xml } from './xml.ts';
 import { pack, text, unpack, type ZipProblem } from './zipfile.ts';
 
-export type DocxResult = { ok: true; doc: Doc; pictures: number; links: number } | { ok: false; problem: ZipProblem | 'not-word' };
+type DocxResult = { ok: true; doc: Doc; pictures: number; links: number } | { ok: false; problem: ZipProblem | 'not-word' };
 
 const LEVELS: [RegExp, ParaStyle][] = [[/^title$/i, 'title'], [/^heading ?1$/i, 'h1'], [/^heading ?[2-9]$/i, 'h2']];
 

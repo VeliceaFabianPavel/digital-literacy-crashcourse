@@ -623,7 +623,7 @@ const shareOf = (pc: Pc, name: string) => {
 };
 const ROTA = 'Easter rota.xlsx';
 const rota = sheetFile(sheetOf('Rota', [['Day', 'Morning', 'Afternoon'], ['Friday', 'Tomas', 'Owen'], ['Saturday', 'Ines', '']], { widths: { A: 14, B: 14, C: 14 } }));
-export const shareSteps = (file: string, who: string, address: string, how: 'view' | 'edit'): Step[] => [
+const shareSteps = (file: string, who: string, address: string, how: 'view' | 'edit'): Step[] => [
   right(`file:${file}`, 'Click the file with the right mouse button.', (pc) => pc.shell.menu !== null),
   click('menu:Share', 'Click "Share".', (pc) => pc.dialog?.kind === 'share'),
   click('link-settings', 'Read who can open the link now. Click "Link settings".', (pc) => pc.dialog?.kind === 'share' && pc.dialog.step === 'settings'),

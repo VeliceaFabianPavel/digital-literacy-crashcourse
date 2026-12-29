@@ -18,7 +18,7 @@ const WindowsMark = () => (
   </svg>
 );
 
-export const WifiIcon = () => {
+const WifiIcon = () => {
   const state = usePc((pc) => {
     const { wifi, airplane } = pc.system;
     if (airplane) return 'airplane';

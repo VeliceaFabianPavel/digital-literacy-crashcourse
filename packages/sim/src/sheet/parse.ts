@@ -8,7 +8,7 @@ export interface RefToken {
   absRow: boolean;
 }
 
-export type Token =
+type Token =
   | { type: 'number'; value: number; at: number; end: number }
   | { type: 'string'; value: string; at: number; end: number }
   | { type: 'error'; value: ErrorCode; at: number; end: number }

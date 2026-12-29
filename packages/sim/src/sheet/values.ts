@@ -61,7 +61,7 @@ export function formatValue(v: Value, format: NumberFormat = 'general'): string 
   }
 }
 
-export interface Entry {
+interface Entry {
   value: Value;
   format?: NumberFormat;
 }

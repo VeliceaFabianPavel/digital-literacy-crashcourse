@@ -80,7 +80,7 @@ export function usePc<T>(select: (pc: Pc) => T): T {
   return useSyncExternalStore(store.subscribe, () => select(store.get()));
 }
 
-export const useAct = (): PcStore['update'] => usePcStore().update;
+const useAct = (): PcStore['update'] => usePcStore().update;
 
 /** Changes the data of one window. */
 export function useWinAct<A extends AppId>(id: string, _app: A): (change: (data: WinOf<A>['data'], pc: Pc) => void) => void {

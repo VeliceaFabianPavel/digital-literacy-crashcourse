@@ -5,9 +5,9 @@ import { DatabaseSync } from 'node:sqlite';
 import { fingerprint, newKey } from './secrets.ts';
 
 export type Role = 'learner' | 'mentor';
-export interface Person { role: Role; name: string; pin: string; failed: number; lockedUntil: string | null }
-export interface SentFile { id: string; task: string; name: string; size: number; at: string }
-export interface Note { from: string; text: string; at: string }
+interface Person { role: Role; name: string; pin: string; failed: number; lockedUntil: string | null }
+interface SentFile { id: string; task: string; name: string; size: number; at: string }
+interface Note { from: string; text: string; at: string }
 
 const SCHEMA = `
   CREATE TABLE IF NOT EXISTS people (role TEXT PRIMARY KEY, name TEXT NOT NULL, link TEXT NOT NULL UNIQUE, pin TEXT NOT NULL, failed INTEGER NOT NULL DEFAULT 0, lockedUntil TEXT) STRICT;

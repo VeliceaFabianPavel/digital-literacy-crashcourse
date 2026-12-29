@@ -6,7 +6,7 @@ export const CHART = { w: 380, h: 236 };
 const BOX = { left: 52, right: 14, top: 40, bottom: 30 };
 
 /** Round numbers for the axis: 0, 200, 400, 600. */
-export function ticks(max: number, min = 0): number[] {
+function ticks(max: number, min = 0): number[] {
   const span = Math.max(max, 0) - Math.min(min, 0) || 1;
   const rough = span / 5;
   const power = 10 ** Math.floor(Math.log10(rough));
@@ -18,7 +18,7 @@ export function ticks(max: number, min = 0): number[] {
 
 const cut = (text: string, room: number) => (text.length > room ? `${text.slice(0, Math.max(1, room - 1))}…` : text);
 /** A long label goes on up to three lines, as "Harbour / Street / Bakery". */
-export function wrap(label: string, room: number): string[] {
+function wrap(label: string, room: number): string[] {
   const parts: string[] = [];
   for (const word of label.split(' ')) {
     const last = parts.at(-1);
@@ -68,7 +68,7 @@ function Plot({ kind, data }: { kind: 'column' | 'line'; data: ChartData }) {
   const [low, high] = [lines[0] ?? 0, lines.at(-1) ?? 1];
   const width = CHART.w - BOX.left - BOX.right;
   const every = Math.ceil(labels.length / 12);
-  const under = labels.map((l) => wrap(l, Math.floor((width / Math.max(1, labels.length)) * every / 5.4)));
+  const under = labels.map((l) => wrap(l, Math.floor((width / Math.max(1, labels.length)) * every / 5.4 - 0.5)));
   const bottom = CHART.h - BOX.bottom - (series.length > 1 ? 18 : 0) - (Math.max(1, ...under.map((l) => l.length)) - 1) * 12;
   const y = (n: number) => bottom - ((n - low) / (high - low)) * (bottom - BOX.top);
   const slot = width / Math.max(1, labels.length);

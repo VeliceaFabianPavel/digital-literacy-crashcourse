@@ -61,7 +61,7 @@ export function DayEnd() {
           <p className={css.meta}>{day.title}</p>
         </div>
         <div className={css.body}>
-          {!ready && <><p>{t.end.notYet}</p><Link className={css.next} to="/">{t.end.backToDay}</Link></>}
+          {!ready && <><p>{t.end.notYet}</p><div className={css.actions}><Link className={css.next} to="/">{t.end.backToDay}</Link></div></>}
           {ready && (
             <>
               <h2>{t.end.before}</h2>

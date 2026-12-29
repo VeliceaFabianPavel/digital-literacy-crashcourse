@@ -2,14 +2,14 @@ import { DAYS, linesOf, skillById, SKILLS, taskById, type CourseState } from '@l
 
 /** What the mentor and the learner see about the course. Everything is worked out from the same events. */
 
-export interface DayRow { n: number; title: string; done: number; of: number; finished: string | null }
+interface DayRow { n: number; title: string; done: number; of: number; finished: string | null }
 export const dayRows = (course: CourseState, today: string): DayRow[] =>
   DAYS.map((d) => {
     const lines = linesOf(d.n, course, today, false).filter((l) => !l.extra);
     return { n: d.n, title: d.title, done: lines.filter((l) => l.done).length, of: lines.length, finished: course.days[d.n] ?? null };
   });
 
-export interface HardRow {
+interface HardRow {
   task: string;
   title: string;
   /** How often he started it alone, reviews included. */

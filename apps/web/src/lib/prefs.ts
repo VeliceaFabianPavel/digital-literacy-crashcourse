@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 
-export interface Prefs {
+interface Prefs {
   sound: boolean;
   slow: boolean;
 }

@@ -14,7 +14,7 @@ import { commitEntry } from './workbook.ts';
 const EXT: Partial<Record<Win['app'], string>> = { notepad: 'txt', word: 'docx', sheet: 'xlsx', snip: 'png' };
 
 /** A printed page of a spreadsheet: every filled cell, as the screen shows it. */
-export function sheetToDoc(book: Book, index: number, today: number): Doc {
+function sheetToDoc(book: Book, index: number, today: number): Doc {
   const sheet = book.sheets[index];
   if (!sheet) return docOf([]);
   const results = calculate(book, today);
@@ -29,7 +29,7 @@ export function sheetToDoc(book: Book, index: number, today: number): Doc {
   return docOf([{ kind: 'table', header: true, rows: Array.from({ length: rows }, (_, r) => Array.from({ length: cols }, (_, c) => shown(c, r))) }]);
 }
 
-export function contentOf(pc: Pc, w: Win): FileContent | null {
+function contentOf(pc: Pc, w: Win): FileContent | null {
   if (w.app === 'notepad') return { type: 'text', text: w.data.text };
   if (w.app === 'word') return { type: 'doc', doc: w.data.doc };
   if (w.app === 'sheet') return { type: 'sheet', book: w.data.book };
@@ -48,7 +48,7 @@ export function pagesOf(pc: Pc, w: Win): Doc {
   return docOf([]);
 }
 
-export const fileName = (pc: Pc, w: Win): string => {
+const fileName = (pc: Pc, w: Win): string => {
   const node = 'file' in w.data && w.data.file ? pc.fs.nodes[w.data.file] : undefined;
   if (node) return splitName(node.name).base;
   if (w.app === 'snip') return shotName(pc);

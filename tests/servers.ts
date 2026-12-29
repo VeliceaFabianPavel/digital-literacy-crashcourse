@@ -52,7 +52,7 @@ export async function courseServer() {
 }
 
 const TYPES: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2' };
-export const BASE = '/digital-literacy-crashcourse/';
+const BASE = '/digital-literacy-crashcourse/';
 
 /** Serves the static version as GitHub Pages does: under a folder name, and with 404.html for every unknown address. */
 export async function pagesServer(): Promise<{ url: string; server: Server }> {

@@ -1,7 +1,7 @@
 import { note, notify, online, type BrowserData, type Pc, type VaultItem } from './pc.ts';
 import { cleanUrl, HOME, looksLikeAddress, readAddress, type Permission, type Tab, type WebPage } from './web.ts';
 
-export const SEARCH = `${HOME}/search?q=`;
+const SEARCH = `${HOME}/search?q=`;
 
 export const activeTab = (data: BrowserData): Tab => data.tabs.find((t) => t.id === data.active) ?? (data.tabs[0] as Tab);
 

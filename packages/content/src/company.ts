@@ -86,7 +86,7 @@ export const PRODUCTS = {
 export const euro = (n: number): string => `€${n.toFixed(2)}`;
 
 /** The seven working days on the practice PC: Monday 12 April to Tuesday 20 April 2027. */
-export const DATES = ['2027-04-12', '2027-04-13', '2027-04-14', '2027-04-15', '2027-04-16', '2027-04-19', '2027-04-20'] as const;
+const DATES = ['2027-04-12', '2027-04-13', '2027-04-14', '2027-04-15', '2027-04-16', '2027-04-19', '2027-04-20'] as const;
 
 export const dayDate = (day: number): string => DATES[day - 1] ?? DATES[0];
 

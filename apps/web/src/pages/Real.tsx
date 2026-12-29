@@ -16,7 +16,7 @@ const Cross = () => <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden=
 
 export const materialUrl = (file: string): string => `${import.meta.env.BASE_URL}materials/${file}`;
 
-export const Points = ({ points }: { points: Point[] }) => (
+const Points = ({ points }: { points: Point[] }) => (
   <ul className={css.points}>
     {[...points].sort((a, b) => Number(a.ok) - Number(b.ok)).map((p) => (
       <li key={p.text} data-ok={p.ok}>{p.ok ? <Tick size={18} /> : <Cross />}<span>{p.text}</span></li>
@@ -146,6 +146,7 @@ export function Real() {
         <div className={css.body}>
           <p>{task.why}</p>
           {task.file && <div className={css.actions}><a className={tries || done ? css.other : css.next} href={materialUrl(task.file)} download>{tries || done ? t.real.again : t.real.download}</a></div>}
+          {task.file && /\.(docx|xlsx)$/.test(task.file) && <p className={`${css.small} ${css.soft}`}>{t.real.noOffice}</p>}
           <ol className={css.steps}>{task.steps.map((s) => <li key={s}>{s}</li>)}</ol>
           <HandIn task={task} tries={tries} checked={checked} />
           {task.confirm && <Confirm lines={task.confirm} all={() => void ticked()} />}

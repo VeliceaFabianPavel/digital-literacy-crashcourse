@@ -12,7 +12,7 @@ const HEAD: Partial<ExcelJS.Style> = { font: { ...FONT, bold: true, color: { arg
 type Column = [heading: string, width: number, format?: string];
 
 /** An empty workbook with one sheet and its headings, printed on one page in width. */
-export function newSheet(name: string, columns: Column[]): { book: ExcelJS.Workbook; sheet: ExcelJS.Worksheet } {
+function newSheet(name: string, columns: Column[]): { book: ExcelJS.Workbook; sheet: ExcelJS.Worksheet } {
   const book = new ExcelJS.Workbook();
   book.creator = 'Lumen Bakery Supplies';
   book.created = DATE;
@@ -23,7 +23,7 @@ export function newSheet(name: string, columns: Column[]): { book: ExcelJS.Workb
   sheet.getRow(1).eachCell((cell) => { cell.style = { ...HEAD, alignment: cell.alignment }; });
   return { book, sheet };
 }
-export const bytesOfBook = async (book: ExcelJS.Workbook): Promise<Uint8Array> => steady(new Uint8Array(await book.xlsx.writeBuffer()));
+const bytesOfBook = async (book: ExcelJS.Workbook): Promise<Uint8Array> => steady(new Uint8Array(await book.xlsx.writeBuffer()));
 
 /** The orders of April. The totals are missing, and the small list beside them waits for these totals. */
 export function ordersFile(): Promise<Uint8Array> {

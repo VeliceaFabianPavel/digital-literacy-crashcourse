@@ -8,7 +8,7 @@ import { addEvents, courseEvents, forgetEverything, onRecord } from './store.ts'
 /** The version for GitHub Pages has no server. */
 export const HAS_SERVER = import.meta.env.MODE !== 'static';
 
-export interface Account {
+interface Account {
   role: 'learner' | 'mentor';
   name: string;
   /** The server gives a new word each time that everything is deleted. */
@@ -16,8 +16,8 @@ export interface Account {
   /** The last line of the server that this browser has. */
   since: number;
 }
-export type Link = 'ok' | 'offline' | 'signed-out';
-export interface Status { account: Account | null; link: Link; waiting: number }
+type Link = 'ok' | 'offline' | 'signed-out';
+interface Status { account: Account | null; link: Link; waiting: number }
 
 const AT_ONCE = 500;
 const AFTER_RECORD = 1500;
@@ -86,7 +86,7 @@ async function run(account: Account): Promise<void> {
 }
 
 /** Sends what the server does not have yet, and takes what he did on another device. */
-export function sync(): Promise<void> {
+function sync(): Promise<void> {
   const { account } = status;
   if (account?.role !== 'learner') return Promise.resolve();
   running ??= run(account).finally(() => {

@@ -1,5 +1,5 @@
 import {
-  contentSize, createFolder, deliver, docOf, emptySheet, find, para, PDF_PRINTER, type Attachment, type Block, type Book, type Cell, type Doc, type FileContent, type FsNode, type MailPart, type Pc, type Person, type Sheet,
+  contentSize, createFolder, deliver, docOf, emptySheet, find, para, PDF_PRINTER, readEntry, type Attachment, type Block, type Book, type Cell, type Doc, type FileContent, type FsNode, type MailPart, type Pc, type Person, type Sheet,
 } from '@lumen/sim';
 import { COMPANY, euro, shortDate } from './company.ts';
 
@@ -39,7 +39,7 @@ export const letter = (...lines: (string | Block)[]): Doc => docOf(lines.map((l)
 export interface InvoiceLine { name: string; count: number; price: number }
 export interface Invoice { no: string; from: string; to?: string; date: string; lines: InvoiceLine[]; due?: string }
 
-export const totalOf = (lines: InvoiceLine[]): number => lines.reduce((sum, l) => sum + l.count * l.price, 0);
+const totalOf = (lines: InvoiceLine[]): number => lines.reduce((sum, l) => sum + l.count * l.price, 0);
 
 export const invoiceDoc = ({ no, from, to = COMPANY.name, date, lines, due }: Invoice): Doc =>
   docOf([
@@ -64,6 +64,8 @@ export function sheetOf(name: string, rows: Entry[][], { header = true, widths =
       const cell: Cell = typeof entry === 'object' ? { raw: '', ...entry } : { raw: String(entry) };
       if (header && r === 0) cell.bold = true;
       if (currency.includes(col) && r > 0 && cell.raw !== '') cell.format = 'currency';
+      const { format } = readEntry(cell.raw);
+      if (format && !cell.format) cell.format = format;
       cells[`${col}${r + 1}`] = cell;
     });
   });
@@ -74,7 +76,7 @@ export const sheetFile = (...sheets: Sheet[]): FileContent => ({ type: 'sheet', 
 
 export const attach = (name: string, content: FileContent): Attachment => ({ name, size: contentSize(content), content });
 
-export interface Mail { id: string; from: Person; subject: string; body: MailPart[]; at?: string; read?: boolean; to?: Person[]; cc?: Person[]; attachments?: Attachment[]; folder?: string }
+interface Mail { id: string; from: Person; subject: string; body: MailPart[]; at?: string; read?: boolean; to?: Person[]; cc?: Person[]; attachments?: Attachment[]; folder?: string }
 
 /** Puts a message in the mailbox, as if it arrived at that time. */
 export function mail(pc: Pc, { at = pc.now, ...rest }: Mail): void {

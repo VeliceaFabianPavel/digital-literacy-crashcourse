@@ -142,7 +142,7 @@ export interface Notice {
   banner: boolean;
 }
 
-export interface Printer {
+interface Printer {
   id: string;
   name: string;
   online: boolean;
@@ -150,7 +150,7 @@ export interface Printer {
   jobs: { id: string; name: string; status: 'printing' | 'waiting' | 'error' }[];
 }
 
-export type UpdateState = 'current' | 'found' | 'downloading' | 'restart' | 'done';
+type UpdateState = 'current' | 'found' | 'downloading' | 'restart' | 'done';
 
 export interface System {
   wifi: { on: boolean; network: string | null; known: string[]; networks: { name: string; secure: boolean; bars: number; works: boolean }[] };

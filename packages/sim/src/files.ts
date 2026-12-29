@@ -57,7 +57,7 @@ export function goUp(pc: Pc, data: ExplorerData): void {
   goTo(data, data.folder === 'thispc' ? 'home' : (pc.fs.nodes[data.folder]?.parent ?? 'thispc'));
 }
 
-export type PickMode = 'one' | 'toggle' | 'range';
+type PickMode = 'one' | 'toggle' | 'range';
 
 export function pick(pc: Pc, place: Place, id: string | null, how: PickMode, order: string[]): void {
   const at = selection(pc, place);

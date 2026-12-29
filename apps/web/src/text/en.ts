@@ -1,5 +1,5 @@
 /** Every word of the course interface. Lessons and tasks are in packages/content. The words inside the practice PC belong to its windows. */
-export const en = {
+const en = {
   appName: 'Lumen course',
   strip: 'Practice PC',
   loading: 'Loading…',
@@ -10,7 +10,6 @@ export const en = {
   modes: { see: 'See it', help: 'Do it with help', alone: 'Do it alone', again: 'Review', check: 'First look', final: 'Final assessment', replay: 'What you did', own: 'Your PC' },
   bench: {
     asks: (name: string, role: string) => `${name}, ${role.toLowerCase()}`,
-    asksShort: 'asks',
     reset: 'Start again',
     resetHint: 'Puts everything back as it was at the beginning',
     leave: 'Stop here',
@@ -95,6 +94,7 @@ export const en = {
     own: 'On your own PC',
     download: 'Download the practice file',
     again: 'Download it again',
+    noOffice: 'No Word or Excel on your PC? The free program LibreOffice opens this file too.',
     drop: 'Drop your finished file here, or choose it:',
     stays: 'The file stays on your PC. This page reads it here and sends it nowhere.',
     staysOr: 'The file stays on your PC. Your mentor only gets it when you click "Send".',
@@ -314,7 +314,6 @@ export const en = {
   },
   errors: { title: 'Something broke in the course', text: 'Your progress is safe. Reload the page to continue where you were.', reload: 'Reload the page' },
 };
-export type Text = typeof en;
 export const t = en;
 
 export const clock = (seconds: number): string => `${Math.floor(seconds / 60)}:${String(Math.round(seconds % 60)).padStart(2, '0')}`;

@@ -86,7 +86,7 @@ export const emptyWeb = (): WebState => ({
 
 export const HOME = 'start.example';
 
-export interface Address {
+interface Address {
   secure: boolean;
   host: string;
   path: string;
@@ -107,7 +107,7 @@ export const cleanUrl = (url: string): string => {
   return `${host}${path === '/' ? '' : path}`;
 };
 
-export interface Hit {
+interface Hit {
   page: WebPage;
   score: number;
 }

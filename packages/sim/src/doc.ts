@@ -117,7 +117,7 @@ function covered(doc: Doc, span: Span): { index: number; from: number; to: numbe
   return parts;
 }
 
-export function eachParagraph(doc: Doc, span: Span, change: (p: Paragraph) => Paragraph): Doc {
+function eachParagraph(doc: Doc, span: Span, change: (p: Paragraph) => Paragraph): Doc {
   const touched = new Set(covered(doc, span).map((c) => c.index));
   return { ...doc, blocks: doc.blocks.map((b, i) => (touched.has(i) && b.kind === 'p' ? change(b) : b)) };
 }
@@ -198,7 +198,7 @@ export const resolveComment = (doc: Doc, id: string): Doc => ({
 });
 
 /** Common misspellings and their corrections. The word processor underlines only these. */
-export const MISSPELLINGS: Record<string, string> = {
+const MISSPELLINGS: Record<string, string> = {
   recieve: 'receive', recieved: 'received', adress: 'address', wich: 'which', becuase: 'because', becouse: 'because',
   seperate: 'separate', definately: 'definitely', tommorow: 'tomorrow', tomorow: 'tomorrow', delivary: 'delivery',
   delivry: 'delivery', quantaty: 'quantity', acount: 'account', invoce: 'invoice', invioce: 'invoice', thier: 'their',
@@ -217,7 +217,7 @@ export const MISSPELLINGS: Record<string, string> = {
   thankyou: 'thank you', warehosue: 'warehouse', warehouze: 'warehouse',
 };
 
-export interface Typo {
+interface Typo {
   block: number;
   from: number;
   to: number;

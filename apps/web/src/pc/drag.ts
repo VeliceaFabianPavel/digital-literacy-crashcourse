@@ -30,9 +30,9 @@ export function follow(
   window.addEventListener('pointercancel', end);
 }
 
-export type DropHandler = (ids: string[]) => void;
+type DropHandler = (ids: string[]) => void;
 /** Places that take files and are not folders, such as a new email. The key is the value of data-drop. */
-export const dropHandlers = new Map<string, DropHandler>();
+const dropHandlers = new Map<string, DropHandler>();
 
 const under = (event: { clientX: number; clientY: number }): HTMLElement | null =>
   document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLElement>('[data-drop]') ?? null;

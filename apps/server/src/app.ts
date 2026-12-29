@@ -26,7 +26,7 @@ const noteText = z.object({ text: z.string().max(1000) });
 
 const POLICY = "default-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'";
 
-export interface Options { store: Store; webDir: string; secure: boolean }
+interface Options { store: Store; webDir: string; secure: boolean }
 
 export async function buildApp({ store, webDir, secure }: Options): Promise<FastifyInstance> {
   const app = Fastify({ logger: { level: process.env.LOG_LEVEL ?? 'warn' }, trustProxy: 'loopback' });

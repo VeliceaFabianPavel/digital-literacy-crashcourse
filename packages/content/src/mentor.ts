@@ -7,7 +7,7 @@ import { PRODUCTS, SUPPLIERS } from './company.ts';
 
 /* The handbook for the mentor. He reads it before the daily call. */
 
-export interface CallDay {
+interface CallDay {
   /** Minutes and what to do in them. Together they are ten minutes. */
   call: [minutes: number, what: string][];
   ask: [question: string, answer: string][];
@@ -182,7 +182,7 @@ export const HANDBOOK: CallDay[] = [
 export const BEFORE: string[] = [
   'Send him his personal link and the PIN in two different messages, for example one by email and one by phone.',
   'Ask him to open the link on his Windows PC, in Edge or Chrome. The practice PC needs a window that is at least 900 pixels wide. On a phone he can read, answer questions and look up words.',
-  'Ask him to install it: in Edge the menu with three dots, "Apps", "Install this site as an app". After the first visit it also works without internet.',
+  'Ask him to install it: in Edge the menu with three dots, "More tools", "Apps", "Install this site as an app". After the first visit it also works without internet.',
   'Check that he has Word and Excel, or LibreOffice. For the practice files both are fine.',
   'Print the sheet for the wall, or ask him to print it.',
   'Agree on one time of the day for the call, and keep it. Ten minutes are enough.',

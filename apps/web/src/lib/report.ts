@@ -10,7 +10,7 @@ import { t } from '../text/en.ts';
 export const SELF_TEST = 'https://europass.europa.eu/en/europass-tools/test-your-digital-skills';
 
 /** One morning: the results of all its tasks. */
-export interface Morning { at: string; seconds: number; results: Attempt[] }
+interface Morning { at: string; seconds: number; results: Attempt[] }
 
 export function mornings(course: CourseState): Morning[] {
   const all: Morning[] = [];
@@ -25,7 +25,7 @@ export function mornings(course: CourseState): Morning[] {
 export const countRight = (m: Morning): number => m.results.filter((r) => r.done).length;
 export const longDate = (iso: string): string => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
-export interface Line { id: string; plain: string; morning: string; week: number }
+interface Line { id: string; plain: string; morning: string; week: number }
 export const byCompetence = (course: CourseState, m: Morning): Line[] =>
   COMPETENCE_IDS.map((id) => {
     const asked = FINAL_TASKS.filter((x) => x.competences.includes(id));

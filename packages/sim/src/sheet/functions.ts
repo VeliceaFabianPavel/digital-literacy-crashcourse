@@ -2,7 +2,7 @@ import { dateToSerial, fail, formatGeneral, formatDate, isError, readEntry, seri
 
 /** A function argument: one value, or a block of cells. */
 export type Arg = Value | Value[][];
-export type Lazy = () => Arg;
+type Lazy = () => Arg;
 
 class Stop extends Error {
   readonly value: CellError;
@@ -38,7 +38,7 @@ export function toText(v: Value): string {
   return v;
 }
 
-export function toBoolean(v: Value): boolean {
+function toBoolean(v: Value): boolean {
   if (isError(v)) throw new Stop(v);
   if (typeof v === 'boolean') return v;
   if (typeof v === 'string') return /^true$/i.test(v) || (/^false$/i.test(v) ? false : stop('#VALUE!'));

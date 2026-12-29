@@ -7,7 +7,7 @@ import { isReady, matches, skipDone, stepBack, type Did } from './tracker.ts';
 const LOOK_EVERY = 250;
 const LOST_AFTER = 4;
 
-export interface Guide {
+interface Guide {
   index: number;
   /** The thing for this step is not on the screen, and no earlier step leads back to it. */
   lost: boolean;

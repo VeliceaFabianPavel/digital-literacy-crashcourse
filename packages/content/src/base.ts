@@ -3,7 +3,7 @@ import { CUSTOMERS, dayDate, IT_HELP, ME, PEOPLE, PRODUCTS, SUPPLIERS } from './
 import { folder, invoiceDoc, letter, pdf, photo, put, sheetFile, sheetOf, wordDoc, words } from './build.ts';
 
 /** The apps that join the taskbar on each day, after he has learned the ones before. */
-export const TASKBAR_BY_DAY: AppId[][] = [
+const TASKBAR_BY_DAY: AppId[][] = [
   ['explorer', 'notepad', 'settings'],
   ['browser'],
   ['mail', 'chat', 'meet'],

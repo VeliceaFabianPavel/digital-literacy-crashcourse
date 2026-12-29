@@ -1,7 +1,7 @@
 import type { CourseEvent } from '@lumen/content/progress';
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
 
-export interface StoredEvent {
+interface StoredEvent {
   event: CourseEvent;
   /** 0 until the server has it. */
   sent: 0 | 1;

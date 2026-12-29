@@ -544,7 +544,7 @@ export default function Settings({ id }: { id: string }) {
       <div className={css.layout}>
         <div className={css.side}>
           {back.length > 0 && <Button t="settings-back" onClick={() => change((d) => { d.page = d.back.pop() ?? 'home'; })}>Back</Button>}
-          <div className={css.who}><span>{user.slice(0, 1)}</span><span>{user}<small>office@lumenbakery.example</small></span></div>
+          <div className={css.who}><span>{user.slice(0, 1)}</span><span>{user}<small>office@<wbr />lumenbakery.example</small></span></div>
           <Field t="settings-search" placeholder="Find a setting" aria-label="Find a setting" value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && hits[0]) go(hits[0].id)(); }} />
           <nav aria-label="Settings">
             {words.length > 0

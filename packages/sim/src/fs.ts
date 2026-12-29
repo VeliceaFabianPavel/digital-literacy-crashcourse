@@ -46,9 +46,9 @@ export interface Fs {
 }
 
 export type FsError = 'empty' | 'characters' | 'exists' | 'missing' | 'inside-itself' | 'full';
-export type FsResult = { ok: true; ids: string[] } | { ok: false; error: FsError };
+type FsResult = { ok: true; ids: string[] } | { ok: false; error: FsError };
 
-export const ROOTS = {
+const ROOTS = {
   desktop: 'Desktop',
   downloads: 'Downloads',
   documents: 'Documents',
@@ -56,7 +56,6 @@ export const ROOTS = {
   music: 'Music',
   videos: 'Videos',
 } as const;
-export type RootId = keyof typeof ROOTS;
 
 const BAD_CHARACTERS = /[\\/:*?"<>|]/;
 const UNDO_LIMIT = 30;
@@ -147,7 +146,7 @@ export function folderSize(fs: Fs, id: string): number {
   return descendants(fs, id).reduce((sum, n) => sum + n.size, 0);
 }
 
-export function checkName(name: string): FsError | null {
+function checkName(name: string): FsError | null {
   if (!name.trim()) return 'empty';
   return BAD_CHARACTERS.test(name) ? 'characters' : null;
 }
@@ -171,7 +170,7 @@ function touch(fs: Fs, id: string, change: Partial<FsNode>): void {
   if (node) fs.nodes[id] = { ...node, ...change };
 }
 
-export function freeName(fs: Fs, parent: string, wanted: string): string {
+function freeName(fs: Fs, parent: string, wanted: string): string {
   if (!childByName(fs, parent, wanted)) return wanted;
   const { base, ext } = splitName(wanted);
   for (let n = 2; ; n += 1) {

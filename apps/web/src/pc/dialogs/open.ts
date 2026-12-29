@@ -1,9 +1,9 @@
 import { insertPicture, openNode, win, type Attachment, type FsNode, type Pc } from '@lumen/sim';
 
-export const asAttachment = (node: FsNode): Attachment[] =>
+const asAttachment = (node: FsNode): Attachment[] =>
   node.kind === 'file' && node.content ? [{ name: node.name, size: node.size, content: node.content }] : [];
 
-export function attachFiles(pc: Pc, id: string, ids: string[]): void {
+function attachFiles(pc: Pc, id: string, ids: string[]): void {
   const w = win(pc, id);
   const files = ids.flatMap((file) => (pc.fs.nodes[file] ? asAttachment(pc.fs.nodes[file]) : []));
   if (w?.app === 'mail' && w.data.compose) w.data.compose.attachments = [...w.data.compose.attachments, ...files];

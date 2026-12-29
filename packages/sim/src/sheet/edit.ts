@@ -169,7 +169,7 @@ const isText = (sheet: Sheet, at: CellRef) => {
 };
 
 /** The first row counts as headings when it is all text and something below it is not, or when it is bold. */
-export function hasHeader(sheet: Sheet, range: Range): boolean {
+function hasHeader(sheet: Sheet, range: Range): boolean {
   const { from, to } = normal(range);
   if (to.row === from.row) return false;
   const top = cellsOf({ from, to: { col: to.col, row: from.row } });
@@ -279,7 +279,7 @@ export function chartData(sheet: Sheet, range: string, value: (cell: string) => 
   };
 }
 
-export type Line = 'row' | 'col';
+type Line = 'row' | 'col';
 
 function shiftLines(sheet: Sheet, line: Line, at: number, by: 1 | -1): Sheet {
   const cells: Record<string, Cell> = {};
@@ -353,7 +353,7 @@ export const todaySerial = (iso: string): number => {
   return dateToSerial(y, m, d);
 };
 
-export interface Summary {
+interface Summary {
   average: number;
   count: number;
   sum: number;

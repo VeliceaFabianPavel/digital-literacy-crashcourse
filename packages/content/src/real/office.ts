@@ -114,7 +114,6 @@ export function checkOrders({ bytes }: HandedIn): Point[] {
 
 /* His own CV */
 
-export const CV_HEADINGS = ['Work', 'Skills', 'School'];
 export const cvDoc = (): Doc =>
   docOf([
     para('[Your name]', 'title'),

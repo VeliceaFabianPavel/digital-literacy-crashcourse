@@ -118,7 +118,7 @@ function ConfirmDelete({ d }: { d: Of<'confirm-delete'> }) {
 }
 
 /** The folder list on the left and the files on the right, as in Open and Save as. */
-export function FilePicker({ folder, go, pick, picked, accept }: { folder: string; go: (id: string) => void; pick: (node: FsNode, open: boolean) => void; picked?: string | null; accept: (node: FsNode) => boolean }) {
+function FilePicker({ folder, go, pick, picked, accept }: { folder: string; go: (id: string) => void; pick: (node: FsNode, open: boolean) => void; picked?: string | null; accept: (node: FsNode) => boolean }) {
   const fs = usePc((pc) => pc.fs);
   const extensions = usePc((pc) => pc.system.extensions);
   const roots = ['desktop', 'downloads', 'documents', 'pictures', ...(fs.nodes.usb ? ['usb'] : [])];

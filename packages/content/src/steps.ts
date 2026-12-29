@@ -1,4 +1,4 @@
-import { active, childByName, find, pathOf, splitName, win, winOf, type AppId, type FsNode, type Pc, type Win, type WinOf } from '@lumen/sim';
+import { active, childByName, find, pathOf, winOf, type AppId, type FsNode, type Pc, type Win } from '@lumen/sim';
 import type { Action, Step, Verdict } from './types.ts';
 
 type Until = (pc: Pc) => boolean;
@@ -71,7 +71,3 @@ export const selected = (name: string) => (pc: Pc): boolean => {
 };
 export const fileOpen = (pc: Pc, name: string): Win | undefined =>
   pc.windows.find((w) => 'file' in w.data && w.data.file !== null && pc.fs.nodes[w.data.file]?.name === name);
-export const textIn = (pc: Pc, app: 'notepad'): string => winOf(pc, app)?.data.text ?? '';
-export const frontWindow = <A extends AppId>(pc: Pc, app: A): WinOf<A> | undefined => winOf(pc, app);
-export const baseOf = (name: string): string => splitName(name).base;
-export { win };

@@ -44,7 +44,7 @@ function clickOn(el: HTMLElement, extra: MouseEventInit): void {
   mouse(el, 'click', at, { detail: 1, ...extra });
 }
 
-export function setValue(el: HTMLElement, value: string): void {
+function setValue(el: HTMLElement, value: string): void {
   if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) {
     setBox(el, value);
     return;
@@ -53,7 +53,7 @@ export function setValue(el: HTMLElement, value: string): void {
 }
 
 /** Presses keys on whatever has the focus, as his keyboard would. */
-export function pressKeys(text: string, screen: HTMLElement): void {
+function pressKeys(text: string, screen: HTMLElement): void {
   const { key, ...mods } = readKeys(text);
   const active = document.activeElement;
   const kept = focused?.isConnected && screen.contains(focused) ? focused : screen;
@@ -70,7 +70,7 @@ export function pressKeys(text: string, screen: HTMLElement): void {
 }
 
 /** Selects words inside a block of text on the page. */
-export function selectWords(block: HTMLElement, words: string): boolean {
+function selectWords(block: HTMLElement, words: string): boolean {
   const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
   const start = block.textContent?.indexOf(words) ?? -1;
   if (start < 0) return false;

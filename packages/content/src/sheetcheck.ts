@@ -24,7 +24,7 @@ export const readerOf = (book: Book, index: number, today: number): Reader => (c
   return { sheet, raw: (cell) => sheet.cells[cell]?.raw ?? '', value: (cell) => results.value(sheet.name, cell), shown: shownIn(results, sheet) };
 };
 
-export const near = (a: Value | undefined, b: number): boolean => typeof a === 'number' && Math.abs(a - b) < 0.006;
+const near = (a: Value | undefined, b: number): boolean => typeof a === 'number' && Math.abs(a - b) < 0.006;
 const numbers = (look: Look): Read => (cell) => Number(look.value(cell) ?? 0);
 
 /**

@@ -1,6 +1,6 @@
 import type { Verdict } from '@lumen/content/types';
 import type { Pc } from '@lumen/sim';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { play } from '../lib/sound.ts';
 import { t } from '../text/en.ts';
 import { secondsOn, type Bench } from './bench.ts';
@@ -39,6 +39,9 @@ export function Alone({ bench, mode, best, leave, finish, next, skip, nextLabel 
   const accident = useMishap(bench, !done);
   const guide = useGuide(store, task.guide, !done && !watching);
   const step = task.guide[guide.index];
+  // On a small screen the end of the help would be below the edge of the panel.
+  const helpEnd = useRef<HTMLParagraphElement>(null);
+  useEffect(() => { if (help > 0) helpEnd.current?.scrollIntoView({ block: 'nearest' }); }, [help]);
 
   if (watching) {
     return (
@@ -93,7 +96,7 @@ export function Alone({ bench, mode, best, leave, finish, next, skip, nextLabel 
           )}
           {!(open && help > 0) && <button type="button" className={css.plain} data-stuck="" onClick={more}>{t.bench.stuck}</button>}
           {skip && <button type="button" className={css.link} data-skip="" onClick={skip}>{t.bench.skip}</button>}
-          {open && <p className={css.small}>{t.bench.helpFree}</p>}
+          {open && <p ref={helpEnd} className={css.small}>{t.bench.helpFree}</p>}
           {open && help >= 3 && <Ring target={step && targetOf(step)} screen={store} />}
         </>
       )}

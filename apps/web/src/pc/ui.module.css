@@ -23,6 +23,7 @@
 .toggle button[aria-checked='true']::before { left: 23px; background: var(--w-on-accent); }
 .menu {
   position: absolute;
+  font-weight: 400;
   z-index: 60;
   min-width: 200px;
   padding: 4px;
@@ -61,6 +62,7 @@
 .iconRow button { flex: 1; min-width: 50px; display: grid; justify-items: center; gap: 3px; padding: 7px 4px 5px; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; font-size: var(--t11); cursor: default; }
 .iconRow button:hover { background: var(--w-hover); }
 .iconRow button:disabled { color: #8d8d8d; }
+.fromRight { right: 0; }
 .sub { top: -5px; left: calc(100% - 4px); }
 .subLeft { left: auto; right: calc(100% - 4px); }
 .field {

@@ -96,7 +96,7 @@ function ErrorSign({ text, style }: { text: string; style: { left: number; top: 
   );
 }
 
-export interface GridProps {
+interface GridProps {
   id: string;
   data: SheetData;
   sheet: Sheet;

@@ -50,10 +50,10 @@ export const FINAL_END = 'final.end';
 const emptySkill = (): SkillState => ({ lesson: false, see: false, help: false, alone: false, known: false, attempts: [], stage: 0, due: null });
 
 /** Days until the next review after 0, 1 and 2 good reviews. */
-export const INTERVALS = [1, 3, 7] as const;
+const INTERVALS = [1, 3, 7] as const;
 
 /** Adds days to a date without the time of day, so that a review is due from the morning on. */
-export function plusDays(iso: string, days: number): string {
+function plusDays(iso: string, days: number): string {
   const date = new Date(`${iso.slice(0, 10)}T00:00:00Z`);
   date.setUTCDate(date.getUTCDate() + days);
   return date.toISOString().slice(0, 10);
@@ -71,7 +71,7 @@ function plan(skill: SkillState, a: Attempt): void {
   skill.due = days === undefined ? null : plusDays(a.at, days);
 }
 
-export const skillOf = (task: string): string => task.split('.')[0] ?? task;
+const skillOf = (task: string): string => task.split('.')[0] ?? task;
 
 export function fold(events: CourseEvent[]): CourseState {
   const state: CourseState = { skills: {}, answers: {}, real: {}, days: {}, final: [], checked: false, finalDone: false, lastSeen: null };

@@ -70,7 +70,7 @@ function startRect(pc: Pc, app: AppId, screen: { w: number; h: number }): Rect {
   return { x, y, w, h };
 }
 
-export const DEFAULT_SCREEN = { w: 1000, h: 688 };
+const DEFAULT_SCREEN = { w: 1000, h: 688 };
 
 export const win = (pc: Pc, id: string): Win | undefined => pc.windows.find((w) => w.id === id);
 

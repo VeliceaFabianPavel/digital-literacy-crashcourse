@@ -1,11 +1,11 @@
 import { unzipSync, zipSync, strFromU8, strToU8, type UnzipFileInfo } from 'fflate';
 
-export const MAX_FILE = 10 * 1024 * 1024;
+const MAX_FILE = 10 * 1024 * 1024;
 const MAX_ENTRIES = 1500;
 const MAX_UNPACKED = 60 * 1024 * 1024;
 
 export type ZipProblem = 'too-big' | 'too-many' | 'not-a-zip' | 'locked';
-export type Unpacked = { ok: true; files: Record<string, Uint8Array> } | { ok: false; problem: ZipProblem };
+type Unpacked = { ok: true; files: Record<string, Uint8Array> } | { ok: false; problem: ZipProblem };
 
 /** Unpacks a file from outside. Limits are checked before anything is unpacked, and nothing in it is ever run. */
 export function unpack(data: Uint8Array, wanted: (name: string) => boolean = () => true): Unpacked {

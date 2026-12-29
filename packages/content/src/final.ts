@@ -15,8 +15,6 @@ import { FAKE } from './web/safety.ts';
  * The checks run together at the end.
  */
 
-export const FINAL_MINUTES = 45;
-
 /* 1. Files */
 
 const ARCHIVE = 'Documents/Invoices/April 2027';

@@ -2,7 +2,7 @@ import type { AppId, Pc } from './pc.ts';
 import { APP_NAMES } from './windows.ts';
 import { search, type FsNode } from './fs.ts';
 
-export interface SettingsPage {
+interface SettingsPage {
   id: string;
   name: string;
   parent: string | null;

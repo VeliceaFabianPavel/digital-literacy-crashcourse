@@ -7,7 +7,7 @@ export const isDesk = (t: string): boolean => t.startsWith('desk:') || t.startsW
 
 export const targetOf = (step: Step): string | undefined => ('t' in step.act ? step.act.t : undefined);
 
-export function visibleTarget(step: Step, screen: ParentNode, desk: ParentNode): HTMLElement | null {
+function visibleTarget(step: Step, screen: ParentNode, desk: ParentNode): HTMLElement | null {
   const t = targetOf(step);
   if (!t) return null;
   const el = findTarget(t, isDesk(t) ? desk : screen);

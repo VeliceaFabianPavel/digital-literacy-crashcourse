@@ -7,7 +7,7 @@ import { formatDate, isError, readEntry, type ErrorCode, type NumberFormat, type
 import { all, child, elements, encode, parseXml, textOf, type Xml } from './xml.ts';
 import { pack, text, unpack, type ZipProblem } from './zipfile.ts';
 
-export type XlsxResult = { ok: true; book: Book } | { ok: false; problem: ZipProblem | 'not-excel' };
+type XlsxResult = { ok: true; book: Book } | { ok: false; problem: ZipProblem | 'not-excel' };
 
 const DATE_IDS = new Set([14, 15, 16, 17, 22]);
 

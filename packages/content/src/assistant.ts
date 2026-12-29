@@ -5,7 +5,7 @@ import { COMPANY } from './company.ts';
  * What the AI assistant of the practice PC can say. Every answer was written for this course.
  * It behaves like a real one in the ways that matter: it uses what he tells it, and it invents what he leaves out.
  */
-export interface Ask {
+interface Ask {
   /** What he wrote now, and what he wrote before in the same chat. */
   text: string;
   all: string;
@@ -14,7 +14,7 @@ export interface Ask {
 }
 interface Topic { when: (ask: Ask) => boolean; say: (ask: Ask) => string }
 
-export const PREPARED = 'I only have answers for the tasks of this course, and I do not have one for this. In a real assistant, this is a good moment to say more: what do you need, for whom, how long, and which facts belong in it?';
+const PREPARED = 'I only have answers for the tasks of this course, and I do not have one for this. In a real assistant, this is a good moment to say more: what do you need, for whom, how long, and which facts belong in it?';
 
 export const textInFile = (node: FsNode | undefined): string => {
   const c = node?.content;

@@ -29,9 +29,6 @@ const APPS = Object.fromEntries(Object.entries(load).map(([app, get]) => [app, l
   LazyExoticComponent<ComponentType<{ id: string }>>
 >;
 
-/** Loads an app before it is needed, so that a demonstration does not wait. */
-export const preload = (apps: AppId[]): Promise<unknown> => Promise.all(apps.map((app) => load[app]()));
-
 export const roomOf = (screen: { w: number; h: number }) => ({ w: screen.w, h: screen.h - TASKBAR });
 
 const LAYOUTS: Zone[][] = [
@@ -258,5 +255,3 @@ export function WindowFrame({ w, front }: { w: Win; front: boolean }) {
     </section>
   );
 }
-
-export const WindowBody = ({ children }: { children: ReactNode }) => <div className={css.body}>{children}</div>;
