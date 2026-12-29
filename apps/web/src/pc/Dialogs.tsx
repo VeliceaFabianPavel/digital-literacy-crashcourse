@@ -330,7 +330,7 @@ function Share({ d }: { d: Of<'share'> }) {
             <button key={s} type="button" role="radio" aria-checked={d.scope === s} className={css.radio} data-t={`scope:${s}`} onClick={() => change({ scope: s })}><i />{SCOPES[s]}</button>
           ))}
         </div>
-        <p>What can they do?</p>
+        <p>More settings</p>
         <Select t="access" label="What can they do" value={d.access} options={[{ value: 'edit', label: 'Can edit' }, { value: 'view', label: 'Can view' }]} set={(access) => change({ access })} />
       </Box>
     );

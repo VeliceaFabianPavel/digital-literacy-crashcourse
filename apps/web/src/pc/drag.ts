@@ -37,8 +37,11 @@ export const dropHandlers = new Map<string, DropHandler>();
 const under = (event: { clientX: number; clientY: number }): HTMLElement | null =>
   document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLElement>('[data-drop]') ?? null;
 
-/** Dragging files onto a folder, the desktop, the Recycle Bin, a drive or an email. */
-export function dragFiles(event: ReactPointerEvent, store: PcStore, ids: string[], label: string): void {
+/** A folder in Mail takes messages, not files. */
+export const MAIL_DROP = 'mail-folder:';
+
+/** Drags a small label under the pointer and tells where it was let go. Places that accept something have data-drop. */
+export function dragLabel(event: ReactPointerEvent, store: PcStore, label: string, drop: (target: string, copy: boolean) => void): void {
   let ghost: HTMLElement | null = null;
   let over: HTMLElement | null = null;
   follow(event, store, {
@@ -47,7 +50,7 @@ export function dragFiles(event: ReactPointerEvent, store: PcStore, ids: string[
       if (!ghost) {
         ghost = document.createElement('div');
         ghost.dataset.ghost = '';
-        ghost.textContent = ids.length > 1 ? `${ids.length} items` : label;
+        ghost.textContent = label;
         store.el?.append(ghost);
       }
       ghost.style.translate = `${at.x + 14}px ${at.y + 10}px`;
@@ -62,10 +65,15 @@ export function dragFiles(event: ReactPointerEvent, store: PcStore, ids: string[
       ghost?.remove();
       over?.removeAttribute('data-over');
       const target = moved ? under(e)?.dataset.drop : undefined;
-      if (!target) return;
-      const handler = dropHandlers.get(target);
-      if (handler) handler(ids);
-      else store.update((pc) => dropOn(pc, ids, target, e.ctrlKey));
+      if (target) drop(target, e.ctrlKey);
     },
   });
 }
+
+/** Dragging files onto a folder, the desktop, the Recycle Bin, a drive or an email. */
+export const dragFiles = (event: ReactPointerEvent, store: PcStore, ids: string[], label: string): void =>
+  dragLabel(event, store, ids.length > 1 ? `${ids.length} items` : label, (target, copy) => {
+    const handler = dropHandlers.get(target);
+    if (handler) handler(ids);
+    else if (!target.startsWith(MAIL_DROP)) store.update((pc) => dropOn(pc, ids, target, copy));
+  });
