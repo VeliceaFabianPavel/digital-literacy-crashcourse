@@ -87,7 +87,7 @@ export const MESSY: MessyFile[] = files.map((f, i) => ({ no: i + 1, ...f }));
 export const SHELVES: Shelf[] = ['Invoices', 'Orders', 'Letters', 'Photos'];
 
 const text = new TextDecoder('latin1');
-const numberIn = (bytes: Uint8Array): number | null => {
+export const numberIn = (bytes: Uint8Array): number | null => {
   const found = text.decode(bytes).match(/LBS-(\d{3})/);
   return found?.[1] ? Number(found[1]) : null;
 };

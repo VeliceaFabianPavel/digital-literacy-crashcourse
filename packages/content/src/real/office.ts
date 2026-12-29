@@ -5,12 +5,12 @@ import { COMPANY, CUSTOMERS, PRODUCTS } from '../company.ts';
 import { line, lines, looksLikeHeading, styleOf, textOf } from '../office.ts';
 import { problemIn, readerOf, type Read } from '../sheetcheck.ts';
 import type { HandedIn, Point } from '../types.ts';
+import { NOT_EXCEL } from './books.ts';
 
 /* The Word and Excel files of day 4, and what the course says about them when he brings them back */
 
 const point = (ok: boolean, good: string, bad: string): Point => ({ ok, text: ok ? good : bad });
 const NOT_WORD = 'This is not a Word file that the course can read. In Word, click File, then "Save As", and choose the type "Word Document (*.docx)".';
-const NOT_EXCEL = 'This is not an Excel file that the course can read. In Excel, click File, then "Save As", and choose the type "Excel Workbook (*.xlsx)".';
 
 function withDoc({ bytes }: HandedIn, check: (doc: Doc) => Point[]): Point[] {
   const file = readDocx(bytes);
@@ -29,7 +29,7 @@ function headingPoint(doc: Doc, start: string): Point {
 
 const LETTER_HEADINGS = ['How to order', 'Delivery', 'Invoices'];
 const LETTER_LIST = ['By email', 'By phone', 'In our shop'];
-const LETTER_MISTAKES: [wrong: string, right: string][] = [['custumers', 'customers'], ['recieve', 'receive'], ['adress', 'address'], ['tommorow', 'tomorrow'], ['begining', 'beginning']];
+export const LETTER_MISTAKES: [wrong: string, right: string][] = [['custumers', 'customers'], ['recieve', 'receive'], ['adress', 'address'], ['tommorow', 'tomorrow'], ['begining', 'beginning']];
 const WRONG_PHONE = '01632 960 441';
 
 export const letterDoc = (): Doc =>

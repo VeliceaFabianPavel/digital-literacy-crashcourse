@@ -87,3 +87,15 @@ export const DAYS: Day[] = [
     ],
   },
 ];
+
+/** The one page for the wall beside his desk. */
+export const WALL: Day['sheet'] = [
+  { heading: 'Something is wrong', lines: ['Ctrl + Z: take back the last step', 'Esc: close what you did not want to open', 'Recycle Bin: click the file, Restore'] },
+  { heading: 'Every day', lines: ['Ctrl + C: copy', 'Ctrl + V: paste', 'Ctrl + S: save', 'Alt + Tab: the window from before', 'Windows key + arrow: window left or right', 'Windows key + L: lock the PC'] },
+  { heading: 'Before I send', lines: ['Right person? Is the file there?', 'Read it once more'] },
+  { heading: 'Before I click', lines: ['Who sent it? Look behind the name', 'Where does the link go?', 'Hurry, fear or secret: stop, and ask on another way'] },
+  { heading: 'It does not work', lines: ['Program hangs: Ctrl + Shift + Esc, End task', 'Printer: power, paper, print queue', 'Internet: look at the phone. Then box off, 30 seconds, on', 'Still broken: save, restart the PC'] },
+  { heading: 'I clicked on fraud', lines: ['Password: change it on the real website', 'Card: call the bank at once', 'Tell somebody. It happens to everybody'] },
+];
+/** Lines to fill in by hand on that page. */
+export const WALL_NUMBERS = ['My bank', 'Internet company', 'IT help at work', 'My mentor'];

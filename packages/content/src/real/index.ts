@@ -1,5 +1,7 @@
 import type { RealTask } from '../types.ts';
+import { checkBudget, checkOffer, OFFER } from './books.ts';
 import { checkFolder } from './folder.ts';
+import { ASK, checkInvoices, ORDERS_PDF, RIGHT } from './invoices.ts';
 import { checkCv, checkLetter, checkOrders, ORDERS } from './office.ts';
 
 /** Work on his own PC, with files that he downloads and brings back. */
@@ -97,6 +99,26 @@ export const REAL_TASKS: RealTask[] = [
       'Remove or block every site that you do not need.',
     ],
     confirm: ['I looked at the list. Only sites that I want are on it, or it is empty.'],
+  },
+  {
+    id: 'real-invoices',
+    day: 2,
+    title: 'Compare four invoices with our orders',
+    minutes: 10,
+    extra: true,
+    competences: ['1.2', '1.3'],
+    skills: ['judge-page', 'side-by-side', 'zip'],
+    why: 'One of these invoices wants money for something that nobody ordered. Such mistakes happen every month, and nobody sees them who does not compare.',
+    file: 'invoices-to-check.zip',
+    steps: [
+      'Download the zip file and unpack it with "Extract All...".',
+      `Open "${ORDERS_PDF}" and put it in the left half of the screen. Open the invoices one after the other in the right half.`,
+      'For each invoice, compare the product, the quantity and the price with its order.',
+      `Make two folders in the same place: "${RIGHT}" and "${ASK}". Move each invoice into one of them.`,
+      'Select the two folders, click them with the right mouse button and choose "Compress to...", then "ZIP File".',
+      'Bring the new zip here.',
+    ],
+    check: { accept: 'zip', run: checkInvoices },
   },
   {
     id: 'real-email',
@@ -211,6 +233,28 @@ export const REAL_TASKS: RealTask[] = [
     check: { accept: 'docx', run: checkCv },
   },
   {
+    id: 'real-errors',
+    day: 4,
+    title: 'Repair an offer in Excel',
+    minutes: 12,
+    extra: true,
+    competences: ['3.4', '5.1', '3.2'],
+    skills: ['fixed-cell', 'sum'],
+    why: 'Owen wrote this offer in a hurry. Every cell with a # tells you what is wrong, when you know how to read it.',
+    file: 'offer-with-errors.xlsx',
+    steps: [
+      'Download the file and open it. If Excel shows a yellow bar at the top, click "Enable Editing".',
+      'Column D shows only ####. Double-click the line between the letters D and E.',
+      'One line shows #VALUE!. Look at its quantity. A cell for calculating holds only a number.',
+      `D${OFFER.sum} shows #NAME?. Click it and read the name of the formula letter by letter.`,
+      'Look at the column "With discount". Is the discount of 5% in every line? H1 has to stay fixed in the formula: $H$1. Correct E2 and copy it down.',
+      `Does the sum in E${OFFER.sum} begin at the first line and end at the last one?`,
+      `Now B${OFFER.each} shows #DIV/0!. It divides by the number of boxes, and that cell is empty. There are ${OFFER.inVan} boxes.`,
+      'Save the file and bring it here.',
+    ],
+    check: { accept: 'xlsx', run: checkOffer },
+  },
+  {
     id: 'real-two-step',
     day: 5,
     title: 'Protect your own email account',
@@ -247,10 +291,30 @@ export const REAL_TASKS: RealTask[] = [
     confirm: ['Windows says "You\'re up to date".', 'The quick scan found no threats.', 'I can lock the PC with two keys.'],
   },
   {
+    id: 'real-paper',
+    day: 5,
+    title: 'Find the fraud on paper',
+    minutes: 8,
+    extra: true,
+    competences: ['4.1', '1.2'],
+    skills: ['phishing', 'scam-screen'],
+    why: 'Eight messages, two of them are real. On paper you have time to look, and this is exactly what helps.',
+    file: 'phishing-examples.pdf',
+    steps: [
+      'Print the file, or open it on the screen. Do not look at the last page yet.',
+      'Read each message. Who sent it? What does it want? Is there a hurry, a fear or a secret?',
+      'Tick "Real" or "Fraud", and write down the first sign that you saw.',
+      'Now compare with the answers on the last page.',
+      'Keep the pages for the call with your mentor.',
+    ],
+    confirm: ['I found the two messages that are real.', 'I know what to do when somebody writes about a new bank account.'],
+  },
+  {
     id: 'real-ai',
     day: 6,
     title: 'Use a real AI for a real text',
     minutes: 12,
+    extra: true,
     competences: ['3.1', '1.2', '4.2'],
     skills: ['ask-ai', 'check-ai', 'ai-private'],
     why: 'In the course the answers were prepared. A real assistant answers anything, and now you know what to watch for.',
@@ -281,6 +345,26 @@ export const REAL_TASKS: RealTask[] = [
       'Write the line under it: picture, maker, licence.',
     ],
     confirm: ['I found the licence of the picture.', 'The name of the maker stands under it.'],
+  },
+  {
+    id: 'real-budget',
+    day: 6,
+    title: 'Make your own budget',
+    minutes: 12,
+    competences: ['3.1', '3.4'],
+    skills: ['sum', 'fixed-cell'],
+    why: 'What comes in, what goes out, what is left. You use formulas again, this time for yourself.',
+    file: 'monthly-budget.xlsx',
+    steps: [
+      'Download the file and open it. If Excel shows a yellow bar at the top, click "Enable Editing".',
+      'Write your plan for one month in column B. When you do not know a number, guess. You can also use invented numbers.',
+      'Next to "Income together", add up the income with =SUM. Do the same for the costs next to "Costs together".',
+      'In the last line, calculate the income minus the costs.',
+      'Copy the three formulas into column C: click the cell, Ctrl + C, click the cell beside it, Ctrl + V. During the month you write there what it really was.',
+      'Change one number. Does the last line follow?',
+      'Save the file and bring it here. Nobody else sees it.',
+    ],
+    check: { accept: 'xlsx', run: checkBudget },
   },
   {
     id: 'real-ready',
