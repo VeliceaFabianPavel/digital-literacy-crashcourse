@@ -2,6 +2,7 @@ import { realById, type Point, type RealTask } from '@lumen/content';
 import { useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router';
 import css from '../course/course.module.css';
+import { putThing } from '../course/db.ts';
 import { record, useCourse } from '../course/store.ts';
 import { DoneBox, Head, Page } from '../course/ui.tsx';
 import { HandInError, readHandIn } from '../lib/handin.ts';
@@ -31,8 +32,11 @@ function HandIn({ task, tries, checked }: { task: RealTask; tries: number; check
     if (!file) return;
     setProblem(null);
     try {
-      const found = check.run(await readHandIn(file, check.accept));
+      const handed = await readHandIn(file, check.accept);
+      const found = check.run(handed);
       const ok = found.every((p) => p.ok);
+      // His best file goes into the folder that he downloads at the end. It stays in this browser.
+      if (ok) await putThing(`handed:${task.id}`, handed.bytes);
       setPoints(found);
       play(ok ? 'done' : 'look');
       checked(ok);

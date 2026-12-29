@@ -7,7 +7,7 @@
 - [x] Phase 4: browser, email, meeting, chat; days 2 and 3
 - [x] Phase 5: word processor and spreadsheet; day 4 with its three practice files
 - [x] Phase 6: passwords, Windows Security, AI assistant with prepared answers, picture library; days 5 and 6
-- [ ] Phase 7: troubleshooting and final assessment
+- [x] Phase 7: faults, comfort, getting help; the final assessment with its report and the folder to keep. Every task of all seven days was played again by every route
 - [ ] Phase 8: all practice files and the mentor handbook
 - [ ] Phase 9: server, sync, mentor page, static build, deployment
 - [ ] Phase 10: full pass

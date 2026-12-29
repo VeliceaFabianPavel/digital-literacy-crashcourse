@@ -45,7 +45,7 @@ export function DayEnd() {
   if (!day) return <Navigate to="/" replace />;
   const ready = canEnd(n, course);
   const ended = Boolean(course.days[n]);
-  const open = linesOf(n, course, today(), true).filter((l) => !l.done && l.kind !== 'end');
+  const open = linesOf(n, course, today(), true).filter((l) => !l.done && !l.extra && l.kind !== 'end');
   const again = reviewsOn(course, today()).filter((r) => r.done && !skills.includes(r.skill)).map((r) => r.skill);
   const shown = [...skills.slice(-SHOWN), ...again.slice(0, 1)].flatMap((id) => skillById(id) ?? []);
   const finish = async () => {

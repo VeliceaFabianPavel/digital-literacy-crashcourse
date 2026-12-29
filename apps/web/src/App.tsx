@@ -1,11 +1,13 @@
 import { Component, lazy, Suspense, useEffect, type ReactNode } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router';
 import css from './course/course.module.css';
+import { Assessment } from './pages/Assessment.tsx';
 import { Check } from './pages/Check.tsx';
 import { DayEnd } from './pages/DayEnd.tsx';
 import { Files } from './pages/Files.tsx';
 import { Learn } from './pages/Learn.tsx';
 import { Real } from './pages/Real.tsx';
+import { Report } from './pages/Report.tsx';
 import { Review } from './pages/Review.tsx';
 import { Settings } from './pages/Settings.tsx';
 import { Skills } from './pages/Skills.tsx';
@@ -59,6 +61,8 @@ export const App = () => (
           <Route path="/learn/:skill/:step" element={<Learn />} />
           <Route path="/review/:skill" element={<Review />} />
           <Route path="/check" element={<Check />} />
+          <Route path="/assessment" element={<Assessment />} />
+          <Route path="/assessment/report" element={<Report />} />
           <Route path="/real/:id" element={<Real />} />
           <Route path="/pc" element={<OwnPc />} />
           <Route path="/skills" element={<Skills />} />

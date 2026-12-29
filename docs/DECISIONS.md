@@ -16,3 +16,8 @@
 | Own small service worker script | It only needs a list of files with a version. A library would add more than it saves |
 | Every practice file carries a hidden number | He may rename a file as he likes, and the check still knows which one it is |
 | The Windows version is current Windows 11 (26H2) | The brief says to assume this when there is no answer |
+| The final assessment has no "right" or "wrong" before the end | The brief asks for a morning without hints. A check button per request would be a hint |
+| He may do the assessment on the next day | Day 7 has five short skills before it. The first page of the assessment says that a clear head helps more |
+| A screenshot in the practice PC is a list of visible words with their places | The check can read what is in the picture, also a pay list that he sent by mistake, and nothing has to be drawn as pixels |
+| The three emails count as three results | They need three different skills, and the report must say which one to repeat |
+| Each day has a core and a part "If you have time" | He has one hour a day. The core of a day stays near one hour, a test watches this, and the day can end without the rest. Day 4 needs about 85 minutes because the CV is on it, and the page says that it may take two evenings |

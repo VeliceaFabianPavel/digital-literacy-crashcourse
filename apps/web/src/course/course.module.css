@@ -17,6 +17,7 @@
 .lines { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink); font-variant-numeric: tabular-nums; }
 .lines li { border-bottom: 1px solid var(--rule); }
 .lines li:last-child { border-bottom: 0; }
+.ifTime { margin: 0; padding: 22px 24px 10px; border-top: 1.5px solid var(--ink); font-size: 1.0625rem; }
 .line { display: grid; grid-template-columns: 34px minmax(0, 1fr) 64px 28px; gap: 12px; align-items: center; min-height: 54px; padding: 9px 24px; text-decoration: none; color: var(--ink); }
 a.line:hover { background: #f1f3f2; }
 .line .no { color: var(--ink-soft); }
@@ -110,4 +111,13 @@ a.line:hover { background: #f1f3f2; }
   .note { padding: 12px 16px; }
   .words { columns: 1; }
   .next { width: 100%; }
+}
+.result { font-size: 1.3125rem; font-weight: 700; }
+
+@media print {
+  .top nav, .noPrint { display: none; }
+  .page { max-width: none; padding: 0; }
+  .sheet { border: 0; }
+  .body { padding: 0; }
+  .points li, .table tr { break-inside: avoid; }
 }
