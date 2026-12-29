@@ -1,16 +1,11 @@
 import { find, openNode, plugIn, recycle, splitName, winOf, type FileContent, type Pc } from '@lumen/sim';
 import { invoiceDoc, letter, pdf, photo, put, sheetFile, sheetOf, wordDoc, words } from '../build.ts';
 import { CUSTOMERS, PRODUCTS, SUPPLIERS } from '../company.ts';
-import { at, click, double, drag, explorerAt, fileOpen, go, has, hover, inFolder, inFront, judge, openOn, placeText, press, right, selected, type, typeEnter, whereIs } from '../steps.ts';
+import { at, click, double, drag, explorerAt, fileOpen, go, has, hover, inFolder, judge, openOn, placeText, press, right, selected, type, typeEnter, whereIs } from '../steps.ts';
 import type { Skill, Task } from '../types.ts';
+import { openExplorer, openFolder, putAll, type Files } from './shared.ts';
 
-type Files = [path: string, content: FileContent, modified?: string][];
-const putAll = (pc: Pc, files: Files): void => {
-  for (const [path, content, modified] of files) put(pc, path, content, modified);
-};
 const nameOf = (path: string): string => path.split('/').at(-1) ?? '';
-const openExplorer = click('task:explorer', 'Click the yellow folder at the bottom. It opens File Explorer.', inFront('explorer'));
-const openFolder = (name: string) => click(`nav:${name}`, `On the left, click ${name}.`, explorerAt(name));
 
 /* 1. Two windows side by side */
 
