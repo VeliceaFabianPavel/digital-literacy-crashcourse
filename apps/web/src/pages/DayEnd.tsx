@@ -1,4 +1,4 @@
-import { canEnd, dayOf, doneOn, linesOf, reviewsOn, skillById } from '@lumen/content';
+import { canEnd, dayOf, doneOn, LAST_DAY, linesOf, skillById } from '@lumen/content';
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router';
 import css from '../course/course.module.css';
@@ -46,8 +46,7 @@ export function DayEnd() {
   const ready = canEnd(n, course);
   const ended = Boolean(course.days[n]);
   const open = linesOf(n, course, today(), true).filter((l) => !l.done && !l.extra && l.kind !== 'end');
-  const again = reviewsOn(course, today()).filter((r) => r.done && !skills.includes(r.skill)).map((r) => r.skill);
-  const shown = [...skills.slice(-SHOWN), ...again.slice(0, 1)].flatMap((id) => skillById(id) ?? []);
+  const shown = skills.slice(-SHOWN).flatMap((id) => skillById(id) ?? []);
   const finish = async () => {
     if (!ended) await record({ kind: 'day', day: n });
     await go('/');
@@ -64,12 +63,16 @@ export function DayEnd() {
           {!ready && <><p>{t.end.notYet}</p><div className={css.actions}><Link className={css.next} to="/">{t.end.backToDay}</Link></div></>}
           {ready && (
             <>
-              <h2>{t.end.before}</h2>
-              <ul className={css.points}>{shown.map((s) => <li key={s.id} data-ok="true"><Tick size={18} /><span>{s.can.charAt(0).toUpperCase() + s.can.slice(1)}.</span></li>)}</ul>
+              {shown.length > 0 && (
+                <>
+                  <h2>{t.end.before}</h2>
+                  <ul className={css.points}>{shown.map((s) => <li key={s.id} data-ok="true"><Tick size={18} /><span>{s.can.charAt(0).toUpperCase() + s.can.slice(1)}.</span></li>)}</ul>
+                </>
+              )}
               <WhatYouDid skills={skills} />
               <p><a href={materialUrl(`cheat-sheet-day-${n}.pdf`)} target="_blank" rel="noreferrer">{t.end.sheet}</a></p>
-              {open.length > 0 && <div><p>{t.end.left}</p><ul>{open.map((l) => <li key={l.kind + l.id}>{l.title}</li>)}</ul></div>}
-              {!ended && <p className={css.soft}>{t.end.see}</p>}
+              {open.length > 0 && <div><p>{n === LAST_DAY ? t.end.leftAtTheEnd : t.end.left}</p><ul>{open.map((l) => <li key={l.kind + l.id}>{l.title}</li>)}</ul></div>}
+              {!ended && <p className={css.soft}>{n === LAST_DAY ? t.end.seeAtTheEnd : t.end.see}</p>}
               <div className={css.actions}><button type="button" className={css.next} data-next="" onClick={() => void finish()}>{ended ? t.end.backToDay : t.end.finish(n)}</button></div>
             </>
           )}

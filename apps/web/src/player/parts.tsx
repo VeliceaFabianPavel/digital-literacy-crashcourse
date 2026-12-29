@@ -25,10 +25,13 @@ export const KeyCaps = ({ keys }: { keys: string }) => (
   </span>
 );
 
+/** Keeps "E-27" and "-whiskey" on one line. A break after the hyphen would look like a space. */
+export const together = (text: string): string => text.replace(/-(?=\d)|(?<=^|[\s"])-(?=\w)/g, '-\u2060');
+
 export const Asks = ({ from, text }: { from: Colleague; text: string }) => (
   <section>
     <p className={css.who}><b>{PEOPLE[from].name}</b>, {ROLES[from].toLowerCase()}</p>
-    <p className={css.ask}>{text}</p>
+    <p className={css.ask}>{together(text)}</p>
   </section>
 );
 

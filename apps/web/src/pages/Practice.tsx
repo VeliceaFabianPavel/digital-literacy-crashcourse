@@ -22,6 +22,8 @@ interface Props {
   next: () => void;
   skip?: () => void;
   nextLabel?: string;
+  /** Stands in the bar at the top in place of the name of the mode. */
+  heading?: string;
 }
 
 /** The task that he left in the middle, so that he can go on at the same place. */
@@ -53,7 +55,7 @@ function usePausedBench(task: Task, day: number, mode: PracticeMode): { bench: B
   return ready;
 }
 
-export default function Practice({ task, day, mode, leave, next, skip, nextLabel }: Props) {
+export default function Practice({ task, day, mode, leave, next, skip, nextLabel, heading = t.modes[mode] }: Props) {
   const wide = useWide();
   const ready = usePausedBench(task, day, mode);
   const [best] = useState(() => bestTime(courseState(), task.id));
@@ -91,5 +93,5 @@ export default function Practice({ task, day, mode, leave, next, skip, nextLabel
     );
   }
   if (mode === 'help') return <WithHelp bench={bench} leave={leave} finish={guided} next={next} />;
-  return <Alone bench={bench} mode={t.modes[mode]} best={best} leave={leave} finish={(pc, result) => void finish(bench, pc, result)} next={next} skip={skip} {...(nextLabel && { nextLabel })} />;
+  return <Alone bench={bench} mode={heading} best={best} leave={leave} finish={(pc, result) => void finish(bench, pc, result)} next={next} skip={skip} {...(nextLabel && { nextLabel })} />;
 }

@@ -1,6 +1,6 @@
 import { ALL_TASKS } from '@lumen/content';
 import { expect, test } from '@playwright/test';
-import { act, openTask } from './play.ts';
+import { act, openTask, textOf } from './play.ts';
 
 test('he closes the note, and the guided task still brings him to the goal', async ({ page }) => {
   const steps = ALL_TASKS.find((task) => task.id === 'ai-answer.practice')?.guide ?? [];
@@ -15,7 +15,7 @@ test('he closes the note, and the guided task still brings him to the goal', asy
   await expect(async () => {
     const back = page.getByRole('button', { name: 'Take me back to this step' });
     if (await back.isVisible()) await back.click();
-    const said = (await now.textContent()) ?? '';
+    const said = await textOf(now);
     const step = steps.find((s) => said.startsWith(s.say));
     if (step) await act(page, step.act);
     await expect(page.locator('[data-next]')).toBeVisible({ timeout: 1500 });

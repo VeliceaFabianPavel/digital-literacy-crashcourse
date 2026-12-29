@@ -1,6 +1,6 @@
 import { ALL_TASKS } from '@lumen/content';
 import { expect, test } from '@playwright/test';
-import { act, doStep, openTask } from './play.ts';
+import { act, doStep, openTask, textOf } from './play.ts';
 
 const only = new RegExp(process.env.TASK ?? '');
 const tasks = ALL_TASKS.filter((task) => only.test(task.id));
@@ -30,14 +30,14 @@ for (const task of tasks) {
     const stay = page.getByRole('button', { name: 'I see. Continue' });
     if (await stay.isVisible()) await stay.click();
     await page.locator('[data-check]').click();
-    await expect(page.locator('aside [role=status]').first()).toContainText(task.wrong.expect);
+    await expect.poll(() => textOf(page.locator('aside [role=status]').first())).toContain(task.wrong.expect);
   });
 
   if (task.id.endsWith('.practice')) {
     test(`${task.id}: guided, one instruction at a time`, async ({ page }) => {
       await openTask(page, task.id, 'help');
       for (const step of task.guide) {
-        await expect(page.locator('[aria-current=step]')).toContainText(step.say);
+        await expect.poll(() => textOf(page.locator('[aria-current=step]'))).toContain(step.say);
         await act(page, step.act);
       }
       await expect(page.locator('[data-next]')).toBeVisible();

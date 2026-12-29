@@ -62,7 +62,7 @@ export function Check() {
   };
   return (
     <Suspense fallback={<p style={{ padding: 24 }}>{t.bench.loading}</p>}>
-      <Practice key={skill.id} task={skill.alone} day={skill.day} mode="check" leave={() => void go('/')} next={() => setAt(at + 1)} skip={() => void skip()} />
+      <Practice key={skill.id} task={skill.alone} day={skill.day} mode="check" heading={t.check.job(at + 1, FIRST_LOOK.length)} leave={() => void go('/')} next={() => setAt(at + 1)} skip={() => void skip()} />
     </Suspense>
   );
 }

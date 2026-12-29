@@ -2,7 +2,7 @@ import type { Step } from '@lumen/content/types';
 import { setPrefs, usePrefs } from '../lib/prefs.ts';
 import { t } from '../text/en.ts';
 import css from './bench.module.css';
-import { KeyCaps, Tick } from './parts.tsx';
+import { KeyCaps, Tick, together } from './parts.tsx';
 import type { Demo } from './useDemo.ts';
 
 /** The steps as lines on a docket: done, now, and still to come. */
@@ -14,7 +14,7 @@ export function StepLines({ steps, index, only = 2 }: { steps: Step[]; index: nu
           <li key={s.say + i} data-now={i === index ? '' : undefined} aria-current={i === index ? 'step' : undefined}>
             <span className={css.tick}>{i < index && <Tick size={13} />}</span>
             <span>
-              {s.say}
+              {together(s.say)}
               {i === index && s.act.do === 'press' && <><br /><KeyCaps keys={s.act.keys} /></>}
             </span>
           </li>

@@ -32,7 +32,7 @@ export function Start() {
   const [at, setAt] = useState(0);
   const input = useRef<HTMLInputElement>(null);
   const notPart = useNotPart();
-  useEffect(() => input.current?.focus(), []);
+  useEffect(() => { input.current?.focus(); }, []);
 
   const hits = searchStart(store.get(), query);
   const current = hits[at] ?? hits[0];

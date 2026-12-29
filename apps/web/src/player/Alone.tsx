@@ -6,7 +6,7 @@ import { t } from '../text/en.ts';
 import { secondsOn, type Bench } from './bench.ts';
 import css from './bench.module.css';
 import { DoneBox, MishapBox, useMishap } from './Outcome.tsx';
-import { Asks, Box, KeyCaps, Ring } from './parts.tsx';
+import { Asks, Box, KeyCaps, Ring, together } from './parts.tsx';
 import { SeeIt } from './SeeIt.tsx';
 import { targetOf } from './tracker.ts';
 import { useGuide } from './useGuide.ts';
@@ -83,13 +83,13 @@ export function Alone({ bench, mode, best, leave, finish, next, skip, nextLabel 
       {!done && accident.mishap && <MishapBox say={accident.mishap.say} goBack={accident.goBack} stay={accident.stay} />}
       {!done && !accident.mishap && (
         <>
-          {verdict && !verdict.ok && <Box tone="red" title={t.bench.notYet}><p>{verdict.why}</p></Box>}
+          {verdict && !verdict.ok && <Box tone="red" title={t.bench.notYet}><p>{together(verdict.why)}</p></Box>}
           <button type="button" className={css.main} data-check="" onClick={check}>{t.bench.check}</button>
           {open && help > 0 && (
             <Box tone="plain" title={t.bench.helpTitles[Math.min(help, 3) - 1]}>
-              {help === 1 && <p>{task.hints.question}</p>}
-              {help === 2 && <p>{task.hints.area}</p>}
-              {help >= 3 && <p>{step ? step.say : t.bench.readyToCheck}</p>}
+              {help === 1 && <p>{together(task.hints.question)}</p>}
+              {help === 2 && <p>{together(task.hints.area)}</p>}
+              {help >= 3 && <p>{step ? together(step.say) : t.bench.readyToCheck}</p>}
               {help >= 3 && step?.act.do === 'press' && <KeyCaps keys={step.act.keys} />}
               <button type="button" className={css.link} data-stuck="" onClick={more}>{help < 3 ? t.bench.more : t.bench.watch}</button>
             </Box>

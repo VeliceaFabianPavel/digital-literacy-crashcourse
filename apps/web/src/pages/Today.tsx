@@ -33,23 +33,26 @@ export function Today() {
   const n = Number(params.n ?? current);
   const day = dayOf(n) ?? dayOf(1);
   if (!day) return null;
-  const isNow = n === current && !course.days[n];
-  const lines = linesOf(n, course, today(), isNow);
+  const finished = Boolean(course.days[LAST_DAY]) && params.n === undefined;
+  const isNow = finished || (n === current && !course.days[n]);
+  // After the last day only reviews and open work on his own PC are left.
+  const lines = linesOf(n, course, today(), isNow).filter((l) => !finished || l.kind === 'review' || (l.kind === 'real' && !l.done));
   const core = lines.filter((l) => !l.extra);
   const extra = lines.filter((l) => l.extra);
   const next = core.findIndex((l) => !l.done && (l.kind !== 'end' || canEnd(n, course)));
   const minutes = core.reduce((sum, l) => sum + l.minutes, 0);
-  const finished = Boolean(course.days[LAST_DAY]) && params.n === undefined;
   return (
     <Page>
       <div className={css.sheet}>
         <div className={css.head}>
           <BreadTag day={n} className={css.tag} />
           <h1>{finished ? t.today.finished : day.title}</h1>
-          <p className={css.meta}>{t.today.day(n)}, {t.today.about(minutes)}<br />{t.today.lines(core.filter((l) => l.done).length, core.length)}</p>
+          {!finished && <p className={css.meta}>{t.today.day(n)}, {t.today.about(minutes)}<br />{t.today.lines(core.filter((l) => l.done).length, core.length)}</p>}
           <p className={css.goal}>{finished ? t.today.finishedText : day.goal}</p>
-          {isNow && minutes > LONG && <p className={css.long}>{t.today.long}</p>}
+          {finished && <p className={css.long}><Link to="/assessment/report">{t.today.result}</Link></p>}
+          {!finished && isNow && minutes > LONG && <p className={css.long}>{t.today.long}</p>}
         </div>
+        {finished && !core.length && <p className={css.body}>{t.today.noReview}</p>}
         <ol className={css.lines}>
           {core.map((line, i) => <LineRow key={`${line.kind}${line.id}`} line={line} no={i + 1} now={i === next && n <= current} waits={line.kind === 'end' && !canEnd(n, course)} />)}
         </ol>

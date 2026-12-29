@@ -1,7 +1,7 @@
 import { findTarget } from '@lumen/content/target';
 import type { Action, Step } from '@lumen/content/types';
 import type { Pc } from '@lumen/sim';
-import { expect, type ElementHandle, type Page } from '@playwright/test';
+import { expect, type ElementHandle, type Locator, type Page } from '@playwright/test';
 
 const KEYS: Record<string, string> = { Left: 'ArrowLeft', Right: 'ArrowRight', Up: 'ArrowUp', Down: 'ArrowDown', Esc: 'Escape', Win: 'Meta', Ctrl: 'Control' };
 const keysOf = (keys: string) => keys.split('+').map((k) => KEYS[k] ?? (k.length === 1 ? k.toLowerCase() : k)).join('+');
@@ -145,6 +145,9 @@ export async function act(page: Page, action: Action): Promise<void> {
 }
 
 const pcOf = (page: Page): Promise<Pc> => page.evaluate(() => (window as unknown as { practicePc: () => Pc }).practicePc());
+
+/** The words on the page. The page puts a sign without width into codes such as E-27, so that they stay on one line. */
+export const textOf = async (place: Locator): Promise<string> => ((await place.textContent()) ?? '').replaceAll('\u2060', '');
 
 /** Does one step of a guide and waits until its result is there. */
 export async function doStep(page: Page, step: Step): Promise<void> {
