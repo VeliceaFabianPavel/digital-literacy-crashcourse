@@ -550,7 +550,7 @@ export const REPAIR_SKILLS: Skill[] = [
         id: 'q-keep-safe-1', competence: '4.2', ask: 'A calculator app wants to see your contacts. What do you do?',
         options: [
           { text: 'I say no.', right: true, because: 'A calculator does not need the phone numbers of your friends. If it does not work without them, take a different one.' },
-          { text: 'I say yes, otherwise it does not work.', because: 'Try no first. Almost always the app works.' },
+          { text: 'I say yes, otherwise it does not work.', because: 'Try no first. Often the app works without them.' },
           { text: 'I say yes. My contacts are not secret.', because: 'They are the data of other people. They did not say yes.' },
         ],
       },

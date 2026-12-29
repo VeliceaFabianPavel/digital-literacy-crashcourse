@@ -268,9 +268,9 @@ export const FRAUD_SKILLS: Skill[] = [
       {
         id: 'q-phishing-1', competence: '1.2', ask: 'Who owns the page tarnbank.example.secure-login.example/card?',
         options: [
-          { text: 'secure-login.example', right: true, because: 'Go to the first single slash and read to the left. The last two parts are the owner. Everything before that can be invented.' },
+          { text: 'secure-login.example', right: true, because: 'Go to the first single slash and read to the left. First comes the ending, such as .example, and then the owner. Everything further left can be invented.' },
           { text: 'tarnbank.example', because: 'It stands at the front so that you see it first. The owner is directly before the slash.' },
-          { text: 'You cannot know that.', because: 'You can. The two parts directly before the first single slash are always the owner.' },
+          { text: 'You cannot know that.', because: 'You can. Go to the first single slash and read to the left: the ending, then the owner.' },
         ],
       },
       {
@@ -311,7 +311,7 @@ export const FRAUD_SKILLS: Skill[] = [
       {
         id: 'q-scam-1', competence: '4.1', ask: 'Your daughter writes from an unknown number: "My phone is broken, this is my new one. Can you pay something for me today?" What do you do?',
         options: [
-          { text: 'I call her old number.', right: true, because: 'If she answers, you know it. This trick is one of the most common ones.' },
+          { text: 'I call her old number.', right: true, because: 'If she answers, you know it. Many people get this message, also people without a daughter.' },
           { text: 'I ask in the same chat if it is really her.', because: 'The thief says yes. Always check on another way.' },
           { text: 'I pay, because she needs help.', because: 'The money is gone in seconds and does not come back. One call first.' },
         ],
@@ -319,7 +319,7 @@ export const FRAUD_SKILLS: Skill[] = [
       {
         id: 'q-scam-2', competence: '5.1', ask: 'A man calls and says: "I am from Windows support, your PC sends errors. Please open this page, so that I can help." What is he?',
         options: [
-          { text: 'A thief. I hang up.', right: true, because: 'Nobody from Microsoft calls you by himself. With this page he would control your PC.' },
+          { text: 'A thief. I hang up.', right: true, because: 'Microsoft does not call you when you did not ask for help. With this page he would control your PC.' },
           { text: 'A technician. I open the page.', because: 'He would see your screen, open your bank and ask you to look away for a moment.' },
           { text: 'Maybe real. I ask for his name.', because: 'He has a name, a number and a friendly voice ready. Hang up.' },
         ],

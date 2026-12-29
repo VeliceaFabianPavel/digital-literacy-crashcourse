@@ -753,7 +753,7 @@ export const DAY3: Skill[] = [
         id: 'q-cc-1', competence: '2.5', ask: 'Ruth sends birthday wishes to Tomas, and all 30 people of the company group got the message. You want to say "Happy birthday" too. What do you use?',
         options: [
           { text: 'A new message to Tomas.', right: true, because: 'Tomas gets it, and the others can go on working.' },
-          { text: 'Reply all.', because: 'Then 30 people read it. If everybody does this, each person gets 900 messages.' },
+          { text: 'Reply all.', because: 'Then 30 people read it. If everybody does this, each of them gets 30 messages about one birthday.' },
           { text: 'Reply.', because: 'This goes to Ruth, who sent the message, and not to Tomas.' },
         ],
       },
@@ -811,7 +811,7 @@ export const DAY3: Skill[] = [
         id: 'q-tone-2', competence: '2.6', ask: 'You apply for a job. The company searches for your name online. What can they find?',
         options: [
           { text: 'Everything that is public: old comments, photos, profiles.', right: true, because: 'Search for your own name from time to time. Many profiles have a setting for who can see them.' },
-          { text: 'Only what I sent them.', because: 'A search takes one minute, and most companies do it.' },
+          { text: 'Only what I sent them.', because: 'A search takes one minute, and it also finds old comments.' },
           { text: 'Nothing, because it is forbidden to look.', because: 'Public pages can be read by everybody.' },
         ],
       },
@@ -836,7 +836,7 @@ export const DAY3: Skill[] = [
       {
         id: 'q-meeting-1', competence: '2.1', ask: 'You speak in a meeting, but nobody reacts. What do you check first?',
         options: [
-          { text: 'If my microphone is off.', right: true, because: 'This is the reason most of the time. Look for the microphone with a line through it.' },
+          { text: 'If my microphone is off.', right: true, because: 'This is often the reason. Look for the microphone with a line through it.' },
           { text: 'If the internet is broken.', because: 'Possible. But if you still see the others moving, the internet works.' },
           { text: 'I start the PC again.', because: 'First try the quick thing: one click on the microphone.' },
         ],

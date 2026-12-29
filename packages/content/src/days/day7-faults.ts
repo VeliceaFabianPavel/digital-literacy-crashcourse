@@ -456,7 +456,7 @@ export const FAULT_SKILLS: Skill[] = [
       {
         id: 'q-printer-1', competence: '5.1', ask: 'You clicked Print, and nothing comes out. What is a good next step?',
         options: [
-          { text: 'I look at the printer: light, paper, message.', right: true, because: 'Most of the time the reason is there. Your document waits in the meantime.' },
+          { text: 'I look at the printer: light, paper, message.', right: true, because: 'Often the reason is there. Your document waits in the meantime.' },
           { text: 'I click Print some more times.', because: 'Then many copies wait, and later they all come out.' },
           { text: 'I install the printer again.', because: 'This is the last thing to try, not the first.' },
         ],

@@ -88,14 +88,14 @@ const licenceAlone: Task = {
   minutes: 7,
   competences: ['3.3', '3.1', '1.3'],
   from: 'ruth',
-  ask: `Our rye flour gets a new bag. Please put a wheat or rye picture from Picture Shelf (${SHELF_SITE}) into "Label rye flour". The printer will cut the picture round, so we must be allowed to change it. And of course we sell the bag. Do not forget the name of the photographer.`,
+  ask: `Our rye flour gets a new bag. Please put a wheat or rye picture from Picture Shelf (${SHELF_SITE}) into "Label rye flour". The print shop will cut the picture round, so we must be allowed to change it. And of course we sell the bag. Do not forget the name of the photographer.`,
   start(pc) {
     put(pc, LABEL, wordDoc(letter(para('Rye flour', 'title'), '', `16 kg. ${COMPANY.name}, ${COMPANY.address}`)));
     openLarge(pc, LABEL);
   },
   goal: (pc) => verdict(
     'D Lund allows both: to change the picture and to sell the bag. The name stands on the label.',
-    pictureProblem(pc, LABEL, [SHOTS.field], { ...WHY_NOT, [SHOTS.sheaf.image]: 'The picture with the sheaf has the letters ND: you may use it, but not change it. The printer wants to cut it round. That is a change.' }),
+    pictureProblem(pc, LABEL, [SHOTS.field], { ...WHY_NOT, [SHOTS.sheaf.image]: 'The picture with the sheaf has the letters ND: you may use it, but not change it. The print shop wants to cut it round. That is a change.' }),
   ),
   guide: [
     ...getPicture('Wheat', SHOTS.field, 'We sell the bag, so NC is out. We cut the picture, so ND is out. Click "Download" under the wheat field.'),
@@ -107,7 +107,7 @@ const licenceAlone: Task = {
   ],
   wrong: { act: [go.click('task:browser'), go.typeEnter('address-bar', `${SHELF_SITE}/wheat`), go.click('download:sheaf'), ...insertFast(2, SHOTS.sheaf), go.press('Ctrl+S')], expect: 'letters ND' },
   hints: { question: 'We sell it and we cut it. Which letters in a licence forbid one of these?', area: `The page ${SHELF_SITE}/licences explains the letters.` },
-  reply: 'The printer has it. He asked "Are you sure that you may cut it?", and I could say yes.',
+  reply: 'The print shop has it. They asked: "Are you sure that you may cut it?" I could say yes.',
   keep: LABEL,
 };
 
