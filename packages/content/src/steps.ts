@@ -39,6 +39,12 @@ export function judge(said: string, ...tests: [passed: boolean, why: string][]):
   return failed ? { ok: false, why: failed[1] } : { ok: true, said };
 }
 
+/** The first problem gives the answer of the check. */
+export const verdict = (said: string, ...problems: (string | null | false | undefined)[]): Verdict => {
+  const why = problems.find((p) => p);
+  return why ? { ok: false, why } : { ok: true, said };
+};
+
 export const has = (pc: Pc, path: string): boolean => Boolean(find(pc.fs, path));
 export const at = (pc: Pc, path: string): FsNode | undefined => find(pc.fs, path);
 

@@ -23,7 +23,7 @@
 .side ul { flex: 1; overflow: auto; margin: 0; padding: 12px; list-style: none; }
 .side li { margin-bottom: 10px; line-height: 1.4; }
 .side form, .chat form { display: flex; gap: 6px; padding: 8px; border-top: 1px solid var(--w-line); }
-.side input, .chat input { flex: 1; min-width: 0; height: 34px; padding: 0 10px; border: 1px solid var(--w-line-strong); border-radius: 4px; background: var(--w-layer); color: inherit; font: inherit; font-size: var(--t13); }
+.side input, .chat textarea { flex: 1; min-width: 0; height: 34px; padding: 0 10px; border: 1px solid var(--w-line-strong); border-radius: 4px; background: var(--w-layer); color: inherit; font: inherit; font-size: var(--t13); }
 .side form button, .chat form button { width: 36px; border: 0; border-radius: 4px; background: var(--w-accent); color: var(--w-on-accent); display: grid; place-items: center; }
 .picker { position: absolute; right: 12px; top: 66px; z-index: 10; width: 330px; max-height: calc(100% - 78px); overflow: auto; padding: 14px; background: var(--w-layer); color: var(--w-text); border-radius: 8px; box-shadow: var(--w-shadow); }
 .picker h3 { margin: 0 0 8px; font-size: var(--t14); }
@@ -47,7 +47,9 @@
 .chat section li[data-mine] { margin-left: auto; }
 .chat section li p { margin: 0 0 2px; }
 .chat time { color: var(--w-text-2); font-size: var(--t12); }
-.chat section li .bubble { padding: 8px 12px; background: var(--w-bg); border-radius: 6px; line-height: 1.45; }
+.chat section li .bubble { white-space: pre-line; padding: 8px 12px; background: var(--w-bg); border-radius: 6px; line-height: 1.45; }
 .chat section li[data-mine] .bubble { background: var(--w-accent-soft); }
 .chat section li button { position: absolute; right: 4px; top: -4px; width: 28px; height: 26px; border: 1px solid var(--w-line); border-radius: 4px; background: var(--w-layer); color: var(--w-accent); display: grid; place-items: center; }
 .none { margin: auto; color: var(--w-text-2); }
+.chat form { align-items: end; }
+.chat textarea { height: auto; min-height: 34px; padding: 7px 10px; line-height: 1.35; resize: none; }

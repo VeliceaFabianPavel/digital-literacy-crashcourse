@@ -41,7 +41,7 @@ export default function Chat({ id }: { id: string }) {
               <li ref={end} aria-hidden="true" />
             </ul>
             <form onSubmit={(e) => { e.preventDefault(); send(); }}>
-              <input data-t="chat-text" aria-label={`Message to ${channel.name}`} placeholder={`Write to ${channel.name}`} value={data.draft} spellCheck={false} autoComplete="off" onChange={(e) => { const draft = e.target.value; change((d) => { d.draft = draft; }); }} />
+              <textarea rows={Math.min(5, data.draft.split('\n').length)} data-t="chat-text" aria-label={`Message to ${channel.name}`} placeholder={`Write to ${channel.name}`} value={data.draft} spellCheck={false} autoComplete="off" onChange={(e) => { const draft = e.target.value; change((d) => { d.draft = draft; }); }} onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } }} />
               <button type="submit" aria-label="Send" data-t="chat-send"><Send16Regular /></button>
             </form>
           </section>

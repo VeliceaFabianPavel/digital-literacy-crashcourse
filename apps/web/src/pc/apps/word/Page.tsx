@@ -1,5 +1,5 @@
 import {
-  addTableRow, backspace, blockText, caret, deleteNext, editWord, insertText, isCaret, ordered, setTableCell, splitLine, typosIn, win, type Block, type Doc, type Edit, type Point, type Run, type Span, type Table, type WordData,
+  addTableRow, backspace, blockText, caret, deleteNext, editWord, insertText, isCaret, ordered, removeBlock, setTableCell, splitLine, typosIn, win, type Block, type Doc, type Edit, type Point, type Run, type Span, type Table, type WordData,
 } from '@lumen/sim';
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent } from 'react';
 import { flushSync } from 'react-dom';
@@ -247,7 +247,15 @@ export function Page({ id, data, look, clearLook, setCell }: PageProps) {
       >
         {data.doc.blocks.map((b, i) => {
           if (b.kind === 'break') return <div key={i} contentEditable={false} className={css.break} data-t="page-gap"><span>Page Break</span></div>;
-          if (b.kind === 'picture') return <div key={i} contentEditable={false}><Picture image={b.image} alt={b.alt} /></div>;
+          if (b.kind === 'picture') {
+            return (
+              <div key={i} contentEditable={false}>
+                <button type="button" className={css.picture} aria-label={`Picture: ${b.alt}. Press Delete to remove it.`} data-t={`picture:${b.alt}`} onClick={(e) => e.currentTarget.focus()} onKeyDown={(e) => { if (e.key !== 'Delete' && e.key !== 'Backspace') return; e.preventDefault(); e.stopPropagation(); store.update((pc) => removeBlock(pc, id, i)); }}>
+                  <Picture image={b.image} alt={b.alt} />
+                </button>
+              </div>
+            );
+          }
           if (b.kind === 'table') return <DocTable key={i} table={b} block={i} change={(make) => edit((d, s) => ({ doc: make(d), sel: s }), true)} focusCell={(row) => setCell({ block: i, row })} />;
           const shown = pieces(b.runs, marksOf(b, i));
           return (

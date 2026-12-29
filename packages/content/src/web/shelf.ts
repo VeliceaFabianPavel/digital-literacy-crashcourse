@@ -1,5 +1,6 @@
 import type { FileShelf } from '@lumen/sim';
 import { letter, pdf, photo } from '../build.ts';
+import { SHOTS } from './pictures.ts';
 
 const title = (text: string) => ({ kind: 'p' as const, style: 'title' as const, runs: [{ text }] });
 
@@ -10,7 +11,5 @@ export const SHELF: FileShelf = {
   'LP-40_driver_setup.exe': { type: 'program', title: 'Super Driver Updater 2027', bad: true },
   'Stall plan.pdf': pdf(letter(title('Port Alder spring market'), 'Plan of the stalls, 8 May 2027', 'Stalls 1 to 12: harbour side', 'Stalls 13 to 30: Church Street')),
   'Market helper.exe': { type: 'program', title: 'Market Helper Toolbar', bad: true },
-  'Rye loaf by M Okoro.jpg': photo('bread', 'Two rye loaves on a table'),
-  'Wheat field by D Lund.jpg': photo('wheat', 'A wheat field in summer'),
-  'Flour bags by Studio North.jpg': photo('flour', 'Bags of flour on a shelf'),
+  ...Object.fromEntries(Object.values(SHOTS).map((s) => [s.file, photo(s.image, `${s.alt} by ${s.by}`)])),
 };

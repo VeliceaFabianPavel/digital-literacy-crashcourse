@@ -130,7 +130,7 @@ export default function Word({ id }: { id: string }) {
         <Group name="Tables">
           <PanelTool t="table" label="Table" icon={<Table16Regular />}>{(close) => <TableGrid choose={(c, r) => { close(); update((pc) => changeWord(pc, id, (doc, s) => insertBlock(doc, s.from, emptyTable(c, r)))); }} />}</PanelTool>
         </Group>
-        <Group name="Illustrations"><Tool t="pictures" label="Pictures" words icon={<Image16Regular />} on={notPart('Inserting pictures')} /></Group>
+        <Group name="Illustrations"><DropTool t="pictures" label="Pictures" icon={<Image16Regular />} entries={[{ label: 'This Device...', on: run((pc) => { pc.dialog = { kind: 'open', win: id, folder: 'pictures', filter: ['jpg', 'png'], pick: null, purpose: 'insert' }; }) }, { label: 'Stock Images...', on: notPart('Stock images') }, { label: 'Online Pictures...', on: notPart('Online pictures') }]} /></Group>
         <Group name="Links"><Tool t="link" label="Link" words icon={<Link16Regular />} on={notPart('Inserting a link')} /></Group>
         <Group name="Comments"><Tool t="new-comment" label="Comment" words icon={<CommentAdd16Regular />} on={newComment} /></Group>
       </>

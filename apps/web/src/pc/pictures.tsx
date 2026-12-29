@@ -24,6 +24,10 @@ const loaf = (x: number, y: number, s = 1) => (
 const ART: Record<string, { bg: string; art: ReactNode }> = {
   bread: { bg: '#e9dcc3', art: <><path d="M0 170h400v70H0z" fill="#8f6d48" />{loaf(40, 100, 1.3)}{loaf(210, 92, 1.4)}</> },
   wheat: { bg: '#bcd3d8', art: <><path d="M0 190h400v50H0z" fill="#b9973f" />{[40, 95, 150, 205, 260, 315, 365].map((x, i) => wheat(x, 90 + (i % 2) * 18, 1.3))}</> },
+  rolls: { bg: '#cfd8c8', art: <><path d="M0 176h400v64H0z" fill="#6f4d2c" /><path d="M90 120h220l-24 70H114z" fill="#b98a4a" /><path d="M96 138h208M104 158h192" stroke="#8f6636" strokeWidth="5" />{[130, 175, 222, 268].map((x) => <circle key={x} cx={x} cy={x % 2 ? 104 : 96} r="27" fill="#c9893e" />)}</> },
+  breakfast: { bg: '#e6ddd0', art: <><circle cx="150" cy="130" r="78" fill="#fff" /><circle cx="150" cy="130" r="58" fill="#eef0ee" />{loaf(98, 100, 0.86)}<path d="M268 84h70v70a30 30 0 0 1-30 30h-10a30 30 0 0 1-30-30z" fill="#2f62b0" /><path d="M338 100h14a14 14 0 0 1 0 34h-14" fill="none" stroke="#2f62b0" strokeWidth="9" /></> },
+  sheaf: { bg: '#e3cfa2', art: <><path d="M0 200h400v40H0z" fill="#8a6b2f" />{[150, 172, 194, 216, 238].map((x, i) => wheat(x, 72 + Math.abs(i - 2) * 9, 1.35))}<path d="M138 158h112v20H138z" fill="#a4442a" /></> },
+  sunset: { bg: '#e08b52', art: <><circle cx="292" cy="112" r="38" fill="#f7d774" /><path d="M0 170h400v70H0z" fill="#8a5a24" />{[30, 80, 130, 180, 230, 280, 330, 375].map((x, i) => wheat(x, 104 + (i % 3) * 12, 1.1))}</> },
   flour: {
     bg: '#dfe4e2',
     art: (

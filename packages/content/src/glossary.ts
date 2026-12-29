@@ -36,6 +36,10 @@ export const TERMS: Record<string, Term> = {
   phishing: { word: 'Phishing', meaning: 'Fraud with a message that looks like it comes from a bank, a shop or a colleague. It wants your password, your card number or your money.' },
   'virus scan': { word: 'Virus scan', meaning: 'Windows looks through the files on the PC for bad programs and removes them.' },
   update: { word: 'Update', meaning: 'A newer version of a program. It repairs mistakes and closes holes that thieves use.' },
+  prompt: { word: 'Prompt', meaning: 'What you write to an AI: your question or your order, with everything that it needs to know.' },
+  copyright: { word: 'Copyright', meaning: 'The right of the person who made a text, photo or song. Others may use it only when this person allows it.' },
+  licence: { word: 'Licence', meaning: 'A short text in which the maker says what others may do with the work, and under which conditions.' },
+  rule: { word: 'Rule', meaning: 'An order for the mail program that works by itself: when a message looks like this, then do that.' },
   'shared link': { word: 'Shared link', meaning: 'An address that opens a file of yours. You decide who can use it and if they can change the file.' },
 };
 

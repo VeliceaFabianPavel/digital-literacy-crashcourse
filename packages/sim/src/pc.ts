@@ -108,7 +108,7 @@ export type Dialog =
   | { kind: 'note'; title: string; text: string; icon: 'info' | 'warning' | 'error' }
   | { kind: 'confirm-delete'; ids: string[] | null }
   | { kind: 'save-as'; win: string; name: string; folder: string; type: 'same' | 'pdf'; replace: boolean; close?: boolean }
-  | { kind: 'open'; win: string; folder: string; filter: string[]; pick: string | null; purpose: 'open' | 'attach' | 'ask' }
+  | { kind: 'open'; win: string; folder: string; filter: string[]; pick: string | null; purpose: 'open' | 'attach' | 'ask' | 'insert' }
   | { kind: 'print'; win: string; printer: string; copies: number }
   | { kind: 'properties'; id: string }
   | { kind: 'extract'; id: string; name: string }
@@ -217,7 +217,7 @@ export interface Meeting {
   left: boolean;
 }
 
-export interface Turn { who: 'me' | 'assistant'; text: string; attached?: string; source?: string }
+export interface Turn { who: 'me' | 'assistant'; text: string; /** Name and id of a file that he attached. */ attached?: string; file?: string }
 
 export interface Security {
   scanning: boolean;

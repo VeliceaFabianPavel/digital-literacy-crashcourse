@@ -1,6 +1,7 @@
 import { activeSheet, blockText, calculate, docText, openPath, shownIn, todaySerial, winOf, type Block, type Doc, type Pc } from '@lumen/sim';
 import { problemIn, readerOf, type Look, type Reader, type Wanted } from './sheetcheck.ts';
-import { at } from './steps.ts';
+import { at, press } from './steps.ts';
+import type { Step } from './types.ts';
 
 /* What the tasks ask about documents and spreadsheets */
 
@@ -22,6 +23,8 @@ export function savedDoc(pc: Pc, path: string): Doc | undefined {
   return content?.type === 'doc' || content?.type === 'pdf' ? content.doc : undefined;
 }
 export const isSaved = (pc: Pc, path: string): boolean => docOfFile(pc, path) === savedDoc(pc, path);
+export const saved = (path: string) => (pc: Pc): boolean => Boolean(at(pc, path)) && isSaved(pc, path);
+export const save = (path: string, say = 'Press Ctrl and S. The file is saved.'): Step => press('Ctrl+S', say, saved(path));
 export const NOT_SAVED = 'Everything on the screen is right, but the file is not saved yet. Press Ctrl+S.';
 
 type Paragraph = Extract<Block, { kind: 'p' }>;

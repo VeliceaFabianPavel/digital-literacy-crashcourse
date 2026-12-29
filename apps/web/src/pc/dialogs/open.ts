@@ -1,4 +1,4 @@
-import { openNode, win, type Attachment, type FsNode, type Pc } from '@lumen/sim';
+import { insertPicture, openNode, win, type Attachment, type FsNode, type Pc } from '@lumen/sim';
 
 export const asAttachment = (node: FsNode): Attachment[] =>
   node.kind === 'file' && node.content ? [{ name: node.name, size: node.size, content: node.content }] : [];
@@ -20,5 +20,6 @@ export function finishOpen(pc: Pc, screen: { w: number; h: number }): void {
   else if (d.purpose === 'ask') {
     const w = win(pc, d.win);
     if (w?.app === 'assistant') w.data.attached = node.id;
-  } else openNode(pc, node, screen);
+  } else if (d.purpose === 'insert') insertPicture(pc, d.win, node);
+  else openNode(pc, node, screen);
 }

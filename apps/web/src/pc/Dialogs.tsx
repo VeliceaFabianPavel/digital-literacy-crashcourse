@@ -212,9 +212,9 @@ function Open({ d }: { d: Of<'open'> }) {
     store.update((pc) => { if (pc.dialog?.kind === 'open') pc.dialog.pick = id; });
     store.update((pc) => finishOpen(pc, store.screen));
   };
-  const verb = d.purpose === 'open' ? 'Open' : 'Insert File';
+  const verb = { open: 'Open', attach: 'Insert File', ask: 'Open', insert: 'Insert Picture' }[d.purpose];
   return (
-    <Box title={verb} wide foot={<><Button t="open" accent disabled={!d.pick} onClick={() => go(d.pick)}>{d.purpose === 'open' ? 'Open' : 'Insert'}</Button><Button t="cancel" onClick={close}>Cancel</Button></>}>
+    <Box title={verb} wide foot={<><Button t="open" accent disabled={!d.pick} onClick={() => go(d.pick)}>{verb.split(' ')[0]}</Button><Button t="cancel" onClick={close}>Cancel</Button></>}>
       <Crumbs id={d.folder} />
       <FilePicker folder={d.folder} go={(folder) => change({ folder, pick: null })} picked={d.pick} pick={(n, open) => (open ? go(n.id) : change({ pick: n.id }))} accept={accept} />
     </Box>

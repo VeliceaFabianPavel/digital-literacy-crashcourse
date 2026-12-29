@@ -4,9 +4,10 @@ import { DAY2 } from './day2.ts';
 import { DAY3 } from './day3.ts';
 import { DAY4 } from './day4.ts';
 import { DAY5 } from './day5.ts';
+import { DAY6 } from './day6.ts';
 import { DAYS } from './info.ts';
 
-export const SKILLS: Skill[] = [...DAY1, ...DAY2, ...DAY3, ...DAY4, ...DAY5];
+export const SKILLS: Skill[] = [...DAY1, ...DAY2, ...DAY3, ...DAY4, ...DAY5, ...DAY6];
 
 export { DAYS };
 

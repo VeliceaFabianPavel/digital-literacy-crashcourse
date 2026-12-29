@@ -62,4 +62,16 @@ export const DAYS: Day[] = [
       { heading: 'Every day', lines: ['Windows key + L when you stand up', 'Settings, Windows Update: install and restart, for example at lunch'] },
     ],
   },
+  {
+    n: 6,
+    title: 'AI tools and copyright',
+    goal: 'You let an AI help with a text, check what it says, and use pictures that you may use.',
+    sheet: [
+      { heading: 'Ask an AI', lines: ['What, for whom, how long, and the facts', 'Not good yet? Same chat: "shorter", "more friendly"', 'What you do not tell it, it invents'] },
+      { heading: 'Check the answer', lines: ['Numbers, names, dates: compare with the source', 'Health, law, money: ask a person', 'Sums: a spreadsheet, not an AI'] },
+      { heading: 'Never tell an AI', lines: ['Passwords, codes, card numbers', 'Names, addresses, health and pay of other people', '"A customer" is enough. Put the name in at the end'] },
+      { heading: 'Pictures', lines: ['No licence: ask first', 'BY: name the maker. NC: not for business. ND: do not change it. CC0: no conditions', 'Line under it: picture, maker, licence'] },
+      { heading: 'Rules in Mail', lines: ['When ..., then ...', 'Try it with three messages in your head', 'Move first. Delete only when you are sure'] },
+    ],
+  },
 ];

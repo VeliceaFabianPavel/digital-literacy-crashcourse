@@ -1,7 +1,8 @@
-import { addComment, resolveComment, type Doc, type Span } from './doc.ts';
+import { addComment, insertBlock, resolveComment, type Doc, type Span } from './doc.ts';
+import type { FsNode } from './fs.ts';
 import type { Pc, WordData } from './pc.ts';
 import { save } from './saving.ts';
-import { insertText, inside, isCaret, removeSpan, selectedText, type Edit } from './typing.ts';
+import { caret, insertText, inside, isCaret, removeSpan, selectedText, type Edit } from './typing.ts';
 import { win } from './windows.ts';
 
 /* The word processor window: every change goes through here, so that Undo always works. */
@@ -59,6 +60,14 @@ export function cutWords(pc: Pc, id: string): void {
   copyWords(pc, id);
   editWord(pc, id, removeSpan);
 }
+/** Insert > Pictures. The cursor goes to the line under the picture. */
+export function insertPicture(pc: Pc, id: string, node: FsNode): void {
+  if (node.content?.type !== 'image') return;
+  const { image, alt } = node.content;
+  editWord(pc, id, (doc, sel) => ({ doc: insertBlock(doc, sel.from, { kind: 'picture', image, alt }), sel: caret(sel.from.block + (sel.from.offset > 0 ? 2 : 1), 0) }));
+}
+export const removeBlock = (pc: Pc, id: string, block: number): void => editWord(pc, id, (doc) => ({ doc: { ...doc, blocks: doc.blocks.toSpliced(block, 1) }, sel: caret(Math.max(0, block - 1), 0) }));
+
 export function pasteWords(pc: Pc, id: string): void {
   const { clipboard } = pc;
   const text = clipboard?.kind === 'text' || clipboard?.kind === 'cells' ? clipboard.text : '';

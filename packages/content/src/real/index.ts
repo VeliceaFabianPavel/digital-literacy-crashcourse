@@ -242,6 +242,41 @@ export const REAL_TASKS: RealTask[] = [
     ],
     confirm: ['Windows says "You\'re up to date".', 'The quick scan found no threats.', 'I can lock the PC with two keys.'],
   },
+  {
+    id: 'real-ai',
+    day: 6,
+    title: 'Use a real AI for a real text',
+    minutes: 12,
+    competences: ['3.1', '1.2', '4.2'],
+    skills: ['ask-ai', 'check-ai', 'ai-private'],
+    why: 'In the course the answers were prepared. A real assistant answers anything, and now you know what to watch for.',
+    steps: [
+      'Open the AI assistant that you have. In Windows 11 there may be Copilot in the Start menu. ChatGPT, Gemini and Claude work in the browser.',
+      'Think of a message that you really have to write this week, or take the introduction of your CV.',
+      'Write what you need, for whom, how long, and the facts. Leave out names, addresses and numbers of other people.',
+      'Ask for one change in the same chat: shorter, friendlier, simpler.',
+      'Now ask it something that you know very well, for example about your home town or your last job. Look for a mistake.',
+    ],
+    confirm: ['I have a text that I can use.', 'I read every sentence before I used it.', 'I gave it nothing private about other people.'],
+  },
+  {
+    id: 'real-picture',
+    day: 6,
+    title: 'Find a picture that you may use',
+    minutes: 8,
+    competences: ['3.3', '1.1'],
+    skills: ['licence'],
+    why: 'For a flyer, a small website or a card, you know where to look and what to write under it.',
+    steps: [
+      'Open commons.wikimedia.org or openverse.org in your browser.',
+      'Search for something that you like, for example your home town.',
+      'Open one picture and find its licence. Which letters does it have?',
+      'Download it into your folder Pictures.',
+      'Put it into an empty document: Insert, Pictures, This Device.',
+      'Write the line under it: picture, maker, licence.',
+    ],
+    confirm: ['I found the licence of the picture.', 'The name of the maker stands under it.'],
+  },
 ];
 
 export const realById = (id: string): RealTask | undefined => REAL_TASKS.find((r) => r.id === id);

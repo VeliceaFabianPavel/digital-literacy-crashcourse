@@ -1,14 +1,12 @@
 import { addComment, blockText, docOf, isCaret, para, typos, type Doc, type Pc } from '@lumen/sim';
 import { letter, put, wordDoc } from '../build.ts';
 import { APPLICANTS, COMPANY, CUSTOMERS, euro, PRODUCTS } from '../company.ts';
-import { docOfFile, isSaved, line, lines, looksLikeHeading, NOT_SAVED, openLarge, pdfs, styleOf, tables, textOf, wordOpen } from '../office.ts';
-import { at, click, double, fileOpen, go, press, select, type, write } from '../steps.ts';
+import { docOfFile, isSaved, line, lines, looksLikeHeading, NOT_SAVED, openLarge, pdfs, save, styleOf, tables, textOf, wordOpen } from '../office.ts';
+import { at, click, double, fileOpen, go, press, select, type, verdict, write } from '../steps.ts';
 import type { Skill, Step, Task, Verdict } from '../types.ts';
 import { openExplorer, openFolder } from './shared.ts';
 
 const text = (pc: Pc): string => textOf(wordOpen(pc)?.doc);
-const saved = (path: string) => (pc: Pc): boolean => Boolean(at(pc, path)) && isSaved(pc, path);
-const save = (path: string, say = 'Press Ctrl and S. The file is saved.'): Step => press('Ctrl+S', say, saved(path));
 const cursorIn = (n: number) => (pc: Pc): boolean => wordOpen(pc)?.sel?.from.block === n - 1;
 const picked = (pc: Pc): boolean => { const sel = wordOpen(pc)?.sel; return Boolean(sel && !isCaret(sel)); };
 const hasStyle = (start: string, style: 'title' | 'h1') => (pc: Pc): boolean => styleOf(wordOpen(pc)?.doc, start) === style;
@@ -30,11 +28,6 @@ function headingProblem(doc: Doc | undefined, names: string[]): string | null {
 const typoProblem = (doc: Doc | undefined): string | null => {
   const first = doc && typos(doc)[0];
   return first ? `There is still a spelling mistake: "${first.word}". The red line under a word shows it.` : null;
-};
-/** Turns the first problem into the answer of the check. */
-const verdict = (said: string, ...problems: (string | null | false | undefined)[]): Verdict => {
-  const why = problems.find((p) => p);
-  return why ? { ok: false, why } : { ok: true, said };
 };
 const exportPdf = (path: string): Step[] => [
   click('tab-File', 'Click File at the top left.'),
