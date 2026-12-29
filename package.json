@@ -1,0 +1,39 @@
+{
+  "name": "lumen-course",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "materials"
+  ],
+  "scripts": {
+    "dev": "npm run materials:once && npm run dev -w apps/web",
+    "materials": "npm run build -w materials",
+    "materials:once": "node materials/src/once.ts",
+    "build": "npm run materials:once && npm run build -w apps/web",
+    "build:static": "npm run materials:once && npm run build:static -w apps/web",
+    "start": "node apps/server/src/main.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "biome lint .",
+    "test": "vitest run",
+    "e2e": "playwright test --trace off",
+    "check": "npm run typecheck && npm run lint && npm run test && npm run e2e"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@biomejs/biome": "^2.6.12",
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

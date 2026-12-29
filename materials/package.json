@@ -1,0 +1,1 @@
+{ "name": "@lumen/materials", "version": "1.0.0", "private": true, "type": "module", "scripts": { "build": "node src/build.ts" }, "dependencies": { "@lumen/content": "*", "docx": "^9.22.0", "exceljs": "^4.4.0", "fflate": "^0.8.4", "pdfkit": "^0.21.0" }, "devDependencies": { "@types/pdfkit": "^0.17.7" } }

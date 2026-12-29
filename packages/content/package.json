@@ -1,0 +1,1 @@
+{ "name": "@lumen/content", "version": "1.0.0", "private": true, "type": "module", "exports": { ".": "./src/index.ts", "./*": "./src/*.ts" }, "dependencies": { "@lumen/sim": "*", "zod": "^4.6.7" } }
