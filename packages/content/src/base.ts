@@ -1,5 +1,5 @@
 import { newPc, type AppId, type Pc } from '@lumen/sim';
-import { CUSTOMERS, dayDate, ME, PEOPLE, PRODUCTS, SUPPLIERS } from './company.ts';
+import { CUSTOMERS, dayDate, IT_HELP, ME, PEOPLE, PRODUCTS, SUPPLIERS } from './company.ts';
 import { folder, invoiceDoc, letter, pdf, photo, put, sheetFile, sheetOf, wordDoc, words } from './build.ts';
 
 /** The apps that join the taskbar on each day, after he has learned the ones before. */
@@ -18,7 +18,7 @@ export const taskbarOn = (day: number): AppId[] => TASKBAR_BY_DAY.slice(0, day).
 /** The practice PC as it stands at nine o'clock on a working day, before a task adds its own files. */
 export function basePc(day: number): Pc {
   const pc = newPc(`${dayDate(day)}T09:00:00`, ME, taskbarOn(day));
-  pc.mail.contacts = [...Object.values(PEOPLE), ...Object.values(CUSTOMERS).map(({ name, address }) => ({ name, address })), ...Object.values(SUPPLIERS)];
+  pc.mail.contacts = [...Object.values(PEOPLE), ...Object.values(CUSTOMERS).map(({ name, address }) => ({ name, address })), ...Object.values(SUPPLIERS), IT_HELP];
   pc.mail.signature = 'Lumen Bakery Supplies, office';
   put(pc, 'Documents/Opening hours.docx', wordDoc(letter('Opening hours', 'Monday to Friday 07:00 to 16:00', 'Saturday 07:00 to 11:00', 'Closed on Sunday and on public holidays')), '2027-03-02T11:20:00');
   put(pc, 'Documents/Phone list.txt', words('Ines 144-1\nTomas 144-2\nPriya 144-3\nOwen 144-4 (van)\nRuth 144-5'), '2027-02-15T09:12:00');

@@ -49,6 +49,8 @@ async function centre(page: Page, name: string): Promise<{ x: number; y: number;
 export async function act(page: Page, action: Action): Promise<void> {
   if (action.do === 'wait') return page.waitForTimeout(action.ms);
   if (action.do === 'press') {
+    // A window that is still opening does not hear the keys yet.
+    await expect(page.locator('[data-opening]')).toHaveCount(0);
     if (action.t) {
       const { el, x, y } = await centre(page, action.t);
       const inside = await el.evaluate((node) => node.contains(document.activeElement));

@@ -8,6 +8,7 @@ export interface AiAnswer {
 }
 
 export const ANSWERS: AiAnswer[] = [
+  { when: ['date', 'spreadsheet'], text: 'To put the date of today into a cell, type =TODAY() and press Enter. The date appears at once.', sources: ['sheethelp.example/keys'] },
   { when: ['swiftlane', 'saturday'], text: 'Swiftlane Parcels collects from companies on Saturdays until 19:00. You can book a collection online or by phone.', sources: ['swiftlane.example/collection'] },
   { when: ['liftwell', 'lt-20'], text: 'The Liftwell LT-20 pallet truck needs about 4 hours to charge. Switch the truck off before you plug it in.', sources: ['liftwell.example/lt-20'] },
   { when: ['liftwell', 'charg'], text: 'Liftwell pallet trucks need about 4 hours to charge. Switch the truck off before you plug it in.', sources: ['liftwell.example/lt-20', 'liftwell.example/lt-10'] },

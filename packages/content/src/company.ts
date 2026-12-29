@@ -63,6 +63,9 @@ export const SUPPLIERS = {
   dalby: at('Dalby Dairy', 'office', 'dalbydairy.example'),
 } as const;
 
+/** The people who repair the PCs of the company. */
+export const IT_HELP = at('Millbrook IT Help', 'help', 'millbrookit.example');
+
 export const SERVICES = {
   bank: { name: 'Tarn Bank', host: 'tarnbank.example' },
   parcels: { name: 'Swiftlane Parcels', host: 'swiftlane.example' },

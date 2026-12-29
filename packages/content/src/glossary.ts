@@ -40,6 +40,11 @@ export const TERMS: Record<string, Term> = {
   copyright: { word: 'Copyright', meaning: 'The right of the person who made a text, photo or song. Others may use it only when this person allows it.' },
   licence: { word: 'Licence', meaning: 'A short text in which the maker says what others may do with the work, and under which conditions.' },
   rule: { word: 'Rule', meaning: 'An order for the mail program that works by itself: when a message looks like this, then do that.' },
+  'task manager': { word: 'Task Manager', meaning: 'A window that shows every program that is running, and how much the PC has to work for it. You can end a program here.' },
+  'print queue': { word: 'Print queue', meaning: 'The list of documents that wait for the printer. The first one is printed first. If it is stuck, all the others wait too.' },
+  'default printer': { word: 'Default printer', meaning: 'The printer that Windows takes when you do not choose another one.' },
+  router: { word: 'Router', meaning: 'The box at home or in the office that brings the internet to all your devices. It makes the Wi-Fi.' },
+  screenshot: { word: 'Screenshot', meaning: 'A picture of your screen, or of a part of it. Useful to show somebody what you see.' },
   'shared link': { word: 'Shared link', meaning: 'An address that opens a file of yours. You decide who can use it and if they can change the file.' },
 };
 

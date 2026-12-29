@@ -54,6 +54,8 @@ export function matches(step: Step, did: Did, screen: ParentNode, desk: ParentNo
   }
   const t = targetOf(step);
   const el = t ? findTarget(t, isDesk(t) ? desk : screen) : null;
+  // He pulls a slider only roughly to the place. The task checks the result later.
+  if (act.do === 'slide') return did.event === 'typed' && Math.abs(Number(did.text) - act.value) <= act.value * 0.1 && (el?.contains(did.target) ?? false);
   if (act.do === 'type') return did.event === 'typed' && !act.enter && plain(did.text).includes(plain(act.text)) && (el?.contains(did.target) ?? false);
   if (did.event === 'keys' || did.event === 'typed') return false;
   const event = { click: 'click', double: 'dblclick', right: 'contextmenu' } as Partial<Record<typeof act.do, Did['event']>>;

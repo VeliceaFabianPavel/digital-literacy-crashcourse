@@ -134,8 +134,9 @@ export async function perform(action: Action, screen: HTMLElement, desk: ParentN
       return;
     case 'type': {
       clickOn(el, {});
-      // A cell of a spreadsheet takes its text in the box that lies over the active cell.
-      const into = 'cell' in el.dataset ? (find('cell-editor') ?? el) : el;
+      // A cell of a spreadsheet takes its text in the box that lies over the active cell, a line of a document in the whole page.
+      const page = el.closest<HTMLElement>('[contenteditable="true"]');
+      const into = 'cell' in el.dataset ? (find('cell-editor') ?? el) : (page ?? el);
       const box = into instanceof HTMLInputElement || into instanceof HTMLTextAreaElement;
       if (!box) pressKeys('End', screen);
       const before = box && action.add ? into.value : '';

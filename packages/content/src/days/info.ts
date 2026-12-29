@@ -74,4 +74,16 @@ export const DAYS: Day[] = [
       { heading: 'Rules in Mail', lines: ['When ..., then ...', 'Try it with three messages in your head', 'Move first. Delete only when you are sure'] },
     ],
   },
+  {
+    n: 7,
+    title: 'Fixing problems, comfort, and the final assessment',
+    goal: 'You fix the usual faults yourself, make the PC comfortable for you, and work one whole morning alone.',
+    sheet: [
+      { heading: 'A program hangs', lines: ['Wait one minute. Do not click twenty times', 'Ctrl + Shift + Esc, or right mouse button on Start: Task Manager, click the program, "End task"', 'Nothing helps: save everything, then Start, Power, Restart'] },
+      { heading: 'Nothing is printed', lines: ['Look at the printer: power, paper, light', 'Settings, Bluetooth & devices, Printers & scanners: open the print queue', 'Is it the right printer? Click Print only once'] },
+      { heading: 'No internet', lines: ['Only me, or everybody? Look at the phone', 'Only me: signs near the clock. Airplane mode off, right network', 'Everybody: Wi-Fi box off, 30 seconds, on, wait some minutes. Tell the others first'] },
+      { heading: 'Comfort', lines: ['Every 20 minutes: look at something far away for 20 seconds', 'Settings, Accessibility, Text size. In the evening: Night light', 'Settings, System, Power & battery: screen off after 3 minutes'] },
+      { heading: 'Ask for help', lines: ['What I wanted, what happened, what I tried', 'Windows key + Shift + S: picture of the message. Ctrl + V puts it into the email', 'First look at what else is in the picture'] },
+    ],
+  },
 ];
