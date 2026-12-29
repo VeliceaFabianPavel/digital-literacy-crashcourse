@@ -7,6 +7,7 @@ import { todaySerial, usedCells } from './sheet/edit.ts';
 import { cellName } from './sheet/refs.ts';
 import { formatValue } from './sheet/values.ts';
 import type { Book } from './sheet/book.ts';
+import { shotName, snipImage } from './snip.ts';
 import { closeWindow, titleOf, win } from './windows.ts';
 import { commitEntry } from './workbook.ts';
 
@@ -32,7 +33,7 @@ export function contentOf(pc: Pc, w: Win): FileContent | null {
   if (w.app === 'notepad') return { type: 'text', text: w.data.text };
   if (w.app === 'word') return { type: 'doc', doc: w.data.doc };
   if (w.app === 'sheet') return { type: 'sheet', book: w.data.book };
-  if (w.app === 'snip' && w.data.image) return { type: 'image', image: `snip:${w.data.image.of}`, alt: `Screenshot of ${w.data.image.title}` };
+  if (w.app === 'snip' && w.data.image) return snipImage(w.data.image);
   const node = 'file' in w.data && w.data.file ? pc.fs.nodes[w.data.file] : undefined;
   return node?.content ?? null;
 }
@@ -50,7 +51,7 @@ export function pagesOf(pc: Pc, w: Win): Doc {
 export const fileName = (pc: Pc, w: Win): string => {
   const node = 'file' in w.data && w.data.file ? pc.fs.nodes[w.data.file] : undefined;
   if (node) return splitName(node.name).base;
-  if (w.app === 'snip') return `Screenshot ${pc.now.slice(0, 10)} ${pc.now.slice(11, 16).replace(':', '')}`;
+  if (w.app === 'snip') return shotName(pc);
   return w.app === 'sheet' ? 'Book1' : w.app === 'notepad' ? 'Untitled' : w.app === 'word' ? suggestedName(w.data.doc) : titleOf(pc, w);
 };
 
@@ -73,7 +74,6 @@ function markSaved(pc: Pc, w: Win, node: FsNode): void {
     pc.versions[node.id] = [...versions, { at: pc.now, by: pc.user, doc: w.data.doc }];
   }
   if (w.app === 'sheet') Object.assign(w.data, { file: node.id, saved: w.data.book });
-  if (w.app === 'snip') w.data.saved = true;
 }
 
 /** Ctrl+S. A new document asks for a name and a folder first. */
@@ -135,6 +135,8 @@ export function print(pc: Pc, id: string, printerId: string, copies: number): vo
   const w = win(pc, id);
   pc.dialog = null;
   if (!w) return;
+  // "Let Windows manage my default printer": the one that was used last.
+  if (pc.system.manageDefault) pc.system.defaultPrinter = printerId;
   if (printerId === PDF_PRINTER) {
     askSaveAs(pc, id, 'pdf');
     return;

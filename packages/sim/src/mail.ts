@@ -131,7 +131,7 @@ export function startMessage(box: Mailbox, mode: Compose['mode'], source?: Messa
   return { ...base, source: source.id, to: source.from.address, cc, showCc: cc !== '', subject: prefixed('Re:', source.subject) };
 }
 
-export type SendProblem = { kind: 'nobody' } | { kind: 'address'; text: string } | { kind: 'attachment' } | { kind: 'subject' };
+export type SendProblem = { kind: 'nobody' } | { kind: 'address'; text: string } | { kind: 'attachment' } | { kind: 'subject' } | { kind: 'offline' };
 
 const MENTIONS_FILE = /\b(attach(ed|ment|ing)?|enclosed)\b/i;
 

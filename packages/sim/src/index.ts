@@ -7,6 +7,7 @@ export * from './mail.ts';
 export * from './pc.ts';
 export * from './saving.ts';
 export * from './settings.ts';
+export * from './snip.ts';
 export * from './system.ts';
 export * from './web.ts';
 export * from './windows.ts';

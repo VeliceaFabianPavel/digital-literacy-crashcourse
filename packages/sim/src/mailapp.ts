@@ -1,5 +1,5 @@
 import { checkMessage, domainOf, patchMessage, reportPhishing, send, startMessage, type Attachment, type Compose, type Message, type SendProblem } from './mail.ts';
-import { note, type Pc } from './pc.ts';
+import { note, online, type Pc } from './pc.ts';
 import { download } from './saving.ts';
 import { openNode, winOf } from './windows.ts';
 
@@ -29,7 +29,7 @@ export function sendNow(pc: Pc): void {
 export function trySend(pc: Pc): SendProblem | null {
   const w = winOf(pc, 'mail');
   if (!w?.data.compose) return null;
-  const problem = checkMessage(pc.mail, w.data.compose);
+  const problem = online(pc) ? checkMessage(pc.mail, w.data.compose) : { kind: 'offline' as const };
   if (problem?.kind === 'attachment' || problem?.kind === 'subject') pc.dialog = { kind: 'send-check', win: w.id, problem: problem.kind };
   else if (!problem) sendNow(pc);
   return problem;

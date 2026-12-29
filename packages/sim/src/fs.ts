@@ -17,7 +17,8 @@ export type FileContent =
   | { type: 'pdf'; doc: Doc }
   | { type: 'image'; image: string; alt: string }
   | { type: 'zip'; entries: ZipEntry[] }
-  | { type: 'program'; title: string; bad: boolean }
+  /** `error`: a known program that only shows this message. */
+  | { type: 'program'; title: string; bad: boolean; error?: string }
   | { type: 'damaged' };
 
 export interface FsNode {

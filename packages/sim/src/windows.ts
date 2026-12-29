@@ -46,10 +46,10 @@ function startData(app: AppId): AppData[AppId] {
     sheet: { file: null, book: emptyBook(), saved: emptyBook(), undo: [], redo: [], sheet: 0, cell: 'A1', range: 'A1', editing: null, tab: 'Home', panel: null },
     viewer: { file: null, zoom: 100 },
     meet: { view: 'lobby', picker: false },
-    chat: { channel: '', draft: '' },
+    chat: { channel: '', draft: '', picture: null },
     assistant: { draft: '', attached: null },
     taskmgr: { page: 'processes', selected: null },
-    snip: { mode: 'rectangle', image: null, choosing: false, saved: true },
+    snip: { mode: 'rectangle', image: null, choosing: false },
     security: { page: 'home' },
     passwords: { open: null, adding: false },
   };
@@ -135,14 +135,14 @@ export function isDirty(w: Win): boolean {
   if (w.app === 'notepad') return w.data.text !== w.data.saved;
   if (w.app === 'word') return differs(w.data.doc, w.data.saved);
   if (w.app === 'sheet') return differs(w.data.book, w.data.saved);
-  if (w.app === 'snip') return !w.data.saved;
   return false;
 }
 
 export function requestClose(pc: Pc, id: string): void {
   const w = win(pc, id);
-  if (!w || w.frozen) return;
-  if (isDirty(w)) pc.dialog = { kind: 'unsaved', win: id };
+  if (!w) return;
+  if (w.frozen) pc.dialog = { kind: 'hung', win: id };
+  else if (isDirty(w)) pc.dialog = { kind: 'unsaved', win: id };
   else closeWindow(pc, id);
 }
 
@@ -234,7 +234,7 @@ export function openNode(pc: Pc, node: FsNode, screen = DEFAULT_SCREEN): void {
   const { content, name, id } = node;
   const type = splitName(name).ext;
   if (type === 'exe' && content?.type === 'program') {
-    pc.dialog = { kind: 'run', file: id };
+    pc.dialog = content.error ? { kind: 'note', icon: 'error', title: content.title, text: content.error } : { kind: 'run', file: id };
     return;
   }
   const mismatch: Partial<Record<string, string>> = { doc: 'docx', sheet: 'xlsx', pdf: 'pdf' };

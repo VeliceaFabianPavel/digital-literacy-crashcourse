@@ -1,4 +1,4 @@
-import { note, notify, type BrowserData, type Pc, type VaultItem } from './pc.ts';
+import { note, notify, online, type BrowserData, type Pc, type VaultItem } from './pc.ts';
 import { cleanUrl, HOME, looksLikeAddress, readAddress, type Permission, type Tab, type WebPage } from './web.ts';
 
 export const SEARCH = `${HOME}/search?q=`;
@@ -14,6 +14,7 @@ export const fromAddressBar = (text: string): string => (looksLikeAddress(text) 
 function visit(pc: Pc, data: BrowserData, tab: Tab, url: string): void {
   tab.url = url;
   data.typed = null;
+  if (!online(pc)) return;
   if (!tab.private) pc.web.history.unshift({ title: url, url, at: pc.now });
   note(pc, `opened:${cleanUrl(url)}`);
 }

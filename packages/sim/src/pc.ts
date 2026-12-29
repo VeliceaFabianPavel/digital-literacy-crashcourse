@@ -51,14 +51,15 @@ export interface SheetData {
 }
 export interface ViewerData { file: string | null; zoom: number }
 export interface MeetData { view: 'lobby' | 'call' | 'left'; picker: boolean }
-export interface ChatData { channel: string; draft: string }
+export interface ChatData { channel: string; draft: string; picture: Snip | null }
 export interface AssistantData { draft: string; attached: string | null }
 export interface TaskmgrData { page: 'processes' | 'startup'; selected: string | null }
-export interface SnipData { mode: 'rectangle' | 'window' | 'full'; image: Snip | null; choosing: boolean; saved: boolean }
+export interface SnipData { mode: 'rectangle' | 'window' | 'full'; image: Snip | null; choosing: boolean }
 export interface SecurityData { page: 'home' | 'virus' | 'account' | 'firewall' | 'browser' }
 export interface PasswordsData { open: string | null; adding: boolean }
 
-export interface Snip { of: string; title: string; marked: boolean }
+/** A screenshot: its size, and the words in it with their place and size. */
+export interface Snip { title: string; w: number; h: number; items: { x: number; y: number; size: number; text: string }[] }
 
 export interface AppData {
   explorer: ExplorerData;
@@ -98,6 +99,8 @@ export type Menu =
   | { kind: 'folder'; win: string | null; folder: string; x: number; y: number; more: boolean }
   | { kind: 'taskbar'; app: AppId; x: number; y: number }
   | { kind: 'usb'; x: number; y: number }
+  /** The menu of the right mouse button on Start. */
+  | { kind: 'quicklink'; x: number; y: number }
   | { kind: 'start'; app: AppId; x: number; y: number }
   | { kind: 'cells'; win: string; x: number; y: number }
   | { kind: 'text'; win: string; typo: { block: number; from: number; to: number; fix: string } | null; x: number; y: number };
@@ -113,6 +116,8 @@ export type Dialog =
   | { kind: 'properties'; id: string }
   | { kind: 'extract'; id: string; name: string }
   | { kind: 'unsaved'; win: string }
+  | { kind: 'hung'; win: string }
+  | { kind: 'restart' }
   | { kind: 'send-check'; win: string; problem: 'attachment' | 'subject' }
   | { kind: 'share'; file: string; access: Access; scope: Scope; who: string; step: 'main' | 'settings' }
   | { kind: 'sort'; win: string; col: number; down: boolean }
@@ -201,7 +206,7 @@ export interface Phone {
   sent: number;
 }
 
-export interface ChatLine { id: string; who: string; text: string; at: string; reaction?: string }
+export interface ChatLine { id: string; who: string; text: string; at: string; reaction?: string; picture?: Snip }
 export interface Channel { id: string; name: string; people: string[]; lines: ChatLine[]; unread: boolean }
 
 export interface Meeting {

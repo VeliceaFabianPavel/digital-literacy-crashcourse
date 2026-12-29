@@ -35,6 +35,8 @@ export interface Sheet {
   charts: Chart[];
   /** Filter buttons on a range, with the texts that are switched off per column. */
   filter: { range: string; off: Record<string, string[]> } | null;
+  /** The first row stays on the screen when he scrolls down. */
+  topRow?: boolean;
 }
 
 export interface Book {

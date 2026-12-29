@@ -1,4 +1,4 @@
-import { note, type Channel, type Pc, type Win } from './pc.ts';
+import { note, online, type Channel, type Pc, type Snip, type Win } from './pc.ts';
 import { titleOf, winOf } from './windows.ts';
 
 /* Team chat and video meetings */
@@ -12,14 +12,16 @@ export function openChannel(pc: Pc, id: string): void {
   const data = winOf(pc, 'chat')?.data;
   if (!channel || !data) return;
   channel.unread = false;
-  Object.assign(data, { channel: id, draft: '' });
+  Object.assign(data, { channel: id, draft: '', picture: null });
 }
 
-export function say(pc: Pc, channelId: string, text: string, who = ME_IN_CHAT): void {
+export function say(pc: Pc, channelId: string, text: string, who = ME_IN_CHAT, picture: Snip | null = null): boolean {
   const channel = channelOf(pc, channelId);
-  if (!channel || !text.trim()) return;
-  channel.lines.push({ id: `c${pc.chat.nextId}`, who, text: text.trim(), at: pc.now });
+  if (!channel || (!text.trim() && !picture)) return false;
+  if (who === ME_IN_CHAT && !online(pc)) return false;
+  channel.lines.push({ id: `c${pc.chat.nextId}`, who, text: text.trim(), at: pc.now, ...(picture && { picture }) });
   pc.chat.nextId += 1;
+  return true;
 }
 
 export function react(pc: Pc, channelId: string, line: string): void {
