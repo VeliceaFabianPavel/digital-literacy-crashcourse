@@ -20,6 +20,7 @@ export function finishOpen(pc: Pc, screen: { w: number; h: number }): void {
   else if (d.purpose === 'ask') {
     const w = win(pc, d.win);
     if (w?.app === 'assistant') w.data.attached = node.id;
-  } else if (d.purpose === 'insert') insertPicture(pc, d.win, node);
-  else openNode(pc, node, screen);
+  } else if (d.purpose === 'insert') {
+    if (node.content?.type === 'image') insertPicture(pc, d.win, node.content);
+  } else openNode(pc, node, screen);
 }

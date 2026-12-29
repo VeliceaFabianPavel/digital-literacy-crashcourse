@@ -67,6 +67,7 @@ export function Frame({ id, app, tab, setTab, tabs, ribbon, undo, redo, info, ch
     const w = win(pc, id);
     return Boolean(w && 'file' in w.data && w.data.file && !isDirty(w));
   });
+  const frozen = usePc((pc) => win(pc, id)?.frozen ?? false);
   const run = (change: (pc: Pc) => void) => () => store.update(change);
   const leave = (change: (pc: Pc) => void) => () => {
     setTab('Home');
@@ -81,7 +82,7 @@ export function Frame({ id, app, tab, setTab, tabs, ribbon, undo, redo, info, ch
           <button type="button" data-t="undo" aria-label="Undo" title="Undo (Ctrl+Z)" disabled={!undo.can} onClick={undo.run}><ArrowUndo16Regular /></button>
           <button type="button" data-t="redo" aria-label="Redo" title="Redo (Ctrl+Y)" disabled={!redo.can} onClick={redo.run}><ArrowRedo16Regular /></button>
         </div>
-        <p className={css.name} data-t="file-title"><b>{name}</b>{saved && <span>Saved to this PC</span>}</p>
+        <p className={css.name} data-t="file-title"><b>{name}</b>{frozen ? <span>(Not Responding)</span> : saved && <span>Saved to this PC</span>}</p>
       </TitleBar>
       {tab === 'File' ? (
         <div className={css.backstage}>

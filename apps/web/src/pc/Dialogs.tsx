@@ -1,7 +1,7 @@
 import { ChevronDown16Regular, Dismiss16Regular, DocumentPdf24Regular, ErrorCircle24Filled, Info24Filled, Link20Regular, Print24Regular, Warning24Filled } from '@fluentui/react-icons';
 import {
-  answerUnsaved, children, createPasskey, descendants, deleteForever, extract, finishSaveAs, folderSize, note, pagesOf, pathOf, print, renameTo, saveName, SCOPES, share, shareLink, sizeInKb,
-  sorted, splitName, transfer, typeName, win, windowsPath, docText, type Dialog, type FsNode, type Pc, type Scope,
+  answerUnsaved, children, createPasskey, descendants, deleteForever, endTask, extract, finishSaveAs, folderSize, isDirty, note, pagesOf, pathOf, print, renameTo, restartPc, saveName, SCOPES, share, shareLink, sizeInKb,
+  sorted, splitName, titleOf, transfer, typeName, win, windowsPath, docText, type Dialog, type FsNode, type Pc, type Scope,
 } from '@lumen/sim';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { cx } from '../lib/cx.ts';
@@ -380,6 +380,34 @@ function Passkey({ d }: { d: Of<'passkey'> }) {
   );
 }
 
+function Hung({ d }: { d: Of<'hung'> }) {
+  const { update, close } = useDialog();
+  const name = usePc((pc) => win(pc, d.win)?.title);
+  return (
+    <Box title={name ?? ''}>
+      <h3>{name} is not responding</h3>
+      <p>If you close the program, you might lose information.</p>
+      <div className={css.choices}>
+        <button type="button" data-t="close-program" onClick={() => { close(); update((pc) => endTask(pc, d.win)); }}>Close the program</button>
+        <button type="button" data-t="wait-program" onClick={close}>Wait for the program to respond</button>
+      </div>
+    </Box>
+  );
+}
+
+function Restart() {
+  const { update, close } = useDialog();
+  const windows = usePc((pc) => pc.windows);
+  const pc = usePcStore().get();
+  return (
+    <Box title="Restart" foot={<><Button t="restart-anyway" onClick={() => update(restartPc)}>Restart anyway</Button><Button t="cancel" accent data-accent="" onClick={close}>Cancel</Button></>}>
+      <h2>Closing apps and restarting</h2>
+      <p>To go back and save your work, select Cancel.</p>
+      <ul>{windows.filter(isDirty).map((w) => <li key={w.id}>{titleOf(pc, w)}</li>)}</ul>
+    </Box>
+  );
+}
+
 function Note({ d }: { d: Of<'note'> }) {
   const { close } = useDialog();
   return (
@@ -401,6 +429,8 @@ export function DialogHost({ dialog: d }: { dialog: Dialog }) {
     case 'properties': return <Properties d={d} />;
     case 'extract': return <Extract d={d} />;
     case 'unsaved': return <Unsaved d={d} />;
+    case 'hung': return <Hung d={d} />;
+    case 'restart': return <Restart />;
     case 'send-check': return <SendCheckDialog d={d} />;
     case 'share': return <Share d={d} />;
     case 'sort': return <SortDialog d={d} />;

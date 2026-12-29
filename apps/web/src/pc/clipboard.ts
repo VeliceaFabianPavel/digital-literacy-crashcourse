@@ -1,3 +1,4 @@
+import { contentSize, shotName, snipImage, winOf, type Pc, type Snip } from '@lumen/sim';
 import type { PcStore } from './store.ts';
 
 type Box = HTMLInputElement | HTMLTextAreaElement;
@@ -8,6 +9,17 @@ export function setBox(el: Box, value: string): void {
   const proto = el instanceof HTMLInputElement ? HTMLInputElement.prototype : HTMLTextAreaElement.prototype;
   Object.getOwnPropertyDescriptor(proto, 'value')?.set?.call(el, value);
   el.dispatchEvent(new Event('input', { bubbles: true }));
+}
+
+/** A screenshot can be pasted into an email and into a chat. */
+function pasteSnip(pc: Pc, box: string | undefined, snip: Snip): void {
+  const compose = winOf(pc, 'mail')?.data.compose;
+  const chat = winOf(pc, 'chat')?.data;
+  if (box === 'mail-body' && compose) {
+    const content = snipImage(snip);
+    compose.attachments = [...compose.attachments, { name: `${shotName(pc)}.png`, size: contentSize(content), content }];
+  }
+  if (box === 'chat-text' && chat) chat.picture = snip;
 }
 
 function replaceSelection(el: Box, text: string): void {
@@ -33,6 +45,7 @@ export function boxKeys(event: KeyboardEvent, store: PcStore): boolean {
   } else if (key === 'v') {
     const { clipboard } = store.get();
     if (clipboard?.kind === 'text' || clipboard?.kind === 'cells') replaceSelection(el, clipboard.text);
+    if (clipboard?.kind === 'snip') store.update((pc) => pasteSnip(pc, el.dataset.t, clipboard.snip));
   } else return false;
   return true;
 }

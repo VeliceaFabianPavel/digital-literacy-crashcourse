@@ -3,7 +3,7 @@ import {
   ChevronUp16Regular, LeafOne20Regular, LockClosed16Regular, Search16Regular, Settings20Regular, Speaker220Regular, SpeakerMute20Regular, UsbStick20Regular, WeatherMoon20Regular,
   Wifi120Regular, Wifi220Regular, Wifi320Regular, WifiOff20Regular, GlobeProhibited20Regular,
 } from '@fluentui/react-icons';
-import { APP_NAMES, online, openApp, showDesktop, taskbarClick, active, type AppId, type Pc } from '@lumen/sim';
+import { closeFlyouts, APP_NAMES, online, openApp, showDesktop, taskbarClick, active, type AppId, type Pc } from '@lumen/sim';
 import { useState, type ReactNode } from 'react';
 import { cx } from '../lib/cx.ts';
 import { AppIcon } from './icons.tsx';
@@ -55,7 +55,7 @@ export function Taskbar() {
 
   return (
     <nav className={css.taskbar} aria-label="Taskbar" data-flyout>
-      <div className={css.icons}>
+      <div className={css.icons} data-many={apps.length > 10 || undefined}>
         <button
           type="button"
           className={css.icon}
@@ -63,11 +63,16 @@ export function Taskbar() {
           aria-expanded={start}
           data-t="start"
           onClick={() => update((pc) => { Object.assign(pc.shell, { start: !pc.shell.start, query: '', allApps: false, panel: null, menu: null }); })}
+          onContextMenu={(e) => {
+            e.preventDefault();
+            const p = store.point(e);
+            update((pc) => { closeFlyouts(pc); pc.shell.menu = { kind: 'quicklink', ...p }; });
+          }}
         >
           <WindowsMark />
         </button>
-        <button type="button" className={css.searchBox} data-t="search" onClick={() => update((pc) => { Object.assign(pc.shell, { start: true, query: '', allApps: false, panel: null, menu: null }); })}>
-          <Search16Regular /> Search
+        <button type="button" className={css.searchBox} aria-label="Search" data-t="search" onClick={() => update((pc) => { Object.assign(pc.shell, { start: true, query: '', allApps: false, panel: null, menu: null }); })}>
+          <Search16Regular /> <span>Search</span>
         </button>
         {apps.map((app) => (
           <button
@@ -201,7 +206,7 @@ export function Networks() {
               <Bars />
               <span>
                 {n.name}
-                <small>{mine ? (works ? 'Connected, secured' : 'No internet, secured') : n.secure ? 'Secured' : 'Open'}</small>
+                <small>{mine ? `${works ? 'Connected' : 'No internet'}, ${n.secure ? 'secured' : 'open'}` : n.secure ? 'Secured' : 'Open'}</small>
               </span>
               {n.secure && <LockClosed16Regular style={{ marginLeft: 'auto' }} />}
             </button>

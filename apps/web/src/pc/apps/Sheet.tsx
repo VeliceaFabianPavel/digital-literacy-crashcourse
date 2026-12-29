@@ -318,7 +318,11 @@ export default function Sheet({ id }: { id: string }) {
         <Group name="Data Tools"><Tool t="text-to-columns" label="Text to Columns" words icon={<Table16Regular />} on={notPart('Text to Columns')} /><Tool t="validation" label="Data Validation" words icon={<Checkmark16Regular />} on={notPart('Data Validation')} /></Group>
       </>
     ),
-    View: <Group name="Window"><Tool t="freeze" label="Freeze Panes" words icon={<TableFreezeColumnAndRow20Regular />} on={notPart('Freeze Panes')} /></Group>,
+    View: <Group name="Window"><DropTool t="freeze" label="Freeze Panes" icon={<TableFreezeColumnAndRow20Regular />} entries={[
+      sheet.topRow ? { label: 'Unfreeze Panes', on: run((pc) => changeSheet(pc, id, (s) => ({ ...s, topRow: false }))) } : { label: 'Freeze Panes', on: notPart('Freezing at a cell') },
+      { label: 'Freeze Top Row', on: run((pc) => changeSheet(pc, id, (s) => ({ ...s, topRow: true }))) },
+      { label: 'Freeze First Column', on: notPart('Freeze First Column') },
+    ]} /></Group>,
   };
 
   const hidden = hiddenRows(sheet, shown);

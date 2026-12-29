@@ -1,3 +1,4 @@
+import { readSnip, type Snip } from '@lumen/sim';
 import type { ReactNode } from 'react';
 
 const wheat = (x: number, y: number, s = 1) => (
@@ -94,8 +95,18 @@ const ART: Record<string, { bg: string; art: ReactNode }> = {
   error: { bg: '#f3f3f3', art: <><circle cx="200" cy="100" r="46" fill="#c42b1c" /><path d="M182 82l36 36M218 82l-36 36" stroke="#fff" strokeWidth="9" /></> },
 };
 
+/** A screenshot, drawn again from the words that were on the screen. */
+export const SnipPicture = ({ snip, className }: { snip: Snip; className?: string | undefined }) => (
+  <svg className={className} viewBox={`0 0 ${snip.w} ${snip.h}`} role="img" aria-label={`Screenshot of ${snip.title}`}>
+    <path d={`M0 0h${snip.w}v${snip.h}H0z`} fill="#fbfbfb" stroke="#8b8f96" />
+    {snip.items.map((i, n) => <text key={n} x={i.x} y={i.y} fontSize={i.size} fill="#1b1b1b">{i.text}</text>)}
+  </svg>
+);
+
 export function Picture({ image, alt, className }: { image: string; alt: string; className?: string | undefined }) {
-  const { bg, art } = ART[image] ?? (ART[image.startsWith('snip:') ? 'desk' : 'error'] as { bg: string; art: ReactNode });
+  const snip = readSnip(image);
+  if (snip) return <SnipPicture snip={snip} className={className} />;
+  const { bg, art } = ART[image] ?? (ART.error as { bg: string; art: ReactNode });
   return (
     <svg className={className} viewBox="0 0 400 240" role="img" aria-label={alt} preserveAspectRatio="xMidYMid slice">
       <path d="M0 0h400v240H0z" fill={bg} />

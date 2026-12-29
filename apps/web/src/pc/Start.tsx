@@ -1,5 +1,5 @@
 import { ArrowLeft16Regular, Power20Regular, Search16Regular } from '@fluentui/react-icons';
-import { APP_NAMES, closeFlyouts, openApp, openNode, searchStart, type AppId, type FsNode, type StartHit } from '@lumen/sim';
+import { askRestart, APP_NAMES, closeFlyouts, openApp, openNode, searchStart, type AppId, type FsNode, type StartHit } from '@lumen/sim';
 import { useEffect, useRef, useState } from 'react';
 import { cx } from '../lib/cx.ts';
 import { shownDate, shownName } from './FileItem.tsx';
@@ -186,7 +186,7 @@ export function Start() {
             { label: 'Lock', on: () => update((pc) => { closeFlyouts(pc); pc.shell.locked = true; }) },
             { label: 'Sleep', on: () => update((pc) => { closeFlyouts(pc); pc.shell.locked = true; }) },
             { label: 'Shut down', on: notPart('Shut down') },
-            { label: 'Restart', on: notPart('Restart') },
+            { label: 'Restart', on: () => update(askRestart) },
           ]}
         >
           <Power20Regular />

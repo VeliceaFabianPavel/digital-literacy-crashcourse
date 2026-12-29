@@ -3,7 +3,7 @@ import {
   FolderOpen16Regular, FolderZip16Regular, Grid16Regular, Info16Regular, Link16Regular, MoreHorizontal16Regular, Pin16Regular, Rename16Regular, Share16Regular, PaintBrush16Regular,
 } from '@fluentui/react-icons';
 import {
-  APP_NAMES, transfer, copyPath, deleteItems, eject, folderOf, newFolder, newTextFile, openApp, openNode, paste, requestClose, restoreItems, splitName, startRename,
+  APP_NAMES, askRestart, transfer, copyPath, deleteItems, eject, folderOf, newFolder, newTextFile, openApp, openNode, paste, requestClose, restoreItems, showDesktop, splitName, startRename,
   toClipboard, undoFiles, win, winOf, zipItems, type Menu, type Pc, type Place, type SortKey,
 } from '@lumen/sim';
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
@@ -188,6 +188,22 @@ function build(store: PcStore, menu: Menu, notPart: NotPart): Built {
       return cellMenu(store, menu.win, notPart);
     case 'text':
       return textMenu(store, menu, notPart);
+    case 'quicklink': {
+      const settings = (label: string, page: string, back: string[]): MenuEntry => ({ label, on: run((d) => { openApp(d, 'settings', { page, back }, store.screen); }) });
+      const none = (label: string): MenuEntry => ({ label, on: notPart(label) });
+      return {
+        entries: [
+          settings('Installed apps', 'installed', ['home', 'apps']), settings('Power Options', 'power', ['home', 'system']), none('Event Viewer'), none('System'), none('Device Manager'),
+          settings('Network Connections', 'network', ['home']), none('Disk Management'), none('Computer Management'), none('Terminal'), 'line',
+          { label: 'Task Manager', on: run((d) => { openApp(d, 'taskmgr', undefined, store.screen); }) },
+          settings('Settings', 'home', []),
+          { label: 'File Explorer', on: run((d) => { openApp(d, 'explorer', undefined, store.screen); }) },
+          none('Run'), 'line',
+          { label: 'Shut down or sign out', sub: [none('Sign out'), { label: 'Sleep', on: run((d) => { d.shell.locked = true; }) }, none('Shut down'), { label: 'Restart', on: run(askRestart) }] },
+          { label: 'Desktop', on: run(showDesktop) },
+        ],
+      };
+    }
     case 'usb':
       return {
         entries: [
@@ -232,7 +248,7 @@ export function ContextMenu({ menu }: { menu: Menu }) {
     const size = box.current?.firstElementChild;
     if (!(size instanceof HTMLElement)) return;
     const { offsetWidth: w, offsetHeight: h } = size;
-    const up = menu.kind === 'taskbar' || menu.kind === 'usb';
+    const up = ['taskbar', 'usb', 'quicklink'].includes(menu.kind);
     setAt({
       left: Math.max(4, Math.min(menu.x, store.screen.w - w - 6)),
       top: Math.max(4, up ? Math.min(menu.y, store.screen.h - 56) - h : Math.min(menu.y, store.screen.h - h - 52)),

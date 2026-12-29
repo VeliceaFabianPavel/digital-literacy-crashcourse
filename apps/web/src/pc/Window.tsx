@@ -223,7 +223,7 @@ export function WindowFrame({ w, front }: { w: Win; front: boolean }) {
   return (
     <section
       className={css.window}
-      style={{ left: rect.x, top: rect.y, width: rect.w, height: rect.h, zIndex: w.z, display: w.state === 'min' ? 'none' : undefined }}
+      style={{ left: rect.x, top: rect.y, width: rect.w, height: rect.h, zIndex: w.z, display: w.state === 'min' || (w.app === 'snip' && w.data.choosing) ? 'none' : undefined }}
       aria-label={w.title}
       data-win={w.id}
       data-app={w.app}
@@ -248,7 +248,7 @@ export function WindowFrame({ w, front }: { w: Win; front: boolean }) {
         fallback={
           <>
             <TitleBar id={w.id} />
-            <div className={css.loading}>Opening…</div>
+            <div className={css.loading} data-opening="">Opening…</div>
           </>
         }
       >

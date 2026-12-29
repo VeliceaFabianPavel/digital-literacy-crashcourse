@@ -82,6 +82,8 @@ export function shellKeys(event: KeyboardEvent, store: PcStore): boolean {
     }
     return false;
   }
+  // A screenshot of an error message works while the message is open.
+  if (event.metaKey && event.shiftKey && key === 's') return run((pc) => { openApp(pc, 'snip', { choosing: true }, store.screen); });
   if (dialog) return false;
   if (event.altKey && key === 'Tab') {
     return run((pc) => {
@@ -94,8 +96,8 @@ export function shellKeys(event: KeyboardEvent, store: PcStore): boolean {
   if (!event.metaKey) return false;
   const way = ARROWS[key];
   if (way) return run((pc) => arrow(pc, way));
-  if (event.shiftKey && key === 's') return run((pc) => { openApp(pc, 'snip', { choosing: true }, store.screen); });
   switch (key) {
+    case 'x': return run((pc) => { closeFlyouts(pc); pc.shell.menu = { kind: 'quicklink', x: 4, y: store.screen.h }; });
     case 'e': return run((pc) => { openApp(pc, 'explorer', undefined, store.screen); });
     case 'd': return run(showDesktop);
     case 'm': return run(showDesktop);

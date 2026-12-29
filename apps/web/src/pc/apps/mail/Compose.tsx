@@ -46,6 +46,7 @@ export function ComposePane({ compose, change }: { compose: Compose; change: Cha
   useEffect(() => { if (compose.mode.startsWith('reply')) text.current?.focus({ preventScroll: true }); }, []);
   const go = () => update((pc) => {
     const p = trySend(pc);
+    if (p?.kind === 'offline') setProblem('You are not connected to the internet. The message was not sent. It stays here.');
     if (p?.kind === 'nobody') setProblem('Add at least one person in "To".');
     if (p?.kind === 'address') setProblem(`"${p.text}" is not a complete address. An address looks like name@company.example.`);
   });

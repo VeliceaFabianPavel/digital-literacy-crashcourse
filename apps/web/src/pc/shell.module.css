@@ -27,6 +27,9 @@
 .icon[data-open]::after { content: ''; position: absolute; bottom: 1px; width: 6px; height: 3px; border-radius: 2px; background: var(--w-line-strong); }
 .icon[data-front]::after { width: 16px; background: var(--w-accent); }
 .searchBox { height: 32px; width: 176px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid var(--w-line); border-radius: 16px; background: var(--w-layer); color: var(--w-text-2); font: inherit; font-size: var(--t13); cursor: default; }
+/* Many apps on a small screen: the search box becomes a sign, as in Windows. */
+.icons[data-many] .searchBox { width: 40px; justify-content: center; padding: 0; }
+.icons[data-many] .searchBox span { display: none; }
 .tray { grid-column: 3; justify-self: end; display: flex; align-items: center; height: 100%; }
 .trayButton { height: 40px; min-width: 32px; padding: 0 6px; display: flex; align-items: center; gap: 8px; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; font-size: var(--t12); line-height: 1.25; text-align: right; cursor: default; }
 .trayButton:hover, .trayButton[aria-expanded='true'] { background: var(--w-press); }

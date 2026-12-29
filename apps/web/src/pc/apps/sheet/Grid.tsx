@@ -44,7 +44,7 @@ const Cells = memo(function Cells({ sheet, results, plan, rows, formulas }: Cell
   };
   return Array.from({ length: rows }, (_, row) => row).filter((row) => !plan.hidden.has(row)).map((row) => (
     // biome-ignore lint/a11y/useFocusableInteractive: the box in the active cell holds the focus
-    <div key={row} role="row" className={css.row} style={{ top: plan.top[row] }}>{columns.map((_, col) => cellOf({ col, row }))}</div>
+    <div key={row} role="row" className={css.row} data-stays={(sheet.topRow && row === 0) || undefined} style={{ top: plan.top[row] }}>{columns.map((_, col) => cellOf({ col, row }))}</div>
   ));
 });
 
@@ -189,7 +189,7 @@ export function Grid({ id, data, sheet, results, shown, refs, editor, scroller, 
 
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: the cells inside take the click, the keys are handled by the window
-    <div ref={scroller} className={css.scroll} data-t="grid" onContextMenu={menu} onScroll={(e) => { const el = e.currentTarget; if (el.scrollTop + el.clientHeight > el.scrollHeight - 100) setMore((n) => Math.min(LAST_ROW + 1, n + 40)); }}>
+    <div ref={scroller} className={css.scroll} data-t="grid" onContextMenu={menu} onScroll={(e) => { const el = e.currentTarget; el.style.setProperty('--down', `${el.scrollTop}px`); if (el.scrollTop + el.clientHeight > el.scrollHeight - 100) setMore((n) => Math.min(LAST_ROW + 1, n + 40)); }}>
       <div className={css.canvas} style={{ width: HEAD_W + (plan.left.at(-1) ?? 0), height: ROW_H + (plan.top.at(-1) ?? 0) }}>
         <div className={css.colHeads}>
           <button type="button" className={css.all} aria-label="Select all" data-t="select-all" onClick={() => line({ col: 0, row: 0 }, { col: COLS - 1, row: LAST_ROW })} />
@@ -202,7 +202,7 @@ export function Grid({ id, data, sheet, results, shown, refs, editor, scroller, 
           ))}
         </div>
         <div className={css.rowHeads}>
-          {plan.top.slice(0, -1).map((top, row) => !plan.hidden.has(row) && <button key={row} type="button" data-t={`row:${row + 1}`} data-on={row >= range.from.row && row <= range.to.row} data-whole={wholeRow && row >= range.from.row && row <= range.to.row} data-filtered={Boolean(heads && row > heads.from.row && row <= heads.to.row && plan.hidden.size) || undefined} style={{ top }} onContextMenu={() => { if (!wholeRow || !inRange(range, { col: 0, row })) line({ col: 0, row }, { col: COLS - 1, row }); }} onClick={() => line({ col: 0, row }, { col: COLS - 1, row })}>{row + 1}</button>)}
+          {plan.top.slice(0, -1).map((top, row) => !plan.hidden.has(row) && <button key={row} type="button" data-t={`row:${row + 1}`} data-stays={(sheet.topRow && row === 0) || undefined} data-on={row >= range.from.row && row <= range.to.row} data-whole={wholeRow && row >= range.from.row && row <= range.to.row} data-filtered={Boolean(heads && row > heads.from.row && row <= heads.to.row && plan.hidden.size) || undefined} style={{ top }} onContextMenu={() => { if (!wholeRow || !inRange(range, { col: 0, row })) line({ col: 0, row }, { col: COLS - 1, row }); }} onClick={() => line({ col: 0, row }, { col: COLS - 1, row })}>{row + 1}</button>)}
         </div>
         {/* biome-ignore lint/a11y/noStaticElementInteractions: a press on a cell selects it, the keys are handled by the window */}
         <div className={css.cells} onPointerDown={down} onMouseDown={(e) => { if (e.target instanceof Element && !e.target.closest('input, [role="dialog"]')) e.preventDefault(); }} onDoubleClick={(e) => { if (e.target instanceof HTMLElement && e.target.closest('[data-cell]')) open(); }}>

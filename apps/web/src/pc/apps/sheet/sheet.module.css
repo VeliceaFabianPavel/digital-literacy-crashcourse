@@ -23,6 +23,8 @@
 .rowHeads button[data-filtered] { color: #0f6cbd; }
 .cells { position: absolute; left: 42px; top: 22px; right: 0; bottom: 0; cursor: cell; }
 .row { position: absolute; left: 0; display: flex; height: 22px; }
+.row[data-stays], .rowHeads button[data-stays] { z-index: 3; translate: 0 var(--down, 0); }
+.row[data-stays] { background: #fff; box-shadow: 0 1px 0 #7a7a7a; }
 .cell { position: relative; flex: none; display: flex; align-items: center; padding: 0 3px; border-right: 1px solid #e1e1e1; border-bottom: 1px solid #e1e1e1; white-space: pre; }
 .cell > span { overflow: hidden; }
 .cell > span[data-over] { position: relative; z-index: 1; overflow: visible; }
