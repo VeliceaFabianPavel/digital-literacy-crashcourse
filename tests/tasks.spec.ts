@@ -38,6 +38,9 @@ for (const task of tasks) {
       await openTask(page, task.id, 'help');
       for (const step of task.guide) {
         await expect.poll(() => textOf(page.locator('[aria-current=step]'))).toContain(step.say);
+        // An instruction that is done already would disappear before he has read it.
+        await page.waitForTimeout(step === task.guide[0] ? 600 : 150);
+        expect(await textOf(page.locator('[aria-current=step]'))).toContain(step.say);
         await act(page, step.act);
       }
       await expect(page.locator('[data-next]')).toBeVisible();
