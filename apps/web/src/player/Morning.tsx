@@ -1,6 +1,7 @@
 import { FINAL, FINAL_END, FINAL_TASKS, LAST_DAY, startMorning } from '@lumen/content';
 import { useEffect, useRef, useState } from 'react';
 import { dropThing, putThing } from '../course/db.ts';
+import { keepSaved } from '../course/keep.ts';
 import { ownLooks } from '../course/own.ts';
 import { record } from '../course/store.ts';
 import { MORNING, type Saved } from '../pages/Assessment.tsx';
@@ -11,7 +12,6 @@ import { Asks, Box, Tick } from './parts.tsx';
 import { startOf } from './start.ts';
 import { Workbench } from './Workbench.tsx';
 
-const SAVE_AFTER = 800;
 
 /** The final assessment: all requests on one practice PC, no hints, and one check at the end. */
 export default function Morning({ from, leave, finished }: { from: Saved | null; leave: () => void; finished: () => void }) {
@@ -21,6 +21,7 @@ export default function Morning({ from, leave, finished }: { from: Saved | null;
   const [asking, setAsking] = useState(false);
   const now = useRef({ ticked, seconds });
   now.current = { ticked, seconds };
+  const keeping = useRef<(last?: boolean) => void>(() => {});
 
   useEffect(() => {
     let live = true;
@@ -32,20 +33,13 @@ export default function Morning({ from, leave, finished }: { from: Saved | null;
 
   useEffect(() => {
     if (!store) return;
-    const save = () => putThing(MORNING, { pc: store.get(), ...now.current } satisfies Saved);
-    let timer = 0;
-    const later = () => {
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => void save(), SAVE_AFTER);
-    };
-    const stop = store.subscribe(later);
+    keeping.current = keepSaved(store, () => void putThing(MORNING, { pc: store.get(), ...now.current } satisfies Saved));
     const clock = window.setInterval(() => {
       if (!document.hidden) setSeconds((s) => s + 1);
     }, 1000);
     return () => {
-      window.clearTimeout(timer);
       window.clearInterval(clock);
-      stop();
+      keeping.current();
     };
   }, [store]);
 
@@ -60,6 +54,7 @@ export default function Morning({ from, leave, finished }: { from: Saved | null;
     leave();
   };
   const finish = async () => {
+    keeping.current(false);
     const pc = store.get();
     for (const task of FINAL_TASKS) {
       const result = task.goal(pc);

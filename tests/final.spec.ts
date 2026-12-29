@@ -45,6 +45,7 @@ test('he can stop in the middle and go on at the same place', async ({ page }) =
   await page.getByRole('checkbox', { name: 'I have done this' }).check();
   await act(page, { do: 'click', t: 'task:mail' });
   await page.getByRole('button', { name: 'Stop here' }).click();
+  await expect(page).toHaveURL('/');
   await page.goto('/assessment');
   await page.locator('[data-next]').click();
   await expect(page.locator('[data-app=mail]')).toBeVisible();

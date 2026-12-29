@@ -31,6 +31,8 @@ export interface Bench {
   recording: Recording;
   startedAt: number;
   reset: () => void;
+  /** Goes on where he left the task. His time goes on too, and a replay begins at this place. */
+  goOn: (pc: Pc, seconds: number) => void;
   /** Goes back to the last moment when this was not true. */
   backTo: (wasFine: (pc: Pc) => boolean) => void;
   click: (at: { x: number; y: number }) => void;
@@ -53,6 +55,11 @@ export function createBench(task: Task, day: number, looks?: Pc['system']): Benc
       bench.recording = { ...bench.recording, frames: [] };
       bench.startedAt = now();
       store.set(bench.start);
+    },
+    goOn(pc, seconds) {
+      bench.startedAt = now() - seconds * 1000;
+      bench.recording.frames.push({ at: seconds * 1000, patches: [{ op: 'replace', path: [], value: pc }] });
+      store.set(pc);
     },
     backTo(wasFine) {
       const at = bench.past.findLastIndex(({ pc }) => wasFine(pc));
