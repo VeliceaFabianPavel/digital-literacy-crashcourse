@@ -23,3 +23,10 @@
 | Each day has a core and a part "If you have time" | He has one hour a day. The core of a day stays near one hour, a test watches this, and the day can end without the rest. Day 4 needs about 85 minutes because the CV is on it, and the page says that it may take two evenings |
 | Practice files are made again at every start and build | It takes under a second, and an old file can never stay behind after a text has changed |
 | The mentor handbook is made from the same content as the course | Minutes, titles and right results cannot differ from what he sees |
+| The personal link carries its secret behind the `#` | A browser never sends this part, so it does not appear in any server list. The PIN is the second lock |
+| `why` texts stay in his browser | A check can repeat words that he typed. The server throws the field away as well |
+| A new version waits until all windows of the course are closed | A page never mixes old and new parts in the middle of a task |
+| The server notices a restore and a deletion by itself | After a restore his browser sends everything again. After a deletion his other devices delete their copy too |
+| Nightly copies are made by the server, not by a Windows task | One part less to set up, and it catches up when the machine was off |
+| At most two unfinished tasks from earlier days move to a day | Otherwise a missed day makes the next one endless |
+| Cloudflare Tunnel, WinSW and a virtual service account | Reasons and sources in `docs/DEPLOY.md` |

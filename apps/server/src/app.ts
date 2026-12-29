@@ -94,8 +94,10 @@ export async function buildApp({ store, webDir, secure }: Options): Promise<Fast
     const era = store.era();
     // Everything was deleted on another device. This one has to delete its copy before it sends again.
     if (wanted.era && wanted.era !== era) return { era, deleted: true };
+    // After a restore the server knows less than his browser. The browser then sends everything again.
+    const behind = wanted.since > store.lastSeq();
     store.addEvents(wanted.events);
-    return { era, ...store.eventsAfter(wanted.since), note: store.note() };
+    return { era, behind, ...store.eventsAfter(wanted.since), note: store.note() };
   });
 
   /** Everything that the mentor can see. The learner gets exactly the same. */

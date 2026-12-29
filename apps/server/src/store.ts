@@ -93,6 +93,10 @@ export class Store {
     this.#db.exec('COMMIT');
   }
 
+  lastSeq(): number {
+    return Number(this.#db.prepare('SELECT max(seq) AS last FROM events').get()?.last ?? 0);
+  }
+
   eventsAfter(seq: number): { seq: number; events: CourseEvent[] } {
     const rows = this.#db.prepare('SELECT seq, event FROM events WHERE seq > ? ORDER BY seq').all(seq);
     return { seq: Number(rows.at(-1)?.seq ?? seq), events: rows.map((r) => JSON.parse(String(r.event)) as CourseEvent) };

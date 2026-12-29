@@ -47,7 +47,7 @@ const forServer = (event: CourseEvent): CourseEvent => {
   return rest;
 };
 
-interface Answer { era: string; deleted?: true; seq: number; events: CourseEvent[]; note: Note | null }
+interface Answer { era: string; deleted?: true; behind: boolean; seq: number; events: CourseEvent[]; note: Note | null }
 
 async function exchange(account: Account): Promise<void> {
   const mine = await unsentEvents();
@@ -56,6 +56,11 @@ async function exchange(account: Account): Promise<void> {
   if (answer.deleted) {
     await forgetEverything();
     await keep({ ...account, era: answer.era, since: 0 });
+    return;
+  }
+  if (answer.behind) {
+    await putEvents(courseEvents(), 0);
+    await exchange({ ...account, since: 0 });
     return;
   }
   await putEvents(batch, 1);

@@ -4,6 +4,7 @@ import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
 import { buildApp } from '../apps/server/src/app.ts';
+import { restore } from '../apps/server/src/copies.ts';
 import { hashPin } from '../apps/server/src/secrets.ts';
 import { Store } from '../apps/server/src/store.ts';
 
@@ -15,7 +16,8 @@ export const PEOPLE = {
 
 /** The real server with the finished app and a database of its own. It can stop and start again. */
 export async function courseServer() {
-  const store = new Store(join(mkdtempSync(join(tmpdir(), 'lumen-e2e-')), 'lumen.db'));
+  const database = join(mkdtempSync(join(tmpdir(), 'lumen-e2e-')), 'lumen.db');
+  let store = new Store(database);
   for (const role of ['learner', 'mentor'] as const) store.invite(role, PEOPLE[role].name, PEOPLE[role].key, await hashPin(PEOPLE[role].pin));
   let app = await buildApp({ store, webDir: join(web, 'dist'), secure: false });
   const url = await app.listen({ port: 0, host: 'localhost' });
@@ -24,13 +26,23 @@ export async function courseServer() {
     app.server.closeAllConnections();
     await app.close();
   };
+  const start = async () => {
+    app = await buildApp({ store, webDir: join(web, 'dist'), secure: false });
+    await app.listen({ port, host: 'localhost' });
+  };
   return {
     url: url.replace('127.0.0.1', 'localhost').replace('[::1]', 'localhost'),
-    store,
+    get store() {
+      return store;
+    },
     stop,
-    start: async () => {
-      app = await buildApp({ store, webDir: join(web, 'dist'), secure: false });
-      await app.listen({ port, host: 'localhost' });
+    start,
+    restore: async (copy: string) => {
+      await stop();
+      store.close();
+      restore(copy, database);
+      store = new Store(database);
+      await start();
     },
     end: async () => {
       await stop();

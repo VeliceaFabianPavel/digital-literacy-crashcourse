@@ -102,6 +102,13 @@ describe('progress', () => {
     expect(third.events).toEqual([]);
   });
 
+  it('says that it is behind after a restore, so that the browser sends everything again', async () => {
+    const learner = await as('learner');
+    const known = (await learner('POST', '/api/sync', { era: null, since: 0, events: [event('zip')] })).json();
+    expect(known.behind).toBe(false);
+    expect((await learner('POST', '/api/sync', { era: known.era, since: known.seq + 5, events: [event('usb')] })).json().behind).toBe(true);
+  });
+
   it('throws away the text of a check, because it can repeat what he typed', async () => {
     const learner = await as('learner');
     const typed = { id: event('x').id, at: '2027-04-20T09:00:00.000Z', kind: 'task', task: 'files.final', mode: 'final', done: false, help: 0, tries: 1, seconds: 60, why: 'Its name is "my secret".' };

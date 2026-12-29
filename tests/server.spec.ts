@@ -1,6 +1,7 @@
 import { taskById } from '@lumen/content';
 import { expect, test, type Browser, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { act } from './play.ts';
 import { courseServer, PEOPLE } from './servers.ts';
@@ -75,8 +76,21 @@ test('without a connection he goes on working, and later everything arrives', as
   expect(learnerEvents().map((e) => e.kind).sort()).toEqual(['step', 'task']);
 
   const phone = await device(browser, 'learner');
-  await phone.goto(`${server.url}/learn/zip/lesson`);
-  await expect(phone.getByText('You can look at each part again:')).toBeVisible();
+  await phone.goto(`${server.url}/day/1`);
+  await expect(phone.getByRole('link', { name: 'Pack and unpack a zip file' })).toHaveAttribute('href', '/learn/zip/questions');
+});
+
+test('after a restore of the server his browser sends again what is missing', async ({ browser }) => {
+  const page = await device(browser, 'learner');
+  const copy = join(mkdtempSync(join(tmpdir(), 'lumen-copy-')), 'copy.db');
+  server.store.copyTo(copy);
+  await page.goto(`${server.url}/learn/zip/questions`);
+  await page.locator('ul button').first().click();
+  await expect.poll(() => learnerEvents().length).toBe(1);
+  await server.restore(copy);
+  expect(learnerEvents()).toEqual([]);
+  await page.goto(`${server.url}/settings`);
+  await expect.poll(() => learnerEvents().length).toBe(1);
 });
 
 test('the mentor sees where he is, writes a note and gets only the file that he sends', async ({ browser }) => {
