@@ -3,11 +3,12 @@ import { childByName, createFile, splitName, writeFile, type FileContent, type F
 import { note, notify, PDF_PRINTER, type Dialog, type Pc, type Scope, type Win } from './pc.ts';
 import { readRecipients } from './mail.ts';
 import { calculate } from './sheet/calc.ts';
-import { todaySerial } from './sheet/edit.ts';
-import { cellName, parseCell } from './sheet/refs.ts';
+import { todaySerial, usedCells } from './sheet/edit.ts';
+import { cellName } from './sheet/refs.ts';
 import { formatValue } from './sheet/values.ts';
 import type { Book } from './sheet/book.ts';
 import { closeWindow, titleOf, win } from './windows.ts';
+import { commitEntry } from './workbook.ts';
 
 const EXT: Partial<Record<Win['app'], string>> = { notepad: 'txt', word: 'docx', sheet: 'xlsx', snip: 'png' };
 
@@ -16,7 +17,7 @@ export function sheetToDoc(book: Book, index: number, today: number): Doc {
   const sheet = book.sheets[index];
   if (!sheet) return docOf([]);
   const results = calculate(book, today);
-  const used = Object.keys(sheet.cells).map(parseCell);
+  const used = usedCells(sheet);
   if (!used.length) return docOf([]);
   const cols = Math.max(...used.map((c) => c.col)) + 1;
   const rows = Math.max(...used.map((c) => c.row)) + 1;
@@ -58,7 +59,7 @@ const suggestedName = (doc: Doc): string => docText(doc).split('\n').find((l) =>
 
 export function askSaveAs(pc: Pc, id: string, type: 'same' | 'pdf' = 'same'): void {
   const w = win(pc, id);
-  if (!w) return;
+  if (!w || (w.app === 'sheet' && !commitEntry(pc, id))) return;
   const node = 'file' in w.data && w.data.file ? pc.fs.nodes[w.data.file] : undefined;
   const folder = node?.parent && node.parent !== 'bin' ? node.parent : w.app === 'snip' ? 'pictures' : 'documents';
   pc.dialog = { kind: 'save-as', win: id, name: fileName(pc, w), folder, type, replace: false };
@@ -78,7 +79,7 @@ function markSaved(pc: Pc, w: Win, node: FsNode): void {
 /** Ctrl+S. A new document asks for a name and a folder first. */
 export function save(pc: Pc, id: string): void {
   const w = win(pc, id);
-  if (!w) return;
+  if (!w || (w.app === 'sheet' && !commitEntry(pc, id))) return;
   const node = 'file' in w.data && w.data.file ? pc.fs.nodes[w.data.file] : undefined;
   const content = contentOf(pc, w);
   if (!content || w.app === 'viewer') return;

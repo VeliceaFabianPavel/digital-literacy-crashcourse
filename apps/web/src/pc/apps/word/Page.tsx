@@ -1,7 +1,7 @@
 import {
   addTableRow, backspace, blockText, caret, deleteNext, editWord, insertText, isCaret, ordered, setTableCell, splitLine, typosIn, win, type Block, type Doc, type Edit, type Point, type Run, type Span, type Table, type WordData,
 } from '@lumen/sim';
-import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { blockClass, listNumbers, runStyle } from '../../DocView.tsx';
 import doc from '../../doc.module.css';
@@ -54,7 +54,7 @@ const same = (a: Span | null, b: Span | null) => JSON.stringify(a) === JSON.stri
 
 function DocTable({ table, block, change, focusCell }: { table: Table; block: number; change: (make: (d: Doc) => Doc) => void; focusCell: (row: number, col: number) => void }) {
   const box = useRef<HTMLTableElement>(null);
-  const move = (e: KeyboardEvent<HTMLTextAreaElement>, row: number, col: number) => {
+  const move = (e: ReactKeyboardEvent<HTMLTextAreaElement>, row: number, col: number) => {
     if (e.key !== 'Tab') return;
     e.preventDefault();
     e.stopPropagation();
@@ -162,13 +162,23 @@ export function Page({ id, data, look, clearLook, setCell }: PageProps) {
       const point = (hit && pointIn(el, hit.offsetNode, hit.offset)) ?? (line ? { block: Number(line.dataset.block), offset: line.textContent?.length ?? 0 } : null);
       if (point) store.update((pc) => editWord(pc, id, (d) => ({ doc: d, sel: caret(point.block, point.offset) })));
     };
+    // The keys of a demonstration: the browser does nothing for them by itself.
+    const pressed = (e: KeyboardEvent) => {
+      if (e.isTrusted) return;
+      const line = (d: Doc, s: Span, end: boolean): Edit => ({ doc: d, sel: caret(s.to.block, end ? blockText(d.blocks[s.to.block] as Block).length : 0) });
+      const jobs: Record<string, (d: Doc, s: Span) => Edit> = { Enter: splitLine, Backspace: backspace, Delete: deleteNext, End: (d, s) => line(d, s, true), Home: (d, s) => line(d, s, false) };
+      const job = jobs[e.key];
+      if (job && !e.ctrlKey) run(job);
+    };
     el.addEventListener('click', clicked);
+    el.addEventListener('keydown', pressed);
     el.addEventListener('beforeinput', before);
     el.addEventListener('keydown', moved);
     el.addEventListener('compositionend', composed);
     document.addEventListener('selectionchange', moved);
     return () => {
       el.removeEventListener('click', clicked);
+      el.removeEventListener('keydown', pressed);
       el.removeEventListener('beforeinput', before);
       el.removeEventListener('keydown', moved);
       el.removeEventListener('compositionend', composed);

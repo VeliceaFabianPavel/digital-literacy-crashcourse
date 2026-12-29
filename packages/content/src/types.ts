@@ -7,7 +7,7 @@ import type { Colleague } from './company.ts';
  */
 export type Action =
   | { do: 'click' | 'double' | 'right' | 'hover'; t: string; ctrl?: boolean; shift?: boolean }
-  /** Types into a box. What was in the box before is replaced, unless `add` is set. */
+  /** Types into a box. What was in the box before is replaced, unless `add` is set. On a line of a document the text goes to its end. */
   | { do: 'type'; t: string; text: string; add?: boolean; enter?: boolean }
   /** Presses keys, written as "Ctrl+C". `t` is the thing to click first, when the keys need one. */
   | { do: 'press'; keys: string; t?: string }

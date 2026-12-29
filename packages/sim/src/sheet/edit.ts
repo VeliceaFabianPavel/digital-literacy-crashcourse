@@ -206,7 +206,14 @@ export function sortRange(book: Book, index: number, range: Range, col: number, 
 
 export function makeTable(sheet: Sheet, range: Range): Sheet {
   const name = `Table${sheet.tables.length + 1}`;
-  return { ...sheet, tables: [...sheet.tables, { name, range: rangeName(range) }], filter: { range: rangeName(range), off: {} } };
+  // Every column of a table needs a name, so an empty heading gets one.
+  const heads = cellsOf({ from: range.from, to: { col: range.to.col, row: range.from.row } });
+  const cells = { ...sheet.cells };
+  heads.forEach((at, i) => {
+    const cell = cells[cellName(at)];
+    if (!cell?.raw) cells[cellName(at)] = { ...cell, raw: `Column${i + 1}` };
+  });
+  return { ...sheet, cells, tables: [...sheet.tables, { name, range: rangeName(range) }], filter: { range: rangeName(range), off: {} } };
 }
 
 export const toggleFilter = (sheet: Sheet, range: Range): Sheet => ({
@@ -221,6 +228,9 @@ export function setFilter(sheet: Sheet, col: string, off: string[]): Sheet {
   else delete rest[col];
   return { ...sheet, filter: { ...sheet.filter, off: rest } };
 }
+
+/** The cells that hold something. A cell can also have only a colour or a number format. */
+export const usedCells = (sheet: Sheet): CellRef[] => Object.entries(sheet.cells).filter(([, c]) => c.raw).map(([name]) => parseCell(name));
 
 /** Row numbers (from 0) that the filter hides. */
 export function hiddenRows(sheet: Sheet, shown: (cell: string) => string): Set<number> {
@@ -250,7 +260,9 @@ export function chartData(sheet: Sheet, range: string, value: (cell: string) => 
   const { from, to } = parseRange(range);
   const header = hasHeader(sheet, { from, to });
   const firstRow = from.row + (header ? 1 : 0);
-  const rows = Array.from({ length: to.row - firstRow + 1 }, (_, i) => firstRow + i);
+  // Rows that a filter hides are not in the chart, as in Excel.
+  const hidden = hiddenRows(sheet, shown);
+  const rows = Array.from({ length: to.row - firstRow + 1 }, (_, i) => firstRow + i).filter((row) => !hidden.has(row));
   const labelled = to.col > from.col && rows.some((row) => typeof value(cellName({ col: from.col, row })) === 'string');
   const firstCol = from.col + (labelled ? 1 : 0);
   const labels = rows.map((row, i) => (labelled ? shown(cellName({ col: from.col, row })) : String(i + 1)));
@@ -295,7 +307,20 @@ function shiftLines(sheet: Sheet, line: Line, at: number, by: 1 | -1): Sheet {
       return n === null ? [] : [[colName(n), w]];
     }),
   );
-  return { ...sheet, cells, widths };
+  /** Tables, charts and filters keep pointing at the same cells. */
+  const movedRange = (range: string): string | null => {
+    const { from, to } = parseRange(range);
+    if (by === -1 && (line === 'row' ? from.row === to.row && from.row === at : from.col === to.col && from.col === at)) return null;
+    // When the first or the last line of a range goes, the range becomes one line shorter.
+    const first = moved(from) ?? from;
+    const last = moved(to) ?? (line === 'row' ? { ...to, row: to.row - 1 } : { ...to, col: to.col - 1 });
+    return rangeName({ from: first, to: last });
+  };
+  const keep = <T extends { range: string }>(list: T[]): T[] => list.flatMap((x) => {
+    const range = movedRange(x.range);
+    return range ? [{ ...x, range }] : [];
+  });
+  return { ...sheet, cells, widths, tables: keep(sheet.tables), charts: keep(sheet.charts), filter: (sheet.filter && keep([sheet.filter])[0]) ?? null };
 }
 export const insertLine = (sheet: Sheet, line: Line, at: number): Sheet => shiftLines(sheet, line, at, 1);
 export const deleteLine = (sheet: Sheet, line: Line, at: number): Sheet => shiftLines(sheet, line, at, -1);

@@ -13,11 +13,11 @@
 .tabs > .share { display: flex; align-items: center; gap: 6px; margin-left: auto; min-height: 26px; border-radius: 4px; background: var(--w-accent); color: var(--w-on-accent); }
 .tabs > .share:hover { background: var(--w-accent-hover); }
 .ribbon { display: flex; flex: none; min-height: 72px; margin: 4px 6px; padding: 4px 2px 2px; border: 1px solid var(--w-line); border-radius: 8px; background: var(--w-layer); font-size: var(--t12); }
-.group { display: flex; flex-direction: column; justify-content: space-between; padding: 0 8px; border-right: 1px solid var(--w-line); }
+.group { display: flex; flex-direction: column; justify-content: space-between; padding: 0 5px; border-right: 1px solid var(--w-line); }
 .group:last-child { border-right: 0; }
 .group > div { display: flex; flex: 1; align-items: center; gap: 2px; }
 .group small { color: var(--w-text-2); font-size: var(--t11); text-align: center; }
-.tool { min-width: 28px; min-height: 28px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 0 5px; border: 1px solid transparent; border-radius: 4px; background: none; color: inherit; font: inherit; }
+.tool { min-width: 26px; min-height: 28px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 0 4px; border: 1px solid transparent; border-radius: 4px; background: none; color: inherit; font: inherit; }
 .tool:hover { background: var(--w-hover); }
 .tool[aria-pressed='true'] { background: var(--w-press); border-color: var(--w-line-strong); }
 .tool:disabled { color: #9a9a9a; background: none; }

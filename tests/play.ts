@@ -97,7 +97,9 @@ export async function act(page: Page, action: Action): Promise<void> {
       return page.mouse.move(x, y, { steps: 4 });
     case 'type':
       await page.mouse.click(x, y);
-      await page.keyboard.press(action.add ? 'Control+End' : 'Control+a');
+      // In a document he writes at the end of the line, in a spreadsheet over the old text of the cell.
+      if (action.t.startsWith('line:')) await page.keyboard.press('End');
+      else if (!action.t.startsWith('cell:')) await page.keyboard.press(action.add ? 'Control+End' : 'Control+a');
       await page.keyboard.type(action.text);
       if (action.enter) await page.keyboard.press('Enter');
       return;

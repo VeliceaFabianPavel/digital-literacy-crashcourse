@@ -21,7 +21,8 @@ function replaceSelection(el: Box, text: string): void {
 /** Copy, cut and paste in boxes. The practice PC has one clipboard for all its apps, apart from the clipboard of the real PC. */
 export function boxKeys(event: KeyboardEvent, store: PcStore): boolean {
   const el = event.target;
-  if (!isBox(el) || !event.ctrlKey || event.altKey || event.shiftKey) return false;
+  // The box under the active cell of a spreadsheet: there these keys work on cells.
+  if (!isBox(el) || 'idle' in el.dataset || !event.ctrlKey || event.altKey || event.shiftKey) return false;
   const key = event.key.toLowerCase();
   if (key === 'a') el.select();
   else if (key === 'c' || key === 'x') {

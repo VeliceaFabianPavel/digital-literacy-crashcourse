@@ -134,10 +134,13 @@ export async function perform(action: Action, screen: HTMLElement, desk: ParentN
       return;
     case 'type': {
       clickOn(el, {});
-      const box = el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement;
-      const before = box && action.add ? el.value : '';
+      // A cell of a spreadsheet takes its text in the box that lies over the active cell.
+      const into = 'cell' in el.dataset ? (find('cell-editor') ?? el) : el;
+      const box = into instanceof HTMLInputElement || into instanceof HTMLTextAreaElement;
+      if (!box) pressKeys('End', screen);
+      const before = box && action.add ? into.value : '';
       for (let i = 1; i <= action.text.length; i += 1) {
-        setValue(el, box ? before + action.text.slice(0, i) : (action.text[i - 1] ?? ''));
+        setValue(into, box ? before + action.text.slice(0, i) : (action.text[i - 1] ?? ''));
         await sleep(pace / 3);
       }
       if (!action.enter) return;

@@ -7,7 +7,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { cx } from '../lib/cx.ts';
 import css from './dialogs.module.css';
 import { finishOpen } from './dialogs/open.ts';
-import { ChartDialog, SortDialog, TableDialog } from './dialogs/SheetDialogs.tsx';
+import { SortDialog, TableDialog } from './dialogs/SheetDialogs.tsx';
 import { SendCheckDialog } from './dialogs/SendCheck.tsx';
 import { shownDate, shownName } from './FileItem.tsx';
 import { FileIcon } from './icons.tsx';
@@ -63,7 +63,7 @@ const Message = ({ sign, children: text }: { sign: keyof typeof SIGNS; children:
   </div>
 );
 
-function useDialog() {
+export function useDialog() {
   const { update } = usePcStore();
   return {
     update,
@@ -386,7 +386,6 @@ export function DialogHost({ dialog: d }: { dialog: Dialog }) {
     case 'unsaved': return <Unsaved d={d} />;
     case 'send-check': return <SendCheckDialog d={d} />;
     case 'share': return <Share d={d} />;
-    case 'chart': return <ChartDialog d={d} />;
     case 'sort': return <SortDialog d={d} />;
     case 'table': return <TableDialog d={d} />;
     case 'run': return <Run d={d} />;

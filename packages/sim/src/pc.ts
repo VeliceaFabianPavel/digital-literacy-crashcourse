@@ -32,7 +32,7 @@ export interface WordData {
   redo: Doc[];
   sel: Span | null;
   tab: string;
-  panel: 'comments' | 'versions' | 'editor' | null;
+  panel: 'comments' | 'versions' | 'editor' | 'nav' | null;
   zoom: number;
 }
 export interface SheetData {
@@ -114,14 +114,16 @@ export type Dialog =
   | { kind: 'unsaved'; win: string }
   | { kind: 'send-check'; win: string; problem: 'attachment' | 'subject' }
   | { kind: 'share'; file: string; access: Access; scope: Scope; who: string; step: 'main' | 'settings' }
-  | { kind: 'chart'; win: string }
-  | { kind: 'sort'; win: string; col: string; down: boolean }
+  | { kind: 'sort'; win: string; col: number; down: boolean }
   | { kind: 'table'; win: string; range: string }
   | { kind: 'run'; file: string };
 
 export type Access = 'view' | 'edit';
 export type Scope = 'anyone' | 'company' | 'people';
 export interface Share { scope: Scope; access: Access; who: Person[]; link: boolean }
+
+/** An older text of a document, kept each time it is saved. */
+export interface Version { at: string; by: string; doc: Doc }
 
 export interface Notice {
   id: string;
@@ -239,7 +241,7 @@ export type DeskItem = 'usb' | 'printer' | 'router' | 'phone';
 export type Clipboard =
   | { kind: 'files'; ids: string[]; cut: boolean }
   | { kind: 'text'; text: string }
-  | { kind: 'cells'; copied: CopiedCells; text: string }
+  | { kind: 'cells'; win: string; sheet: number; copied: CopiedCells; text: string }
   | { kind: 'snip'; snip: Snip };
 
 export interface Pc {
@@ -265,7 +267,7 @@ export interface Pc {
   mail: Mailbox;
   web: WebState;
   shares: Record<string, Share>;
-  versions: Record<string, { at: string; by: string; doc: Doc }[]>;
+  versions: Record<string, Version[]>;
   vault: { items: VaultItem[]; nextId: number };
   phone: Phone;
   chat: { channels: Channel[]; nextId: number };

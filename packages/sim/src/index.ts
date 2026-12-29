@@ -18,3 +18,6 @@ export * from './sheet/values.ts';
 export * from './browser.ts';
 export * from './mailapp.ts';
 export * from './talk.ts';
+export * from './typing.ts';
+export * from './word.ts';
+export * from './workbook.ts';
