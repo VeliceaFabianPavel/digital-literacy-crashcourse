@@ -62,8 +62,7 @@ const letterPractice: Task = {
     );
   },
   guide: [
-    click('line:1', 'Click the first line. The cursor stands in it now.', cursorIn(1)),
-    click('style:title', 'On the tab Home, click the style Title.', hasStyle('How we deliver', 'title')),
+    click('style:title', 'The cursor stands in the first line. On the tab Home, click the style Title.', hasStyle('How we deliver', 'title')),
     ...heading(2, 'Days'),
     ...heading(4, 'Orders'),
     ...heading(6, 'Questions'),
