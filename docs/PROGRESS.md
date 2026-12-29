@@ -10,4 +10,4 @@
 - [x] Phase 7: faults, comfort, getting help; the final assessment with its report and the folder to keep. Every task of all seven days was played again by every route
 - [x] Phase 8: all practice files and the mentor handbook. Every page was turned into a picture and looked at; Word and Excel files were opened with LibreOffice, not with Microsoft Office
 - [x] Phase 9: server, sync, mentor page, offline use, static build, deployment. The Windows scripts ran on Linux with stand-ins for `sc.exe`, `icacls.exe` and the service program; nothing ran on a real Windows Server
-- [ ] Phase 10: full pass
+- [x] Phase 10: every day walked through as him, see `WALKTHROUGH.md`; checks in Chromium and Firefox, a fresh clone started with the commands of the README
