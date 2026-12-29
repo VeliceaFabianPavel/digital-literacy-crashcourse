@@ -2,7 +2,7 @@ import { activeSheet, openApp, readSnip, snipText, todaySerial, winOf, type Mess
 import { bookOf, folder, put, sheetFile, sheetOf } from '../build.ts';
 import { CUSTOMERS, IT_HELP, PEOPLE, PRODUCTS, SMALL_CUSTOMERS } from '../company.ts';
 import { look, NOT_SAVED, openLarge, sheetOpen, sheetSaved } from '../office.ts';
-import { click, go, inFront, press, type, typeEnter, verdict } from '../steps.ts';
+import { click, documentInFront, go, press, type, typeEnter, verdict } from '../steps.ts';
 import type { Skill, Step, Task } from '../types.ts';
 import { SHEET_HELP } from '../web/help.ts';
 import { openBrowser, openMail } from './shared.ts';
@@ -149,7 +149,7 @@ const helpPractice: Task = {
     openBrowser,
     typeEnter('address-bar', 'spreadsheet key date of today', 'Click the address bar. Write the program and what you want: spreadsheet key date of today. Press Enter.', (pc) => pc.facts.some((f) => f.startsWith('opened:start.example/search'))),
     click('hit:Useful keys', 'Look at the dates of the results. One page is from 2006, one wants to sell something. Click "Useful keys", from this month.', (pc) => pc.facts.includes(`opened:${SHEET_HELP}/keys`)),
-    click('task:sheet', 'There it is: Ctrl and the semicolon. The formula =TODAY() would change every day. Go back to the spreadsheet.', inFront('sheet')),
+    click('task:sheet', 'There it is: Ctrl and the semicolon. The formula =TODAY() would change every day. Go back to the spreadsheet.', documentInFront('sheet')),
     click(`cell:${DATE_CELL}`, `Click ${DATE_CELL}.`, (pc) => sheetOpen(pc)?.cell === DATE_CELL),
     press('Ctrl+;', 'Hold Ctrl and press the key with the semicolon.', (pc) => Boolean(sheetOpen(pc)?.editing)),
     press('Enter', 'Press Enter.', (pc) => cashDate(pc)?.raw(DATE_CELL) !== '' && !sheetOpen(pc)?.editing),
@@ -258,7 +258,7 @@ const helpAgain: Task = {
     openBrowser,
     typeEnter('address-bar', 'spreadsheet keep top row', 'Click the address bar. Type: spreadsheet keep top row. Press Enter.', (pc) => pc.facts.some((f) => f.startsWith('opened:start.example/search'))),
     click('hit:Keep the top row on the screen', 'One page is from 2005, one is from this year. Click "Keep the top row on the screen".', (pc) => pc.facts.includes(`opened:${SHEET_HELP}/top-row`)),
-    click('task:sheet', 'The page says: View, Freeze Panes, Freeze Top Row. Go back to the spreadsheet.', inFront('sheet')),
+    click('task:sheet', 'The page says: View, Freeze Panes, Freeze Top Row. Go back to the spreadsheet.', documentInFront('sheet')),
     click('tab-View', 'Click the tab View.'),
     click('freeze', 'Click "Freeze Panes".'),
     click('menu:Freeze Top Row', 'Click "Freeze Top Row". Then scroll down and see what happens.', (pc) => Boolean(activeSheet(sheetOpen(pc) ?? { book: bookOf(), sheet: 0 })?.topRow)),

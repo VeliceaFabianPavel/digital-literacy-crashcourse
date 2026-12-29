@@ -1,6 +1,6 @@
 import { findTarget, isReachable } from '@lumen/content/target';
 import type { Step } from '@lumen/content/types';
-import type { Pc } from '@lumen/sim';
+import { active, type Pc } from '@lumen/sim';
 import { readKeys, type Keys } from './dom.ts';
 
 export const isDesk = (t: string): boolean => t.startsWith('desk:') || t.startsWith('phone:');
@@ -24,18 +24,27 @@ export function skipDone(steps: Step[], from: number, pc: Pc): number {
 }
 
 /**
- * Where to continue when the thing for this step is not on the screen: the nearest step before it that can be done now.
- * A step whose result is still there is only useful again when its target is on the screen.
+ * Where to continue when this step cannot be done: the nearest step before `below` that can be done now and is of use.
+ * `via` is the step that was found. Its result can still be there, and then he lands on a later one.
  */
-export function stepBack(steps: Step[], from: number, screen: ParentNode, desk: ParentNode): number | null {
-  for (let i = from - 1; i >= 0; i -= 1) {
-    const step = steps[i];
-    if (step && step.act.do !== 'press' && ready(step, screen, desk)) return i;
+export function stepBack(steps: Step[], from: number, below: number, screen: ParentNode, desk: ParentNode, pc: Pc): { via: number; to: number } | null {
+  for (let via = below - 1; via >= 0; via -= 1) {
+    const step = steps[via];
+    if (!step || step.act.do === 'press' || !ready(step, screen, desk)) continue;
+    const to = skipDone(steps, via, pc);
+    if (to < from) return { via, to };
   }
   return null;
 }
 
 export const isReady = ready;
+
+/** Keys go to the window in front, so the front must still look as it did when the step began. Keys such as Win+D work everywhere. */
+export function keysArrive(step: Step, began: Pc, now: Pc): boolean {
+  const { act } = step;
+  if (act.do !== 'write' && (act.do !== 'press' || /^Win\+(?!Left|Right)/.test(act.keys))) return true;
+  return active(now)?.app === active(began)?.app && (!now.dialog || Boolean(began.dialog)) && !now.shell.start;
+}
 
 type Did =
   | { event: 'click' | 'dblclick' | 'contextmenu'; target: Element }

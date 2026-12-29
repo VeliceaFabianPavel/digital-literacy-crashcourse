@@ -1,7 +1,7 @@
 import { cleanUrl, find, openNode, winOf, type Pc } from '@lumen/sim';
 import { put, words } from '../build.ts';
 import { COMPANY } from '../company.ts';
-import { click, double, fileOpen, go, has, inFolder, inFront, judge, press, selected, type, typeEnter } from '../steps.ts';
+import { click, documentInFront, double, fileInFront, go, has, inFolder, inFront, judge, press, selected, type, typeEnter } from '../steps.ts';
 import type { Action, Skill, Step, Task } from '../types.ts';
 import { answerIn, openBrowser, openExplorer, openFolder } from './shared.ts';
 
@@ -21,7 +21,7 @@ const question = (pc: Pc, name: string, text: string, open = false): void => {
   const node = put(pc, `Desktop/${name}.txt`, words(`${text}\n`));
   if (open) openNode(pc, node);
 };
-const openNote = (name: string): Step => double(`file:${name}.txt`, `Double-click the note "${name}" on the desktop.`, (pc) => Boolean(fileOpen(pc, `${name}.txt`)));
+const openNote = (name: string): Step => double(`file:${name}.txt`, `Double-click the note "${name}" on the desktop.`, fileInFront(`${name}.txt`));
 const typed = (test: (text: string) => boolean) => (pc: Pc): boolean => test(winOf(pc, 'notepad')?.data.text ?? '');
 const write = (text: string, say: string, test: (text: string) => boolean): Step => ({ say, act: { do: 'type', t: 'notepad-text', text, add: true }, until: typed(test) });
 const saveNote = (name: string, test: (text: string) => boolean): Step =>
@@ -300,7 +300,7 @@ const aiPractice: Task = {
     openBrowser,
     search('swiftlane saturday collection', 'Type: swiftlane saturday collection. Press Enter.'),
     click('source:swiftlane.example', 'Read the AI answer. Then click its source, under the answer.', onPage('swiftlane.example/collection')),
-    click('task:notepad', 'Read the line for Saturday: 12:00. Go back to the note at the bottom.', inFront('notepad')),
+    click('task:notepad', 'Read the line for Saturday: 12:00. Go back to the note at the bottom.', documentInFront('notepad')),
     write('12:00', 'Click under the text and type: 12:00', noon),
     saveNote('Saturday', noon),
   ],
@@ -357,7 +357,7 @@ const aiAgain: Task = {
     openBrowser,
     search('dalby dairy pay invoice', 'Type: dalby dairy pay invoice. Press Enter.'),
     click('source:dalbydairy.example', 'Click the source of the AI answer.', onPage('dalbydairy.example/terms')),
-    click('task:notepad', 'Read the first line. Then go back to the note.', inFront('notepad')),
+    click('task:notepad', 'Read the first line. Then go back to the note.', documentInFront('notepad')),
     write('14', 'Type: 14', fourteen),
     saveNote('Dalby', fourteen),
   ],

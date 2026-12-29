@@ -1,5 +1,5 @@
 import {
-  addTableRow, backspace, blockText, caret, deleteNext, editWord, insertText, isCaret, ordered, removeBlock, setTableCell, splitLine, typosIn, win, type Block, type Doc, type Edit, type Point, type Run, type Span, type Table, type WordData,
+  active, addTableRow, backspace, blockText, caret, deleteNext, editWord, insertText, isCaret, ordered, removeBlock, setTableCell, splitLine, typosIn, type Block, type Doc, type Edit, type Point, type Run, type Span, type Table, type WordData,
 } from '@lumen/sim';
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent } from 'react';
 import { flushSync } from 'react-dom';
@@ -206,7 +206,7 @@ export function Page({ id, data, look, clearLook, setCell }: PageProps) {
   }, [store, id, clearLook, setCell, drawn]);
 
   /** Nothing lies over this window, so the keyboard belongs to the text. */
-  const ready = usePc((pc) => !pc.shell.menu && !pc.dialog && !pc.shell.start && pc.topZ === win(pc, id)?.z);
+  const ready = usePc((pc) => !pc.shell.menu && !pc.dialog && !pc.shell.start && active(pc)?.id === id);
   useEffect(() => { if (ready) root.current?.focus({ preventScroll: true }); }, [ready]);
 
   const placeCursor = () => {

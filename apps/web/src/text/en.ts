@@ -29,7 +29,7 @@ const en = {
     done: 'Done',
     next: 'Continue',
     step: (n: number, of: number) => `Step ${n} of ${of}`,
-    lost: 'You are in another place now. That is fine.',
+    lost: 'The screen looks different now. That is fine.',
     lostBack: 'Take me back to this step',
     pressForMe: 'Press these keys for me',
     doForMe: 'Do this step for me',

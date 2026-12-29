@@ -2,7 +2,7 @@ import { APP_NAMES, blockText, docOf, online, openApp, OFFICE_PRINTER, para, PDF
 import { invoiceDoc, letter, mail, pdf, printerOf, put, sheetFile, sheetOf, wordDoc } from '../build.ts';
 import { COMPANY, CUSTOMERS, PRODUCTS, SERVICES, SUPPLIERS, WIFI } from '../company.ts';
 import { docOfFile, isSaved, line, NOT_SAVED, openLarge, save } from '../office.ts';
-import { click, double, fileOpen, go, press, right, type, typeEnter, verdict } from '../steps.ts';
+import { click, documentInFront, double, fileInFront, fileOpen, go, press, right, type, typeEnter, verdict } from '../steps.ts';
 import type { Skill, Step, Task } from '../types.ts';
 import { chatStart, openChat, openExplorer, openFolder, openMail, today } from './shared.ts';
 
@@ -47,7 +47,7 @@ const frozenPractice: Task = {
     click('end-task', 'Its status is "Not responding". Click "End task" at the top. Only this program ends.', (pc) => !frozen(pc)),
     openExplorer,
     openFolder('Documents'),
-    double('file:Deliveries.xlsx', 'Double-click "Deliveries".', (pc) => Boolean(fileOpen(pc, 'Deliveries.xlsx')) && !frozen(pc)),
+    double('file:Deliveries.xlsx', 'Double-click "Deliveries".', (pc) => fileInFront('Deliveries.xlsx')(pc) && !frozen(pc)),
   ],
   other: [go.click('close@sheet'), go.click('close-program'), go.click('task:explorer'), go.click('nav:Documents'), go.double('file:Deliveries.xlsx')],
   wrong: { act: [go.click('close@sheet'), go.click('wait-program')], expect: 'still there' },
@@ -125,7 +125,7 @@ const frozenAgain: Task = {
     click('end-task', 'Click "End task". The letter stays open.', (pc) => !frozen(pc)),
     openMail,
     click('mail:Your trays are on the way', 'Click the message from Kestrel Packaging. Read the time.', (pc) => winOf(pc, 'mail')?.data.open === 'time'),
-    click('task:word', 'Go back to the letter. Click the blue icon with the lines.', (pc) => pc.windows.find((w) => w.app === 'word')?.z === pc.topZ),
+    click('task:word', 'Go back to the letter. Click the blue icon with the lines.', documentInFront('word')),
     type('line:2', ` ${ARRIVES}`, `Click at the end of the second line and type ${ARRIVES}.`, (pc) => (winOf(pc, 'word')?.data.doc.blocks ?? []).some((b) => blockText(b).includes(ARRIVES))),
     save(TRAYS),
   ],
@@ -185,7 +185,7 @@ const printerPractice: Task = {
     click('menu:Cancel all', 'Click "Cancel all". Now the queue is empty.', noJobs),
     openExplorer,
     openFolder('Documents'),
-    double(`file:${NOTE}.docx`, `Double-click "${NOTE}".`, (pc) => Boolean(fileOpen(pc, `${NOTE}.docx`))),
+    double(`file:${NOTE}.docx`, `Double-click "${NOTE}".`, fileInFront(`${NOTE}.docx`)),
     ...printIt(NOTE, 'word'),
   ],
   other: [...printerFast, go.click('open-queue'), go.click(`cancel-job:${NOTE}`), go.click(`cancel-job:${NOTE}`), go.click('cancel-job:Route Monday')],
@@ -222,7 +222,7 @@ const printerAlone: Task = {
   guide: [
     openExplorer,
     openFolder('Documents'),
-    double(`file:${BILL}.pdf`, `Double-click "${BILL}".`, (pc) => Boolean(fileOpen(pc, `${BILL}.pdf`))),
+    double(`file:${BILL}.pdf`, `Double-click "${BILL}".`, fileInFront(`${BILL}.pdf`)),
     press('Ctrl+P', 'Press Ctrl and P.', (pc) => pc.dialog?.kind === 'print'),
     type('copies', '2', 'Click the box "Copies" and type 2.', (pc) => pc.dialog?.kind === 'print' && pc.dialog.copies === 2),
     click('print', 'Click "Print". A message says that the printer is offline. Do not click again: both copies wait in the queue.', (pc) => printerOf(pc).jobs.length > 0),
@@ -268,7 +268,7 @@ const printerAgain: Task = {
     click('set-default', 'Click "Set as default".', (pc) => pc.system.defaultPrinter === OFFICE_PRINTER),
     openExplorer,
     openFolder('Documents'),
-    double(`file:${HOURS}.docx`, `Double-click "${HOURS}".`, (pc) => Boolean(fileOpen(pc, `${HOURS}.docx`))),
+    double(`file:${HOURS}.docx`, `Double-click "${HOURS}".`, fileInFront(`${HOURS}.docx`)),
     ...printIt(HOURS, 'word'),
   ],
   other: [

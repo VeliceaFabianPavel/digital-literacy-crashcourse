@@ -1,7 +1,7 @@
 import { find, openNode, plugIn, recycle, splitName, winOf, type FileContent, type Pc } from '@lumen/sim';
 import { invoiceDoc, letter, pdf, photo, put, sheetFile, sheetOf, wordDoc, words } from '../build.ts';
 import { CUSTOMERS, PRODUCTS, SUPPLIERS } from '../company.ts';
-import { at, click, double, drag, explorerAt, fileOpen, go, has, hover, inFolder, judge, openOn, placeText, press, right, selected, type, typeEnter, whereIs } from '../steps.ts';
+import { at, click, double, drag, explorerAt, fileInFront, fileOpen, go, has, hover, inFolder, judge, openOn, placeText, press, right, selected, type, typeEnter, whereIs } from '../steps.ts';
 import type { Skill, Task } from '../types.ts';
 import { openExplorer, openFolder, putAll, type Files } from './shared.ts';
 
@@ -87,9 +87,9 @@ const snapAlone: Task = {
     openExplorer,
     openFolder('Documents'),
     double('file:Orders', 'Double-click the folder Orders.', explorerAt('Documents/Orders')),
-    double('file:Corner Loaf order.pdf', 'Double-click the order to open it.', (pc) => Boolean(fileOpen(pc, 'Corner Loaf order.pdf'))),
+    double('file:Corner Loaf order.pdf', 'Double-click the order to open it.', fileInFront('Corner Loaf order.pdf')),
     click('task:explorer', 'Go back to File Explorer at the bottom.'),
-    double('file:Van list.txt', 'Now open the van list.', (pc) => Boolean(fileOpen(pc, 'Van list.txt'))),
+    double('file:Van list.txt', 'Now open the van list.', fileInFront('Van list.txt')),
     hover('maximize@notepad', 'Rest the pointer on the square at the top right of the van list.', (pc) => pc.shell.snapFor !== null),
     click('snap:left', 'Choose the left half.', (pc) => fileOpen(pc, 'Van list.txt')?.zone === 'left'),
     click('assist:viewer', 'Click the order.', (pc) => sideBySide(pc, 'Corner Loaf order.pdf', 'Van list.txt') === 'ok'),
@@ -123,10 +123,10 @@ const snapAgain: Task = {
   ]),
   goal: (pc) => judge('Both lists are open next to each other.', sideJudge(pc, 'Shelf count.txt', 'Stock list.pdf')),
   guide: [
-    double('file:Shelf count.txt', 'Double-click the shelf count on the desktop.', (pc) => Boolean(fileOpen(pc, 'Shelf count.txt'))),
+    double('file:Shelf count.txt', 'Double-click the shelf count on the desktop.', fileInFront('Shelf count.txt')),
     hover('maximize@notepad', 'Rest the pointer on the square at the top right.', (pc) => pc.shell.snapFor !== null),
     click('snap:right', 'Choose the right half, so that you still see the desktop.', (pc) => fileOpen(pc, 'Shelf count.txt')?.zone === 'right'),
-    double('file:Stock list.pdf', 'Double-click the stock list.', (pc) => Boolean(fileOpen(pc, 'Stock list.pdf'))),
+    double('file:Stock list.pdf', 'Double-click the stock list.', fileInFront('Stock list.pdf')),
     hover('maximize@viewer', 'Rest the pointer on its square.', (pc) => pc.shell.snapFor !== null),
     click('snap:left', 'Choose the left half.'),
   ],
@@ -198,7 +198,7 @@ const nameAlone: Task = {
   guide: [
     openExplorer,
     openFolder('Downloads'),
-    double('file:scan0043.pdf', 'Double-click the second scan and read who sent it.', (pc) => Boolean(fileOpen(pc, 'scan0043.pdf'))),
+    double('file:scan0043.pdf', 'Double-click the second scan and read who sent it.', fileInFront('scan0043.pdf')),
     click('close@viewer', 'This is the one from Kestrel. Close the window with the X.', (pc) => !openOn(pc, 'viewer')),
     click('file:scan0043.pdf', 'Click the file one time.', selected('scan0043.pdf')),
     press('F2', 'Press F2.', (pc) => winOf(pc, 'explorer')?.data.renaming !== null, 'file:scan0043.pdf'),

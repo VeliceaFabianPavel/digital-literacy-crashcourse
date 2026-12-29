@@ -2,7 +2,7 @@ import { activeSheet, chartData, hiddenRows, isError, readsCells, type Cell, typ
 import { put, sheetFile, sheetOf } from '../build.ts';
 import { CUSTOMERS, PRODUCTS, SMALL_CUSTOMERS } from '../company.ts';
 import { cellShows, checkCells, look, NOT_SAVED, openLarge, sheetOpen, sheetSaved } from '../office.ts';
-import { click, double, fileOpen, go, judge, press, type, typeEnter } from '../steps.ts';
+import { click, double, fileInFront, go, judge, press, type, typeEnter } from '../steps.ts';
 import type { Skill, Step, Task } from '../types.ts';
 import { openExplorer, openFolder } from './shared.ts';
 
@@ -24,7 +24,7 @@ const openIn = (folder: string | null, name: string): Step[] => [
   openExplorer,
   openFolder('Documents'),
   ...(folder ? [double(`file:${folder}`, `Double-click the folder ${folder}.`)] : []),
-  double(`file:${name}`, `Double-click "${name.replace('.xlsx', '')}".`, (pc) => Boolean(fileOpen(pc, name))),
+  double(`file:${name}`, `Double-click "${name.replace('.xlsx', '')}".`, fileInFront(name)),
 ];
 const openRoute = (name: string) => [go.click('task:explorer'), go.click('nav:Documents'), go.double(`file:${name}`)];
 

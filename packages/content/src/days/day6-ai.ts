@@ -3,7 +3,7 @@ import { textInFile } from '../assistant.ts';
 import { invoiceDoc, letter, mail, pdf, put, sheetFile, sheetOf, wordDoc, words } from '../build.ts';
 import { CUSTOMERS, PEOPLE, PRODUCTS, SUPPLIERS } from '../company.ts';
 import { cellShows, checkCells, docOfFile, isSaved, NOT_SAVED, openLarge, save, sheetOpen, sheetSaved, textOf, wordOpen } from '../office.ts';
-import { click, double, fileOpen, go, inFront, press, select, type, typeEnter, verdict } from '../steps.ts';
+import { click, documentInFront, double, fileInFront, go, inFront, press, select, type, typeEnter, verdict } from '../steps.ts';
 import type { Mishap, Skill, Step, Task } from '../types.ts';
 import { chatStart, openChat, openExplorer, openFolder, openMail, savedText, today } from './shared.ts';
 
@@ -54,7 +54,7 @@ const askPractice: Task = {
     openAssistant,
     ...ask('Write a short notice for customers. On Friday, 23 April, we close at 14:00, because we count our stock. Friendly, two sentences.', /14:00/),
     copyAnswer,
-    click('task:word', 'Go back to the document. Click the blue icon with the lines.', inFront('word')),
+    click('task:word', 'Go back to the document. Click the blue icon with the lines.', documentInFront('word')),
     click('line:2', 'Click under the title.', (pc) => wordOpen(pc)?.sel?.from.block === 1),
     press('Ctrl+V', 'Press Ctrl and V. The text is in the document.', (pc) => /14:00/.test(textOf(wordOpen(pc)?.doc))),
     save(NOTICE),
@@ -187,12 +187,12 @@ const checkPractice: Task = {
   guide: [
     openExplorer,
     openFolder('Documents'),
-    double('file:Payments.txt', 'Double-click "Payments". Read the three lines.', (pc) => Boolean(fileOpen(pc, 'Payments.txt'))),
-    press('Win+ArrowLeft', 'Press the Windows key and the left arrow. The note takes the left half.', (pc) => winOf(pc, 'notepad')?.zone === 'left'),
+    double('file:Payments.txt', 'Double-click "Payments". Read the three lines.', fileInFront('Payments.txt')),
+    press('Win+Left', 'Press the Windows key and the left arrow. The note takes the left half.', (pc) => winOf(pc, 'notepad')?.zone === 'left'),
     click('assist:explorer', 'Click File Explorer. It takes the right half.', (pc) => winOf(pc, 'explorer')?.zone === 'right'),
     double('file:Invoices', 'Double-click the folder Invoices.', (pc) => pc.fs.nodes[winOf(pc, 'explorer')?.data.folder ?? '']?.name === 'Invoices'),
-    double('file:Kestrel K-4417.pdf', 'Double-click the invoice. Compare number, amount and date.', (pc) => Boolean(fileOpen(pc, 'Kestrel K-4417.pdf'))),
-    press('Win+ArrowRight', 'Press the Windows key and the right arrow, so that you see both.', (pc) => winOf(pc, 'viewer')?.zone === 'right'),
+    double('file:Kestrel K-4417.pdf', 'Double-click the invoice. Compare number, amount and date.', fileInFront('Kestrel K-4417.pdf')),
+    press('Win+Right', 'Press the Windows key and the right arrow, so that you see both.', (pc) => winOf(pc, 'viewer')?.zone === 'right'),
     type('notepad-text', 'Invoice: K-4417\nAmount: €266.00\nPay by: 15/05/2027', 'The total is €266.00. Correct the note, so that it says: Amount: €266.00', (pc) => /266/.test(winOf(pc, 'notepad')?.data.text ?? '') && !/254/.test(winOf(pc, 'notepad')?.data.text ?? '')),
     press('Ctrl+S', 'Press Ctrl and S.', (pc) => /266/.test(savedText(pc, PAYMENTS))),
   ],
@@ -232,8 +232,8 @@ const checkAlone: Task = {
   guide: [
     openExplorer,
     openFolder('Documents'),
-    double('file:Northmill data sheet rye.pdf', 'Double-click the data sheet. Look for each sentence of the text.', (pc) => Boolean(fileOpen(pc, 'Northmill data sheet rye.pdf'))),
-    click('task:word', 'Go back to the text. Click the blue icon with the lines.', inFront('word')),
+    double('file:Northmill data sheet rye.pdf', 'Double-click the data sheet. Look for each sentence of the text.', fileInFront('Northmill data sheet rye.pdf')),
+    click('task:word', 'Go back to the text. Click the blue icon with the lines.', documentInFront('word')),
     select('line:3', FALSE_LINES[0] ?? '', '"Contains gluten", says the data sheet. Select the whole sentence about gluten: press the left mouse button and move over it.', (pc) => wordOpen(pc)?.sel?.from.block === 2 && wordOpen(pc)?.sel?.to.offset !== wordOpen(pc)?.sel?.from.offset),
     press('Delete', 'Press the key Delete.', (pc) => !textOf(wordOpen(pc)?.doc).includes('gluten')),
     select('line:5', FALSE_LINES[1] ?? '', 'There is no organic certificate. Select this sentence too.', (pc) => wordOpen(pc)?.sel?.from.block === 4 && wordOpen(pc)?.sel?.to.offset !== wordOpen(pc)?.sel?.from.offset),
@@ -363,7 +363,7 @@ const privateAlone: Task = {
   guide: [
     openAssistant,
     ...ask('In my spreadsheet there is a number in B2. How do I add 3% with a formula?', /=B2\*1\.03/),
-    click('task:sheet', 'The answer is =B2*1.03. Go back to the spreadsheet.', inFront('sheet')),
+    click('task:sheet', 'The answer is =B2*1.03. Go back to the spreadsheet.', documentInFront('sheet')),
     typeEnter('cell:C2', '=B2*1.03', 'In C2, type: =B2*1.03 and press Enter.', (pc) => cellShows(pc, 'C2').includes('523.50')),
     click('cell:C2', 'Click C2 again.', (pc) => sheetOpen(pc)?.cell === 'C2'),
     double('fill-handle', 'Double-click the small square at the corner of C2. The formula goes down to the last person.', (pc) => cellShows(pc, 'C5').includes('213.60')),
@@ -404,11 +404,11 @@ const privateAgain: Task = {
   guide: [
     openExplorer,
     openFolder('Documents'),
-    double('file:First day.txt', 'Double-click "First day". Find the two lines that must stay here.', (pc) => Boolean(fileOpen(pc, 'First day.txt'))),
+    double('file:First day.txt', 'Double-click "First day". Find the two lines that must stay here.', fileInFront('First day.txt')),
     openAssistant,
     ...ask('Rewrite this in simple words for a new colleague in the warehouse. Start at 07:00 at the side gate. Protective shoes are a must, gloves are there. No forklift without a licence. Break at 10:00.', /07:00/, 'Type the text without the code and without the password: Rewrite this in simple words for a new colleague in the warehouse. Start at 07:00 at the side gate. Protective shoes are a must, gloves are there. No forklift without a licence. Break at 10:00.'),
     copyAnswer,
-    click('task:notepad', 'Go back to Notepad.', inFront('notepad')),
+    click('task:notepad', 'Go back to Notepad.', documentInFront('notepad')),
     press('Ctrl+A', 'Click into the text and press Ctrl and A. Everything is selected.', undefined, 'notepad-text'),
     press('Ctrl+V', 'Press Ctrl and V. The easy text replaces the old one.', (pc) => /side gate/.test(winOf(pc, 'notepad')?.data.text ?? '')),
     press('Ctrl+S', 'Press Ctrl and S.', (pc) => /side gate/.test(savedText(pc, FIRST_DAY))),

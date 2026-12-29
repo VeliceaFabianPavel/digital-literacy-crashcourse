@@ -1,6 +1,6 @@
 import { Add16Regular, Checkmark16Regular, Dismiss16Regular, MathFormula16Regular } from '@fluentui/react-icons';
 import {
-  activeSheet, addSheet, askTable, autoSum, cellName, cellsOf, changeSheet, clearSelection, commitEntry, copyRange, cycleAbsolute, fillTo, formatCells, formatValue, FUNCTION_NAMES, hiddenRows, LAST_COL, moveCell, parseCell, parseRange, pasteRange, rangeName, resultsOf, selectCell, selectList, shownIn, startEntry, summarize, switchFilter, todaySerial, tokenize, undoSheet, usedCells, win,
+  active, activeSheet, addSheet, askTable, autoSum, cellName, cellsOf, changeSheet, clearSelection, commitEntry, copyRange, cycleAbsolute, fillTo, formatCells, formatValue, FUNCTION_NAMES, hiddenRows, LAST_COL, moveCell, parseCell, parseRange, pasteRange, rangeName, resultsOf, selectCell, selectList, shownIn, startEntry, summarize, switchFilter, todaySerial, tokenize, undoSheet, usedCells, win,
   type Cell, type Pc, type Range, type Way, type WinOf,
 } from '@lumen/sim';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -71,7 +71,7 @@ export default function Sheet({ id }: { id: string }) {
   const run = (make: (pc: Pc) => void) => () => update((pc) => { if (commitEntry(pc, id)) make(pc); });
   const style = (next: Partial<Omit<Cell, 'raw'>>) => run((pc) => changeSheet(pc, id, (s) => formatCells(s, range, next)));
 
-  const ready = usePc((pc) => !pc.shell.menu && !pc.dialog && !pc.shell.start && pc.topZ === win(pc, id)?.z);
+  const ready = usePc((pc) => !pc.shell.menu && !pc.dialog && !pc.shell.start && active(pc)?.id === id);
   const place = editing?.from ?? 'cell';
   useEffect(() => { if (ready && data.tab !== 'File') (place === 'bar' ? barBox : cellBox).current?.focus({ preventScroll: true }); }, [ready, place, data.tab]);
   useLayoutEffect(() => {

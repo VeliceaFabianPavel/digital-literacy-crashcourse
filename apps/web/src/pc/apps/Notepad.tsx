@@ -1,5 +1,5 @@
 import { Add16Regular, Dismiss12Regular, Settings16Regular } from '@fluentui/react-icons';
-import { askSaveAs, isDirty, openApp, requestClose, save, titleOf, win, type WinOf } from '@lumen/sim';
+import { active, askSaveAs, isDirty, openApp, requestClose, save, titleOf, win, type WinOf } from '@lumen/sim';
 import { useEffect, useRef, useState } from 'react';
 import { AppIcon } from '../icons.tsx';
 import { useNotPart, usePc, usePcStore, useWinAct, useWinKeys } from '../store.ts';
@@ -13,7 +13,7 @@ export default function Notepad({ id }: { id: string }) {
   const data = usePc((pc) => (win(pc, id) as WinOf<'notepad'>).data);
   const title = usePc((pc) => titleOf(pc, win(pc, id) as WinOf<'notepad'>).replace(/ - Notepad$/, ''));
   const dirty = usePc((pc) => isDirty(win(pc, id) as WinOf<'notepad'>));
-  const front = usePc((pc) => pc.topZ === win(pc, id)?.z);
+  const front = usePc((pc) => active(pc)?.id === id);
   const change = useWinAct(id, 'notepad');
   const notPart = useNotPart();
   const box = useRef<HTMLTextAreaElement>(null);

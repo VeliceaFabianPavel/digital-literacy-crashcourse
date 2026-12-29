@@ -63,6 +63,11 @@ export const inFolder = (pc: Pc, folder: string, name: string): boolean => {
 };
 
 export const inFront = (app: AppId) => (pc: Pc): boolean => active(pc)?.app === app;
+/** A new, empty document of the same program does not count. */
+export const documentInFront = (app: 'word' | 'sheet' | 'notepad') => (pc: Pc): boolean => {
+  const w = active(pc);
+  return w?.app === app && 'file' in w.data && w.data.file !== null;
+};
 export const openOn = (pc: Pc, app: AppId): boolean => Boolean(winOf(pc, app));
 export const explorerAt = (folder: string) => (pc: Pc): boolean => winOf(pc, 'explorer')?.data.folder === find(pc.fs, folder)?.id;
 export const selected = (name: string) => (pc: Pc): boolean => {
@@ -71,3 +76,7 @@ export const selected = (name: string) => (pc: Pc): boolean => {
 };
 export const fileOpen = (pc: Pc, name: string): Win | undefined =>
   pc.windows.find((w) => 'file' in w.data && w.data.file !== null && pc.fs.nodes[w.data.file]?.name === name);
+export const fileInFront = (name: string) => (pc: Pc): boolean => {
+  const w = active(pc);
+  return w !== undefined && w === fileOpen(pc, name);
+};

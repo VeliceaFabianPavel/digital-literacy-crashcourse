@@ -2,7 +2,7 @@ import { matchesRule, para, winOf, type MailRule, type Pc } from '@lumen/sim';
 import { attach, letter, mail, put, sheetFile, sheetOf, wordDoc } from '../build.ts';
 import { COMPANY, CUSTOMERS, PEOPLE, PRODUCTS, SUPPLIERS } from '../company.ts';
 import { docOfFile, isSaved, NOT_SAVED, openLarge, save, textOf, wordOpen } from '../office.ts';
-import { at, click, double, go, inFront, press, select, type, typeEnter, verdict, write } from '../steps.ts';
+import { at, click, documentInFront, double, go, press, select, type, typeEnter, verdict, write } from '../steps.ts';
 import type { Skill, Step, Task } from '../types.ts';
 import { SHELF_SITE, SHOTS } from '../web/pictures.ts';
 import { openBrowser, openMail, today } from './shared.ts';
@@ -39,7 +39,7 @@ const getPicture = (page: string, s: Shot, say: string): Step[] => [
   click(`link:${page}`, `Click "${page}".`, (pc) => pc.facts.includes(`opened:${SHELF_SITE}/${page.toLowerCase()}`)),
   click(`download:${s.id}`, say, inDownloads(s)),
 ];
-const backToWord = click('task:word', 'Go back to the document. Click the blue icon with the lines.', inFront('word'));
+const backToWord = click('task:word', 'Go back to the document. Click the blue icon with the lines.', documentInFront('word'));
 const insertPicture = (line: number, path: string, s: Shot): Step[] => [
   click(`line:${line}`, 'Click the empty line where the picture belongs.', (pc) => wordOpen(pc)?.sel?.from.block === line - 1),
   click('tab-Insert', 'Click the tab Insert.'),
@@ -319,7 +319,7 @@ export const OFFICE_SKILLS: Skill[] = [
           'The most common licences are called Creative Commons, or CC. The letters tell you the conditions.',
           'BY: name the maker.',
           'NC: not for business.',
-          'ND: do not change it, not even cut it.',
+          'ND: use it as it is. A changed version, also a cut one, stays with you.',
           'SA: if you change it, share your version with the same licence.',
           'CC0: no conditions at all.',
           'A good line under a picture names the picture, the maker and the licence: "Photo: Rye loaf by M Okoro, CC BY 4.0".',

@@ -2,7 +2,7 @@ import { addComment, blockText, docOf, isCaret, para, typos, type Doc, type Pc }
 import { letter, put, wordDoc } from '../build.ts';
 import { APPLICANTS, COMPANY, CUSTOMERS, euro, PRODUCTS } from '../company.ts';
 import { docOfFile, isSaved, line, lines, looksLikeHeading, NOT_SAVED, openLarge, pdfs, save, styleOf, tables, textOf, wordOpen } from '../office.ts';
-import { at, click, double, fileOpen, go, press, select, type, verdict, write } from '../steps.ts';
+import { at, click, double, fileInFront, go, press, select, type, verdict, write } from '../steps.ts';
 import type { Skill, Step, Task, Verdict } from '../types.ts';
 import { openExplorer, openFolder } from './shared.ts';
 
@@ -14,7 +14,7 @@ const heading = (n: number, words: string): Step[] => [
   click(`line:${n}`, `Click the line "${words}".`, cursorIn(n)),
   click('style:h1', 'Click the style Heading 1.', hasStyle(words, 'h1')),
 ];
-const openFile = (name: string): Step => double(`file:${name}`, `Double-click "${name.replace(/\.\w+$/, '')}".`, (pc) => Boolean(fileOpen(pc, name)));
+const openFile = (name: string): Step => double(`file:${name}`, `Double-click "${name.replace(/\.\w+$/, '')}".`, fileInFront(name));
 const inDocuments = (name: string): Step[] => [openExplorer, openFolder('Documents'), openFile(name)];
 const openRoute = (name: string) => [go.click('task:explorer'), go.click('nav:Documents'), go.double(`file:${name}`)];
 

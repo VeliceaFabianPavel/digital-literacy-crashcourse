@@ -1,7 +1,7 @@
 import { bodyText, saidIn, winOf, type Message, type Pc, type Person } from '@lumen/sim';
 import { attach, invoiceDoc, letter, mail, pdf, put, sheetFile, sheetOf, wordDoc } from '../build.ts';
 import { COMPANY, CUSTOMERS, ME, PEOPLE, PRODUCTS, SUPPLIERS } from '../company.ts';
-import { click, double, fileOpen, go, inFront, judge, right, type, whereIs } from '../steps.ts';
+import { click, double, fileInFront, go, inFront, judge, right, type, whereIs } from '../steps.ts';
 import type { Skill, Step, Task } from '../types.ts';
 import { chatStart, openChat, openExplorer, openFolder, openMail, putAll, today } from './shared.ts';
 
@@ -563,7 +563,7 @@ const meetAlone: Task = {
   guide: [
     openExplorer,
     openFolder('Documents'),
-    double(`file:${PLAN}`, 'Open the plan first. Double-click "Delivery plan".', (pc) => Boolean(fileOpen(pc, PLAN))),
+    double(`file:${PLAN}`, 'Open the plan first. Double-click "Delivery plan".', fileInFront(PLAN)),
     click('task:meet', 'Click the camera at the bottom. It opens Meetings.', inFront('meet')),
     click('join', 'Click "Join now".', (pc) => Boolean(pc.meeting?.joined)),
     click('meet-share', 'Click "Share" at the top.', (pc) => Boolean(winOf(pc, 'meet')?.data.picker)),
