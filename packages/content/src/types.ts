@@ -88,6 +88,17 @@ export interface Skill {
   again: Task;
 }
 
+/** A file that he brings back. `parts` holds the files inside a zip, a Word or an Excel file by their path. */
+export interface HandedIn {
+  name: string;
+  parts: Record<string, Uint8Array>;
+}
+/** One thing that the check looked at, with an exact answer. */
+export interface Point {
+  ok: boolean;
+  text: string;
+}
+
 /** Work on his own PC. */
 export interface RealTask {
   id: string;
@@ -101,7 +112,7 @@ export interface RealTask {
   /** The practice file to download, by its name in the materials folder. */
   file?: string;
   /** Checks the file that he brings back. */
-  check?: { accept: 'docx' | 'xlsx' | 'zip'; id: string };
+  check?: { accept: 'docx' | 'xlsx' | 'zip'; run: (files: HandedIn) => Point[] };
   /** Without a file to check, he ticks what he sees on his own screen. */
   confirm?: string[];
 }

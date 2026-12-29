@@ -45,7 +45,7 @@ export const TooSmall = ({ children }: { children?: ReactNode }) => (
   </div>
 );
 
-export function Workbench({ store, mode, title, watch = false, reset, leave, children }: { store: PcStore; mode: string; title: string; watch?: boolean; reset?: () => void; leave: () => void; children: ReactNode }) {
+export function Workbench({ store, mode, title, watch = false, reset, leave, clicked, children }: { store: PcStore; mode: string; title: string; watch?: boolean; reset?: () => void; leave: () => void; clicked?: (at: { x: number; y: number }) => void; children: ReactNode }) {
   const pc = useSyncExternalStore(store.subscribe, store.get);
   const [full, toggleFull] = useFullScreen();
   return (
@@ -63,7 +63,7 @@ export function Workbench({ store, mode, title, watch = false, reset, leave, chi
         {children}
         <Desk store={store} pc={pc} />
       </aside>
-      <main className={css.pc} data-watch={watch ? '' : undefined} inert={watch}>
+      <main className={css.pc} data-watch={watch ? '' : undefined} inert={watch} onPointerDownCapture={(e) => clicked?.(store.point(e))}>
         <Screen store={store} live={!watch} />
       </main>
     </div>

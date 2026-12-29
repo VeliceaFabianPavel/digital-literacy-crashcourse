@@ -1,29 +1,16 @@
 import { find, openNode, plugIn, recycle, splitName, winOf, type FileContent, type Pc } from '@lumen/sim';
 import { invoiceDoc, letter, pdf, photo, put, sheetFile, sheetOf, wordDoc, words } from '../build.ts';
 import { CUSTOMERS, PRODUCTS, SUPPLIERS } from '../company.ts';
-import { at, click, double, drag, explorerAt, fileOpen, go, has, hover, inFolder, judge, openOn, placeText, press, right, selected, type, typeEnter, whereIs } from '../steps.ts';
-import type { Mishap, Skill, Task } from '../types.ts';
+import { at, click, double, drag, explorerAt, fileOpen, go, has, hover, inFolder, inFront, judge, openOn, placeText, press, right, selected, type, typeEnter, whereIs } from '../steps.ts';
+import type { Skill, Task } from '../types.ts';
 
 type Files = [path: string, content: FileContent, modified?: string][];
 const putAll = (pc: Pc, files: Files): void => {
   for (const [path, content, modified] of files) put(pc, path, content, modified);
 };
 const nameOf = (path: string): string => path.split('/').at(-1) ?? '';
-const openExplorer = click('task:explorer', 'Click the yellow folder at the bottom. It opens File Explorer.', (pc) => openOn(pc, 'explorer'));
+const openExplorer = click('task:explorer', 'Click the yellow folder at the bottom. It opens File Explorer.', inFront('explorer'));
 const openFolder = (name: string) => click(`nav:${name}`, `On the left, click ${name}.`, explorerAt(name));
-
-const DELETED: Mishap = {
-  when: (pc) => pc.facts.includes('deleted-forever'),
-  say: 'The files are gone for good. "Delete" sends a file to the Recycle Bin first. When you empty the bin, or delete a file inside it, Windows cannot bring it back.',
-};
-const EXTENSION: Mishap = {
-  when: (pc) => pc.facts.includes('extension-changed'),
-  say: 'You changed the letters after the dot. Windows uses them to choose the app that opens the file, so it may not open now.',
-};
-const REPLACED: Mishap = {
-  when: (pc) => pc.facts.includes('replaced-file'),
-  say: 'A file with the same name was already there. You chose "Replace", so the old file is gone.',
-};
 
 /* 1. Two windows side by side */
 
@@ -193,7 +180,6 @@ const namePractice: Task = {
   other: [go.click('task:explorer'), go.click('nav:Downloads'), go.right('file:scan0041.pdf'), go.click('menu:Rename'), go.typeEnter('rename-box', 'Northmill invoice 2027-04')],
   wrong: { act: [go.click('task:explorer'), go.click('nav:Downloads'), go.click('file:scan0041.pdf'), go.click('rename'), go.typeEnter('rename-box', 'Northmil invoice 04')], expect: 'letter by letter' },
   hints: { question: 'How does Windows know which file you want to rename?', area: 'The file is in Downloads. Downloads is on the left in File Explorer.' },
-  mishaps: [EXTENSION],
   reply: 'Found it at the first try. That is how I like it.',
 };
 
@@ -286,7 +272,6 @@ const movePractice: Task = {
   other: [go.click('task:explorer'), go.click('nav:Documents'), go.click('nav:Downloads'), go.right(`file:${flourInvoice}`), go.click('menu:Cut'), go.click('nav:Documents'), go.double('file:Invoices'), go.click('paste')],
   wrong: { act: [go.click('task:explorer'), go.click('nav:Downloads'), go.click(`file:${flourInvoice}`), go.click('copy'), go.click('nav:Documents'), go.double('file:Invoices'), go.click('paste')], expect: 'second copy' },
   hints: { question: 'Do you want two files at the end, or one file in a new place?', area: 'Cut, copy and paste are the first icons in the row under the address.' },
-  mishaps: [REPLACED, DELETED],
   reply: 'ok thx. northmill is paid now',
 };
 
@@ -387,7 +372,6 @@ const binPractice: Task = {
   other: [go.double('file:Recycle Bin'), go.right('file:Opening hours.docx'), go.click('menu:Restore')],
   wrong: { act: [go.double('file:Recycle Bin'), go.click('file:Old menu.docx'), go.click('restore')], expect: 'still in the Recycle Bin' },
   hints: { question: 'Where does Windows put a file when someone deletes it?', area: 'Look at the top left corner of the desktop.' },
-  mishaps: [DELETED],
   reply: 'You saved me ten minutes of typing. Thank you.',
 };
 
@@ -602,10 +586,6 @@ const zipAgain: Task = {
 
 /* 7. The USB stick */
 
-const PULLED: Mishap = {
-  when: (pc) => pc.facts.includes('usb-damaged'),
-  say: 'You pulled the stick out while Windows was still writing. The file on it is damaged and cannot be opened. First click the arrow near the clock, then the stick, then "Eject".',
-};
 const onStick = (pc: Pc, name: string) => pc.usb.shelf[name] ?? Object.values(pc.fs.nodes).find((n) => n.name === name && n.parent === 'usb');
 
 const stick = (pc: Pc, file: string, said: string) => {
@@ -647,7 +627,6 @@ const usbPractice: Task = {
   other: [go.click('task:explorer'), go.click('nav:Documents'), go.drag('file:Price list 2027.xlsx', 'nav:USB'), go.wait(4000), go.click('nav:This PC'), go.right('nav:USB'), go.click('drive:usb'), go.click('eject'), go.click('desk:usb')],
   wrong: { act: [go.click('task:explorer'), go.click('nav:Documents'), go.drag('file:Price list 2027.xlsx', 'nav:USB'), go.click('desk:usb')], expect: 'damaged' },
   hints: { question: 'Two jobs: the file must be on the stick, and the stick must come out. Which one are you at?', area: 'The stick is on the left in File Explorer, under This PC.' },
-  mishaps: [PULLED, REPLACED],
   reply: 'Works in the van too. Thanks a lot!',
 };
 

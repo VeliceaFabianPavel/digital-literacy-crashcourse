@@ -68,6 +68,15 @@ const ART: Record<string, { bg: string; art: ReactNode }> = {
       </>
     ),
   },
+  trays: {
+    bg: '#dcd8cf',
+    art: (
+      <>
+        <path d="M0 185h400v55H0z" fill="#8f6d48" />
+        {[0, 1, 2, 3].map((i) => <path key={i} d={`M${70 + i * 6} ${160 - i * 26}h${250 - i * 12}l-14 20H${84 + i * 6}z`} fill={i % 2 ? '#9aa3a6' : '#7f898d'} stroke="#515a75" strokeWidth="3" />)}
+      </>
+    ),
+  },
   logo: { bg: '#ffffff', art: <><path d="M120 60h160v120H120z" fill="none" stroke="#1d2745" strokeWidth="8" />{wheat(200, 78, 0.9)}</> },
   chair: {
     bg: '#eceae4',

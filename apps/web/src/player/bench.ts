@@ -14,7 +14,7 @@ export interface Frame {
 export interface Recording {
   task: string;
   day: number;
-  looks: Pc['system'];
+  looks?: Pc['system'] | undefined;
   frames: Frame[];
 }
 
@@ -27,7 +27,7 @@ export interface Bench {
   task: Task;
   day: number;
   start: Pc;
-  past: Pc[];
+  past: { pc: Pc; frames: number }[];
   recording: Recording;
   startedAt: number;
   reset: () => void;
@@ -36,7 +36,7 @@ export interface Bench {
   click: (at: { x: number; y: number }) => void;
 }
 
-export function createBench(task: Task, day: number, looks: Pc['system']): Bench {
+export function createBench(task: Task, day: number, looks?: Pc['system']): Bench {
   const start = startOf(task, day, looks);
   const store = createPcStore(start);
   const now = () => performance.now();
@@ -45,19 +45,21 @@ export function createBench(task: Task, day: number, looks: Pc['system']): Bench
     task,
     day,
     start: store.get(),
-    past: [store.get()],
+    past: [{ pc: store.get(), frames: 0 }],
     recording: { task: task.id, day, looks, frames: [] },
     startedAt: now(),
     reset() {
-      bench.past = [bench.start];
+      bench.past = [{ pc: bench.start, frames: 0 }];
       bench.recording = { ...bench.recording, frames: [] };
       bench.startedAt = now();
       store.set(bench.start);
     },
     backTo(wasFine) {
-      const at = bench.past.findLastIndex(wasFine);
+      const at = bench.past.findLastIndex(({ pc }) => wasFine(pc));
       bench.past = bench.past.slice(0, Math.max(1, at + 1));
-      store.set(bench.past.at(-1) ?? bench.start);
+      const last = bench.past.at(-1);
+      bench.recording.frames.length = last?.frames ?? 0;
+      store.set(last?.pc ?? bench.start);
     },
     click({ x, y }) {
       if (bench.recording.frames.length < LONGEST_RECORDING) bench.recording.frames.push({ at: now() - bench.startedAt, x, y });
@@ -71,8 +73,8 @@ export function createBench(task: Task, day: number, looks: Pc['system']): Bench
   };
   store.subscribe(() => {
     const pc = store.get();
-    if (bench.past.at(-1) === pc) return;
-    bench.past.push(pc);
+    if (bench.past.at(-1)?.pc === pc) return;
+    bench.past.push({ pc, frames: bench.recording.frames.length });
     if (bench.past.length > HISTORY) bench.past.shift();
   });
   return bench;

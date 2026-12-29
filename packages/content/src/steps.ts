@@ -1,4 +1,4 @@
-import { childByName, find, pathOf, splitName, win, winOf, type AppId, type FsNode, type Pc, type Win, type WinOf } from '@lumen/sim';
+import { active, childByName, find, pathOf, splitName, win, winOf, type AppId, type FsNode, type Pc, type Win, type WinOf } from '@lumen/sim';
 import type { Action, Step, Verdict } from './types.ts';
 
 type Until = (pc: Pc) => boolean;
@@ -54,6 +54,7 @@ export const inFolder = (pc: Pc, folder: string, name: string): boolean => {
   return Boolean(f && childByName(pc.fs, f.id, name));
 };
 
+export const inFront = (app: AppId) => (pc: Pc): boolean => active(pc)?.app === app;
 export const openOn = (pc: Pc, app: AppId): boolean => Boolean(winOf(pc, app));
 export const explorerAt = (folder: string) => (pc: Pc): boolean => winOf(pc, 'explorer')?.data.folder === find(pc.fs, folder)?.id;
 export const selected = (name: string) => (pc: Pc): boolean => {

@@ -1,0 +1,74 @@
+import { DAYS, skillById, skillsOf } from './days/index.ts';
+import { dueSkills, type CourseState, type SkillState } from './progress.ts';
+import { REAL_TASKS } from './real/index.ts';
+import type { Skill } from './types.ts';
+
+export type LearnStep = 'lesson' | 'see' | 'help' | 'alone' | 'questions';
+export interface Line {
+  kind: 'check' | 'review' | 'skill' | 'real' | 'final' | 'end';
+  id: string;
+  title: string;
+  minutes: number;
+  done: boolean;
+  to: string;
+  /** Why the line is there, when it is not new work of this day. */
+  note?: string;
+}
+
+/** About ten minutes of review. The rest waits for the next day. */
+const REVIEWS_PER_DAY = 4;
+
+const answered = (state: CourseState, skill: Skill): boolean => skill.questions.every((q) => state.answers[q.id]);
+
+export function nextStep(state: CourseState, skill: Skill): LearnStep | null {
+  const s: SkillState | undefined = state.skills[skill.id];
+  if (s?.known) return null;
+  if (!s?.lesson) return 'lesson';
+  if (!s.alone) {
+    if (!s.see) return 'see';
+    return s.help ? 'alone' : 'help';
+  }
+  return answered(state, skill) ? null : 'questions';
+}
+
+/** The reviews of this date: those still to do, and those that he did today. */
+export function reviewsOn(state: CourseState, today: string): { skill: string; done: boolean }[] {
+  const did = Object.entries(state.skills)
+    .filter(([, s]) => s.attempts.some((a) => a.mode === 'again' && a.at.slice(0, 10) === today))
+    .map(([skill]) => ({ skill, done: true }));
+  const due = dueSkills(state, today).filter((id) => !did.some((d) => d.skill === id));
+  return [...did, ...due.map((skill) => ({ skill, done: false }))].slice(0, Math.max(REVIEWS_PER_DAY, did.length));
+}
+
+/** Everything on the docket of one day, in the order of work. */
+export function linesOf(day: number, state: CourseState, today: string, isNow: boolean): Line[] {
+  const lines: Line[] = [];
+  if (day === 1) lines.push({ kind: 'check', id: 'check', title: 'First look: what do you know already?', minutes: 10, done: state.checked, to: '/check' });
+  if (isNow) {
+    for (const { skill, done } of reviewsOn(state, today)) {
+      const title = skillById(skill)?.title ?? skill;
+      lines.push({ kind: 'review', id: skill, title, minutes: 2, done, to: `/review/${skill}`, note: 'Again, from an earlier day' });
+    }
+  }
+  for (const skill of skillsOf(day)) {
+    const next = nextStep(state, skill);
+    const known = state.skills[skill.id]?.known;
+    lines.push({ kind: 'skill', id: skill.id, title: skill.title, minutes: skill.minutes, done: next === null, to: `/learn/${skill.id}/${next ?? 'lesson'}`, ...(known && { note: 'You showed this in the first look' }) });
+  }
+  if (day === DAYS.length) lines.push({ kind: 'final', id: 'final', title: 'Final assessment: one working morning', minutes: 45, done: state.finalDone, to: '/assessment' });
+  for (const real of REAL_TASKS) {
+    const late = isNow && real.day < day && !state.real[real.id]?.done;
+    if (real.day !== day && !late) continue;
+    lines.push({ kind: 'real', id: real.id, title: real.title, minutes: real.minutes, done: state.real[real.id]?.done ?? false, to: `/real/${real.id}`, note: late ? `On your own PC, from day ${real.day}` : 'On your own PC' });
+  }
+  lines.push({ kind: 'end', id: 'end', title: `Finish day ${day}`, minutes: 5, done: Boolean(state.days[day]), to: `/day/${day}/end` });
+  return lines;
+}
+
+/** The day can end when its skills are done. Work on his own PC may move to the next day. */
+export const canEnd = (day: number, state: CourseState): boolean =>
+  skillsOf(day).every((s) => nextStep(state, s) === null) && (day < DAYS.length || state.finalDone);
+
+export const doneOn = (state: CourseState, day: number): Skill[] => skillsOf(day).filter((s) => state.skills[s.id]?.alone);
+
+

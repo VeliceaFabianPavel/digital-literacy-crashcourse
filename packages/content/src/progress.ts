@@ -12,7 +12,6 @@ export type CourseEvent = Base &
     | { kind: 'answer'; question: string; right: boolean }
     | { kind: 'real'; task: string; how: 'file' | 'ticked'; done: boolean; tries: number }
     | { kind: 'day'; day: number }
-    | { kind: 'place'; where: string }
   );
 export type NewEvent = CourseEvent extends infer E ? (E extends CourseEvent ? Omit<E, 'id' | 'at'> : never) : never;
 
@@ -23,7 +22,7 @@ export interface SkillState {
   see: boolean;
   help: boolean;
   alone: boolean;
-  /** He did it without help in the hands-on check on the first day. */
+  /** He did it without help in the first look, so the course does not teach it again. It only comes back as a review. */
   known: boolean;
   attempts: Attempt[];
   /** How many reviews went well one after the other. */
@@ -39,9 +38,14 @@ export interface CourseState {
   days: Record<number, string>;
   final: Attempt[];
   checked: boolean;
-  place: string | null;
+  /** The final assessment was handed in at least once. */
+  finalDone: boolean;
   lastSeen: string | null;
 }
+
+/** Marks the end of the first look and of the final assessment. */
+export const CHECK_END = 'check.end';
+export const FINAL_END = 'final.end';
 
 const emptySkill = (): SkillState => ({ lesson: false, see: false, help: false, alone: false, known: false, attempts: [], stage: 0, due: null });
 
@@ -70,7 +74,7 @@ function plan(skill: SkillState, a: Attempt): void {
 export const skillOf = (task: string): string => task.split('.')[0] ?? task;
 
 export function fold(events: CourseEvent[]): CourseState {
-  const state: CourseState = { skills: {}, answers: {}, real: {}, days: {}, final: [], checked: false, place: null, lastSeen: null };
+  const state: CourseState = { skills: {}, answers: {}, real: {}, days: {}, final: [], checked: false, finalDone: false, lastSeen: null };
   const seen = new Set<string>();
   const sorted = [...events].sort((a, b) => a.at.localeCompare(b.at) || a.id.localeCompare(b.id));
   for (const e of sorted) {
@@ -84,17 +88,18 @@ export function fold(events: CourseEvent[]): CourseState {
       const { at, mode, done, help, tries, seconds, task, why } = e;
       const attempt: Attempt = { at, mode, done, help, tries, seconds, task, ...(why && { why }) };
       if (mode === 'final') {
-        state.final.push(attempt);
+        if (task === FINAL_END) state.finalDone = true;
+        else state.final.push(attempt);
         continue;
       }
       if (mode === 'check') state.checked = true;
-      if (task === 'check.end') continue;
+      if (task === CHECK_END) continue;
       const id = skillOf(task);
       state.skills[id] ??= emptySkill();
       const skill = state.skills[id] as SkillState;
       skill.attempts.push(attempt);
       if (mode === 'check') {
-        if (done && help === 0) skill.known = true;
+        if (done && help === 0) Object.assign(skill, { known: true, stage: 1, due: plusDays(at, INTERVALS[1]) });
         continue;
       }
       if (mode === 'help') skill.help ||= done;
@@ -105,8 +110,7 @@ export function fold(events: CourseEvent[]): CourseState {
       state.answers[e.question] = { right: e.right, at: e.at, times: (old?.times ?? 0) + 1 };
     } else if (e.kind === 'real') {
       state.real[e.task] = { done: e.done || (state.real[e.task]?.done ?? false), how: e.how, at: e.at, tries: e.tries };
-    } else if (e.kind === 'day') state.days[e.day] ??= e.at;
-    else state.place = e.where;
+    } else state.days[e.day] ??= e.at;
   }
   return state;
 }

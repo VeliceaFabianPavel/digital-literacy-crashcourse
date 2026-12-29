@@ -1,8 +1,10 @@
-import { basePc } from '@lumen/content/base';
+import '@fontsource-variable/atkinson-hyperlegible-next/index.css';
 import { createRoot } from 'react-dom/client';
-import { createPcStore } from './pc/store.ts';
-import { Screen } from './pc/Screen.tsx';
+import { App } from './App.tsx';
+import { loadCourse } from './course/store.ts';
+import './tokens.css';
 
-const store = createPcStore(basePc(1));
 const root = document.getElementById('root');
-if (root) createRoot(root).render(<div style={{ position: 'fixed', inset: 0 }}><Screen store={store} /></div>);
+if (!root) throw new Error('The page has no place for the course.');
+await loadCourse();
+createRoot(root).render(<App />);
