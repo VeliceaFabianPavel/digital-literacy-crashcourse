@@ -9,10 +9,12 @@ A digital literacy course for one learner. He works in a simulated Windows 11 PC
 | `npm install` | Installs everything |
 | `npm run dev` | Course on http://localhost:5173. `/dev/parity` compares windows with real pictures, `/dev/task/<task id>/<alone, help or see>` opens one task |
 | `npm test` | Vitest: simulator, content, checks, server |
-| `npm run e2e` | Playwright: every task by each route, pages, axe. `TASK=usb npm run e2e` plays only tasks with "usb" in the id |
+| `npm run e2e` | Playwright: every task by each route, pages, axe. `TASK=usb npm run e2e` plays only tasks with "usb" in the id. `FIREFOX=/path/to/firefox npm run e2e -- --project firefox` plays them in that Firefox |
+| `npm run check` | All checks after each other |
 | `npm run typecheck`, `npm run lint` | TypeScript and Biome |
 | `npm run materials` | Makes the practice files in `apps/web/public/materials` |
 | `npm run build`, `npm start` | Finished app and server on port 8790 |
+| `npm run invite -- learner "Name"`, `npm run backup`, `npm run restore` | Personal link and PIN; copies of the database |
 | `npm run build:static` | Version for GitHub Pages in `apps/web/dist-static` |
 
 ## Where things are
@@ -20,7 +22,7 @@ A digital literacy course for one learner. He works in a simulated Windows 11 PC
 - `packages/sim`: the practice PC as plain TypeScript. One `Pc` object holds everything; functions change it. No React.
 - `packages/content`: company facts, lessons, tasks, questions, glossary, progress rules, checks of handed-in files. Checked by `schema.ts` at every build.
 - `apps/web/src/pc`: the windows that show a `Pc`. `apps/web/src/player`: demonstration, guided task, task alone. `apps/web/src/pages`: the course pages. `apps/web/src/text/en.ts`: every word of the course interface.
-- `apps/server`: Fastify and SQLite. `materials`: scripts that make the practice files.
+- `apps/server`: Fastify and SQLite. `materials`: scripts that make the practice files. `deploy/windows`: scripts for the Windows Server, explained in `docs/DEPLOY.md`.
 
 ## Rules
 

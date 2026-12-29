@@ -60,7 +60,7 @@ Bread tags, one per day: 1 blue `#2f62b0`, 2 green `#2c7a4b`, 3 orange `#c65a11`
   |  4   | Get a deleted file back                |  4 min |  [ ]    |
   |  ... |                                        |        |         |
   +------------------------------------------------------------------+
-   Note from Fabian: "Call at 18:00. Tell me which line was hard."
+   Note from Kim: "Call at 18:00. Tell me which line was hard."
 ```
 
 ### 2. The practice PC
