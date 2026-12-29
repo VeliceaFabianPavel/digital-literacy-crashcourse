@@ -31,15 +31,16 @@ function runs(pdf: Pdf, all: Run[], bold: boolean): void {
 }
 
 function table(pdf: Pdf, rows: string[][], header: boolean): void {
-  const cols = Math.max(...rows.map((r) => r.length));
   const width = pdf.page.width - 2 * MARGIN;
-  const first = cols > 1 ? Math.max(width / cols, width * 0.4) : width;
-  const rest = cols > 1 ? (width - first) / (cols - 1) : 0;
+  // Each column gets room for its longest words, and the rest of the line is shared.
+  pdf.font('Helvetica-Bold').fontSize(10.5);
+  const needs = (rows[0] ?? []).map((_, c) => Math.max(...rows.map((r) => pdf.widthOfString(r[c] ?? ''))) + 14);
+  const spare = Math.max(0, width - needs.reduce((n, w) => n + w, 0)) / needs.length;
+  const starts = needs.map((_, c) => MARGIN + needs.slice(0, c).reduce((n, w) => n + w + spare, 0));
   rows.forEach((row, r) => {
     const top = pdf.y;
     row.forEach((text, c) => {
-      const x = MARGIN + (c === 0 ? 0 : first + (c - 1) * rest);
-      pdf.font(header && r === 0 ? 'Helvetica-Bold' : 'Helvetica').fontSize(10.5).text(text, x + 4, top + 6, { width: (c === 0 ? first : rest) - 8, align: c > 0 && /^[€\d]/.test(rows[1]?.[c] ?? '') ? 'right' : 'left', lineBreak: false });
+      pdf.font(header && r === 0 ? 'Helvetica-Bold' : 'Helvetica').fontSize(10.5).text(text, (starts[c] ?? MARGIN) + 4, top + 6, { width: (needs[c] ?? 0) + spare - 8, align: c > 0 && /^[€\d]/.test(rows[1]?.[c] ?? '') ? 'right' : 'left', lineBreak: false });
     });
     pdf.moveTo(MARGIN, top + 23).lineTo(MARGIN + width, top + 23).lineWidth(r === 0 ? 1 : 0.4).strokeColor(INK).stroke();
     pdf.x = MARGIN;

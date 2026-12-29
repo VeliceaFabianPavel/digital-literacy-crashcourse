@@ -12,11 +12,10 @@
     "materials"
   ],
   "scripts": {
-    "dev": "npm run materials:once && npm run dev -w apps/web",
+    "dev": "npm run materials && npm run dev -w apps/web",
     "materials": "npm run build -w materials",
-    "materials:once": "node materials/src/once.ts",
-    "build": "npm run materials:once && npm run build -w apps/web",
-    "build:static": "npm run materials:once && npm run build:static -w apps/web",
+    "build": "npm run materials && npm run build -w apps/web",
+    "build:static": "npm run materials && npm run build:static -w apps/web",
     "start": "node apps/server/src/main.ts",
     "typecheck": "tsc -p tsconfig.json",
     "lint": "biome lint .",

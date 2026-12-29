@@ -1,3 +1,4 @@
+import { BUDGET, COSTS, INCOME, OFFER, OFFER_ROWS } from '@lumen/content/real/books';
 import { ORDER_ROWS, ORDERS } from '@lumen/content/real/office';
 import ExcelJS from 'exceljs';
 import { DATE, steady } from './word.ts';
@@ -37,5 +38,55 @@ export function ordersFile(): Promise<Uint8Array> {
     sheet.getCell(`H${row}`).value = name;
     sheet.getCell(`I${row}`).value = { formula: `SUMIF(B${first}:B${last},H${row},F${first}:F${last})`, result: 0 };
   });
+  return bytesOfBook(book);
+}
+
+/** An offer that somebody wrote in a hurry, with the mistakes that one meets most often. */
+export function offerFile(): Promise<Uint8Array> {
+  const { book, sheet } = newSheet('Offer', [['Product', 24], ['Quantity', 11, '0'], ['Price', 11, EURO], ['Total', OFFER.narrow, EURO], ['With discount', 15, EURO], ['', 4], ['Discount', 11], ['', 9, '0%']]);
+  sheet.getCell('H1').value = OFFER.discount;
+  sheet.getCell('H1').style = { font: FONT, numFmt: '0%' };
+  sheet.getCell('F1').style = {};
+  const { first, last, sum, boxes, each } = OFFER;
+  OFFER_ROWS.forEach((p, i) => {
+    const r = first + i;
+    const quantity = i === 2 ? '8 pieces' : p.quantity;
+    const total = i === 2 ? { error: '#VALUE!' as ExcelJS.CellErrorValue['error'] } : p.price * p.quantity;
+    // The discount is in H1, but the copied formula walks down to H2, H3 and further.
+    const less = i === 0 && typeof total === 'number' ? total * (1 - OFFER.discount) : total;
+    sheet.addRow([p.name, quantity, p.price, { formula: `B${r}*C${r}`, result: total }, { formula: `D${r}*(1-H${r - 1})`, result: less }]);
+  });
+  const bold = { ...FONT, bold: true };
+  sheet.getRow(sum).font = bold;
+  sheet.getCell(`A${sum}`).value = 'Sum';
+  sheet.getCell(`D${sum}`).value = { formula: `SUMM(D${first}:D${last})`, result: { error: '#NAME?' } };
+  sheet.getCell(`E${sum}`).value = { formula: `SUM(E${first}:E${last - 1})`, result: { error: '#VALUE!' } };
+  sheet.getCell(`A${boxes}`).value = 'Boxes in the van';
+  sheet.getCell(`A${each}`).value = 'Price for one box';
+  sheet.getCell(`B${each}`).value = { formula: `E${sum}/B${boxes}`, result: { error: '#VALUE!' } };
+  sheet.getCell(`B${each}`).numFmt = EURO;
+  return bytesOfBook(book);
+}
+
+/** One month: what he plans, and what it really was. The sums are missing. */
+export function budgetFile(): Promise<Uint8Array> {
+  const { book, sheet } = newSheet('Budget', [['', 34], ['Plan', 14, '#,##0.00'], ['This month', 14, '#,##0.00']]);
+  sheet.pageSetup.orientation = 'portrait';
+  const part = (words: string, style: Partial<ExcelJS.Style>) => { sheet.addRow([words]).eachCell({ includeEmpty: true }, (cell) => { cell.style = { ...cell.style, ...style }; }); };
+  const line = { style: 'thin', color: { argb: INK } } as const;
+  const HEADING: Partial<ExcelJS.Style> = { font: { ...FONT, size: 13, bold: true, color: { argb: INK } } };
+  const together = (words: string) => {
+    const row = sheet.addRow([words]);
+    for (const col of ['A', 'B', 'C']) Object.assign(row.getCell(col), { font: { ...FONT, bold: true }, border: { top: line } });
+  };
+  part(BUDGET.income, HEADING);
+  for (const words of INCOME) sheet.addRow([words]);
+  together(BUDGET.incomeSum);
+  sheet.addRow([]);
+  part(BUDGET.costs, HEADING);
+  for (const words of COSTS) sheet.addRow([words]);
+  together(BUDGET.costsSum);
+  sheet.addRow([]);
+  together(BUDGET.left);
   return bytesOfBook(book);
 }

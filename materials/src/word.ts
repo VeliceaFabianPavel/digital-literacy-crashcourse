@@ -10,20 +10,30 @@ export const DATE = new Date('2027-04-09T08:00:00');
 
 const run = (r: Run): TextRun => new TextRun({ text: r.text, ...(r.b && { bold: true }), ...(r.i && { italics: true }), ...(r.u && { underline: {} }), ...(r.size && { size: r.size * 2 }) });
 
+/** The width of the text on the page, in twentieths of a point. */
+const TEXT_WIDTH = 9426;
+
+/** A table over the whole width. `parts` says how the columns share it, for example [1, 5]. */
+export function tableOf(rows: string[][], header: boolean, parts: number[] = (rows[0] ?? []).map(() => 1)): Table {
+  const line = { style: BorderStyle.SINGLE, size: 4, color: '8A8F98' };
+  const all = parts.reduce((n, p) => n + p, 0);
+  const widths = parts.map((p) => Math.round((TEXT_WIDTH * p) / all));
+  return new Table({
+    width: { size: TEXT_WIDTH, type: WidthType.DXA },
+    columnWidths: widths,
+    borders: { top: line, bottom: line, left: line, right: line, insideHorizontal: line, insideVertical: line },
+    rows: rows.map((row, r) => new TableRow({
+      cantSplit: true,
+      tableHeader: header && r === 0,
+      children: row.map((text, c) => new TableCell({ width: { size: widths[c] ?? 0, type: WidthType.DXA }, margins: { top: 60, bottom: 60, left: 100, right: 100 }, children: [new Paragraph({ spacing: { after: 0 }, children: [new TextRun({ text, bold: header && r === 0 })] })] })),
+    })),
+  });
+}
+
 function block(b: Block): FileChild[] {
   if (b.kind === 'break') return [new Paragraph({ children: [new PageBreak()] })];
   if (b.kind === 'picture') return [];
-  if (b.kind === 'table') {
-    const line = { style: BorderStyle.SINGLE, size: 4, color: '8A8F98' };
-    return [
-      new Table({
-        width: { size: 100, type: WidthType.PERCENTAGE },
-        borders: { top: line, bottom: line, left: line, right: line, insideHorizontal: line, insideVertical: line },
-        rows: b.rows.map((row, r) => new TableRow({ tableHeader: b.header && r === 0, children: row.map((text) => new TableCell({ margins: { top: 60, bottom: 60, left: 100, right: 100 }, children: [new Paragraph({ children: [new TextRun({ text, bold: b.header && r === 0 })] })] })) })),
-      }),
-      new Paragraph({}),
-    ];
-  }
+  if (b.kind === 'table') return [tableOf(b.rows, b.header), new Paragraph({})];
   return [
     new Paragraph({
       children: b.runs.map(run),

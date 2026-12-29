@@ -21,3 +21,5 @@
 | A screenshot in the practice PC is a list of visible words with their places | The check can read what is in the picture, also a pay list that he sent by mistake, and nothing has to be drawn as pixels |
 | The three emails count as three results | They need three different skills, and the report must say which one to repeat |
 | Each day has a core and a part "If you have time" | He has one hour a day. The core of a day stays near one hour, a test watches this, and the day can end without the rest. Day 4 needs about 85 minutes because the CV is on it, and the page says that it may take two evenings |
+| Practice files are made again at every start and build | It takes under a second, and an old file can never stay behind after a text has changed |
+| The mentor handbook is made from the same content as the course | Minutes, titles and right results cannot differ from what he sees |
