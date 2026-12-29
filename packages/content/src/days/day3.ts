@@ -3,9 +3,8 @@ import { attach, invoiceDoc, letter, mail, pdf, put, sheetFile, sheetOf, wordDoc
 import { COMPANY, CUSTOMERS, ME, PEOPLE, PRODUCTS, SUPPLIERS } from '../company.ts';
 import { click, double, fileOpen, go, inFront, judge, right, type, whereIs } from '../steps.ts';
 import type { Skill, Step, Task } from '../types.ts';
-import { openExplorer, openFolder, openMail, putAll } from './shared.ts';
+import { chatStart, openChat, openExplorer, openFolder, openMail, putAll, today } from './shared.ts';
 
-const today = (pc: Pc, time: string): string => `${pc.now.slice(0, 10)}T${time}:00`;
 const sent = (pc: Pc): Message[] => pc.mail.messages.filter((m) => m.folder === 'sent');
 const answersTo = (pc: Pc, id: string): Message | undefined => sent(pc).filter((m) => m.answers === id).at(-1);
 const toPerson = (m: Message | undefined, p: Person): boolean => Boolean(m?.to.some((x) => x.address === p.address));
@@ -423,13 +422,6 @@ const tonePractice: Task = {
   reply: 'They wrote back: "Thank you, that helps." You did this well.',
 };
 
-const chatStart = (pc: Pc): void => {
-  pc.chat.channels = [
-    { id: 'all', name: 'Everyone', people: Object.values(PEOPLE).map((p) => p.name), unread: false, lines: [{ id: 'a1', who: 'Ruth Lindqvist', text: 'Good morning. The heating is repaired.', at: today(pc, '08:02') }] },
-    { id: 'hall', name: 'Warehouse', people: ['Tomas Reiter', 'Owen Blythe'], unread: false, lines: [{ id: 'h1', who: 'Tomas Reiter', text: 'gate 2 stays closed today', at: today(pc, '07:31') }] },
-    ...Object.values(PEOPLE).map((p, i) => ({ id: `p${i}`, name: p.name, people: [p.name], unread: false, lines: [] })),
-  ];
-};
 const toneAlone: Task = {
   ...tonePractice,
   id: 'tone.alone',
@@ -451,7 +443,7 @@ const toneAlone: Task = {
     );
   },
   guide: [
-    click('task:chat', 'Click the two speech bubbles at the bottom. They open Team chat.', inFront('chat')),
+    openChat,
     click('channel:Tomas Reiter', 'Look on the left. A group is read by many people. Click Tomas under "People".', (pc) => Boolean(winOf(pc, 'chat')?.data.channel)),
     type('chat-text', 'Hi Tomas, could you count the trays once more, please? The list says 20, I see 18.', 'Type: Hi Tomas, could you count the trays once more, please? The list says 20, I see 18.', (pc) => /tray/i.test(winOf(pc, 'chat')?.data.draft ?? '')),
     click('chat-send', 'Read it once more. Then click the arrow to send it.', (pc) => saidIn(pc, 'Tomas Reiter').length > 0),

@@ -207,6 +207,41 @@ export const REAL_TASKS: RealTask[] = [
     ],
     check: { accept: 'docx', run: checkCv },
   },
+  {
+    id: 'real-two-step',
+    day: 5,
+    title: 'Protect your own email account',
+    minutes: 12,
+    competences: ['4.1', '2.6'],
+    skills: ['passwords', 'second-step'],
+    why: 'Whoever has your email can get into almost everything else. This is the most useful work of the whole week.',
+    steps: [
+      'Open your email in the browser. Type the address yourself or use your bookmark.',
+      'Open the page of your account. Look for "Security" or "Sign-in".',
+      'Is the password old, short, or used somewhere else? Change it. Let your browser suggest one and save it.',
+      'Turn on two-step sign-in. An app on your phone or a passkey is safer than a text message, but a text message is much better than nothing.',
+      'The website may show codes for emergencies. Print them or write them down, and put them in a drawer at home.',
+      'Look at the list of devices. Sign out what you do not know.',
+    ],
+    confirm: ['Two-step sign-in is on for my email.', 'I know where my emergency codes are.', 'I know every device in the list.'],
+  },
+  {
+    id: 'real-check-pc',
+    day: 5,
+    title: 'Check your own PC',
+    minutes: 8,
+    competences: ['4.1', '4.2'],
+    skills: ['keep-safe', 'scam-screen'],
+    why: 'After this you know that your PC is in good order.',
+    steps: [
+      'Settings, Windows Update: check for updates. Install them and restart when you have a break. This course remembers where you are.',
+      'Open Start, type "Windows Security" and open it. Run a quick scan.',
+      'Settings, Privacy & security, Microphone: switch it off for every app that does not need to hear you.',
+      'Settings, Accounts, Sign-in options: the PC should ask for your PIN when it wakes up.',
+      'Hold the Windows key and press L. Then come back with your PIN.',
+    ],
+    confirm: ['Windows says "You\'re up to date".', 'The quick scan found no threats.', 'I can lock the PC with two keys.'],
+  },
 ];
 
 export const realById = (id: string): RealTask | undefined => REAL_TASKS.find((r) => r.id === id);

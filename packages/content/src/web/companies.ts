@@ -10,7 +10,7 @@ export const COMPANIES: WebPage[] = [
     blocks: [
       { kind: 'picture', image: 'shop', alt: 'The Lumen shop at Canal Yard' },
       { kind: 'p', text: 'Flour, yeast, boxes and trays for bakeries and cafés. Order before 14:00, and the van comes the next morning.' },
-      { kind: 'links', items: [{ text: 'Products and prices', url: `${COMPANY.site}/products` }, { text: 'Contact and opening hours', url: `${COMPANY.site}/contact` }] },
+      { kind: 'links', items: [{ text: 'Products and prices', url: `${COMPANY.site}/products` }, { text: 'Contact and opening hours', url: `${COMPANY.site}/contact` }, { text: 'Sign in for staff', url: `${COMPANY.site}/account` }] },
     ],
   },
   {
@@ -27,7 +27,7 @@ export const COMPANIES: WebPage[] = [
       { kind: 'p', text: 'We carry about everything that fits through a door. Book online, or bring your parcel to a Swiftlane point.' },
       { kind: 'links', items: [
         { text: 'Size and weight', url: 'swiftlane.example/help/size-and-weight' }, { text: 'Collection for companies', url: 'swiftlane.example/collection' }, { text: 'Forms', url: 'swiftlane.example/forms' },
-        { text: 'Track a parcel', url: 'swiftlane.example/track' },
+        { text: 'Track a parcel', url: 'swiftlane.example/track' }, { text: 'Your account', url: 'swiftlane.example/account' },
       ] },
     ],
   },
@@ -67,7 +67,7 @@ export const COMPANIES: WebPage[] = [
     url: 'kestrelpack.example', title: 'Boxes and bags for bakeries', site: 'Kestrel Packaging', style: 'shop', words: 'kestrel packaging boxes bags bakery', snippet: 'Cake boxes, paper bags and labels. Made in Eastholt.',
     blocks: [
       { kind: 'p', text: 'Cake boxes, paper bags and labels, made in Eastholt since 1988.' },
-      { kind: 'links', items: [{ text: 'Cake boxes', url: 'kestrelpack.example/cake-boxes' }, { text: 'Paper bags', url: 'kestrelpack.example/paper-bags' }, { text: 'News', url: 'kestrelpack.example/news' }] },
+      { kind: 'links', items: [{ text: 'Cake boxes', url: 'kestrelpack.example/cake-boxes' }, { text: 'Paper bags', url: 'kestrelpack.example/paper-bags' }, { text: 'News', url: 'kestrelpack.example/news' }, { text: 'Your account', url: 'kestrelpack.example/account' }] },
     ],
   },
   {
@@ -99,7 +99,7 @@ export const COMPANIES: WebPage[] = [
   },
   {
     url: 'dalbydairy.example', title: 'Butter and milk from Dalby', site: 'Dalby Dairy', style: 'shop', words: 'dalby dairy butter milk', snippet: 'Butter, milk and cream for bakeries.',
-    blocks: [{ kind: 'p', text: 'Butter, milk and cream for bakeries. We deliver on Tuesdays and Fridays.' }, { kind: 'links', items: [{ text: 'Terms of payment', url: 'dalbydairy.example/terms' }] }],
+    blocks: [{ kind: 'p', text: 'Butter, milk and cream for bakeries. We deliver on Tuesdays and Fridays.' }, { kind: 'links', items: [{ text: 'Terms of payment', url: 'dalbydairy.example/terms' }, { text: 'Create an account', url: 'dalbydairy.example/signup' }, { text: 'Your account', url: 'dalbydairy.example/account' }] }],
   },
   {
     url: 'dalbydairy.example/terms', title: 'Terms of payment', site: 'Dalby Dairy', style: 'shop', date: '1 January 2027', words: 'dalby dairy terms payment pay invoice days late fee', snippet: 'When to pay, and what happens when a payment is late.',

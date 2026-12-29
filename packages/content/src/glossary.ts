@@ -30,6 +30,12 @@ export const TERMS: Record<string, Term> = {
   formula: { word: 'Formula', meaning: 'A calculation in a cell. It begins with an equal sign, such as =B2*C2, and calculates again when the numbers change.' },
   filter: { word: 'Filter', meaning: 'It hides the rows that you do not need at the moment. Nothing is deleted.' },
   cv: { word: 'CV', meaning: 'One or two pages about your work, school and skills. You send it when you apply for a job. Also called a resume.' },
+  'password manager': { word: 'Password manager', meaning: 'A program that keeps all your passwords behind one long password. It makes new ones and fills them in on the right website.' },
+  'two-step sign-in': { word: 'Two-step sign-in', meaning: 'After the password the website asks for a second thing, for example a code on your phone. Also called two-factor or multi-factor authentication, 2FA or MFA.' },
+  passkey: { word: 'Passkey', meaning: 'A way to sign in without a password. The PC or phone proves that it is you, after your PIN, finger or face.' },
+  phishing: { word: 'Phishing', meaning: 'Fraud with a message that looks like it comes from a bank, a shop or a colleague. It wants your password, your card number or your money.' },
+  'virus scan': { word: 'Virus scan', meaning: 'Windows looks through the files on the PC for bad programs and removes them.' },
+  update: { word: 'Update', meaning: 'A newer version of a program. It repairs mistakes and closes holes that thieves use.' },
   'shared link': { word: 'Shared link', meaning: 'An address that opens a file of yours. You decide who can use it and if they can change the file.' },
 };
 

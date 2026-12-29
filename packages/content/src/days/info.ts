@@ -50,4 +50,16 @@ export const DAYS: Day[] = [
       { heading: 'Lists and charts', lines: ['Sort: click one cell in the list first', 'Filter: Ctrl + Shift + L. Rows are hidden, not deleted', 'Columns compare, a line shows time, a pie shows parts of a whole'] },
     ],
   },
+  {
+    n: 5,
+    title: 'Safety',
+    goal: 'You protect your accounts, recognise fraud, and know what to do when something went wrong.',
+    sheet: [
+      { heading: 'Passwords', lines: ['Every account has its own password. The password manager makes it and remembers it', 'Three words that do not belong together: long is strong', 'Two-step sign-in first for your email. Never tell anybody a code'] },
+      { heading: 'Is this email real?', lines: ['Address of the sender, behind the name', 'Rest the pointer on the link: the owner is directly before the first single slash', 'Hurry, fear, secret: stop and check on another way'] },
+      { heading: 'Red screen', lines: ['Esc, then close the tab. Or Alt + F4', 'Never call the number. Microsoft does not call you', 'Windows Security, Virus & threat protection, Quick scan'] },
+      { heading: 'After a mistake', lines: ['Password: change it on the real website, sign out strange devices', 'Card: call the bank, block the card. Number of my bank: ______________', 'Tell somebody at once'] },
+      { heading: 'Every day', lines: ['Windows key + L when you stand up', 'Settings, Windows Update: install and restart, for example at lunch'] },
+    ],
+  },
 ];
