@@ -39,8 +39,13 @@ export function useGuide(store: PcStore, steps: Step[], active: boolean): Guide 
   useEffect(() => {
     if (!active) return;
     const did = (what: Did) => {
-      const step = steps[at.current];
-      if (step && !step.until && store.el && matches(step, what, store.el, document)) goTo(at.current + 1);
+      const now = at.current;
+      const step = steps[now];
+      if (!step || step.until || !store.el || !matches(step, what, store.el, document)) return;
+      // The next step waits until the practice PC has had the event. Drawing in between would undo a click on a radio button.
+      window.setTimeout(() => {
+        if (at.current === now) goTo(now + 1);
+      });
     };
     const mouse = (e: Event) => {
       if (e.target instanceof Element) did({ event: e.type as 'click', target: e.target });

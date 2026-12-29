@@ -2,8 +2,8 @@ import { ALL_TASKS } from '@lumen/content';
 import { expect, test } from '@playwright/test';
 import { act, doStep, openTask } from './play.ts';
 
-const only = process.env.TASK;
-const tasks = ALL_TASKS.filter((task) => !only || task.id.includes(only));
+const only = new RegExp(process.env.TASK ?? '');
+const tasks = ALL_TASKS.filter((task) => only.test(task.id));
 
 for (const task of tasks) {
   test(`${task.id}: the way of the demonstration`, async ({ page }) => {

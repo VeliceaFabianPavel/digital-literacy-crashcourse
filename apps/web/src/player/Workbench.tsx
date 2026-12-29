@@ -49,7 +49,7 @@ export function Workbench({ store, mode, title, watch = false, reset, leave, cli
   const pc = useSyncExternalStore(store.subscribe, store.get);
   const [full, toggleFull] = useFullScreen();
   useEffect(() => {
-    if (import.meta.env.MODE === 'e2e') Object.assign(window, { practicePc: store.get });
+    if (import.meta.env.DEV || import.meta.env.MODE === 'e2e') Object.assign(window, { practicePc: store.get });
   }, [store]);
   return (
     <div className={css.bench}>
