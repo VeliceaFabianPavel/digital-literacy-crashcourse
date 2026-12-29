@@ -1,0 +1,30 @@
+:root {
+  --ink: #1d2745;
+  --ink-soft: #515a75;
+  --sheet: #ffffff;
+  --bench: #dfe4e2;
+  --rule: #b9c1c6;
+  --yellow: #ffe066;
+  --red: #a92a1f;
+  --green: #1f6b45;
+  --tag-1: #2f62b0;
+  --tag-2: #2c7a4b;
+  --tag-3: #c65a11;
+  --tag-4: #b3261e;
+  --tag-5: #ffffff;
+  --tag-6: #f2c200;
+  --tag-7: #7a4a21;
+  --font: 'Atkinson Hyperlegible Next Variable', 'Segoe UI', system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-family: var(--font); font-size: 100%; color: var(--ink); background: var(--bench); -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-size: 1.0625rem; line-height: 1.5; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button, a, summary, label { touch-action: manipulation; }
+a { color: var(--ink); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

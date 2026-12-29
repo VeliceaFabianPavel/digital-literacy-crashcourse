@@ -1,0 +1,50 @@
+.bench { position: fixed; inset: 0; display: grid; grid-template: 40px minmax(0, 1fr) / 280px minmax(0, 1fr); background: var(--ink); }
+.strip { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; padding: 0 6px 0 14px; color: #fff; font-size: 0.9375rem; white-space: nowrap; min-width: 0; }
+.strip b { font-size: 1rem; }
+.strip > span { overflow: hidden; text-overflow: ellipsis; }
+.stripButtons { margin-left: auto; display: flex; height: 100%; }
+.stripButtons button { border: 0; border-left: 1px solid #ffffff40; background: none; color: #fff; padding: 0 14px; }
+.stripButtons button:hover { background: #ffffff1f; }
+.stripButtons button:focus-visible { outline-color: #fff; outline-offset: -4px; }
+.docket { grid-row: 2; overflow: auto; background: var(--sheet); padding: 16px 16px 20px; display: flex; flex-direction: column; gap: 14px; border-right: 1px solid var(--ink); font-size: 1rem; line-height: 1.45; }
+.pc { grid-row: 2; min-width: 0; min-height: 0; overflow: hidden; position: relative; }
+.pc[data-watch] { outline: 6px solid var(--yellow); outline-offset: -6px; z-index: 1; }
+.who { font-size: 0.875rem; color: var(--ink-soft); }
+.who b { color: var(--ink); font-size: 1rem; }
+.ask { white-space: pre-line; }
+.lines { list-style: none; margin: 0 -16px; padding: 0; border-top: 1px solid var(--rule); }
+.lines li { display: grid; grid-template-columns: 26px 1fr; gap: 6px; padding: 7px 16px; border-bottom: 1px solid var(--rule); font-size: 0.9375rem; color: var(--ink-soft); }
+.lines li[data-now] { background: var(--yellow); color: var(--ink); padding: 14px 16px; font-size: 1.0625rem; }
+.tick { width: 16px; height: 16px; margin-top: 3px; border: 1.5px solid currentColor; display: grid; place-items: center; }
+.tick svg { width: 13px; height: 13px; }
+.keys { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 10px; }
+.keys kbd, .key { font: inherit; font-size: 0.9375rem; min-width: 30px; padding: 3px 9px 4px; text-align: center; background: #fff; border: 1.5px solid var(--ink); border-bottom-width: 4px; border-radius: 4px; color: var(--ink); }
+.main { display: block; width: 100%; min-height: 46px; padding: 9px 14px; border: 1.5px solid var(--ink); background: var(--yellow); color: var(--ink); font-weight: 650; text-align: left; }
+.main:hover { background: #ffd733; }
+.plain { width: 100%; min-height: 42px; padding: 7px 14px; border: 1.5px solid var(--ink); background: var(--sheet); text-align: left; }
+.plain:hover { background: #f1f3f2; }
+.link { border: 0; background: none; padding: 4px 0; text-decoration: underline; text-underline-offset: 0.2em; text-align: left; }
+.box { border: 1.5px solid var(--ink); padding: 12px; display: grid; gap: 10px; }
+.box h2 { font-size: 1rem; }
+.box[data-tone='red'] { border-color: var(--red); border-left-width: 8px; }
+.box[data-tone='red'] h2 { color: var(--red); }
+.box[data-tone='green'] { border-color: var(--green); border-left-width: 8px; }
+.box[data-tone='green'] h2 { color: var(--green); display: flex; gap: 8px; align-items: center; }
+.small { font-size: 0.9375rem; color: var(--ink-soft); }
+.quote { border-top: 1px solid var(--rule); padding-top: 10px; }
+.desk { margin-top: auto; border-top: 1.5px solid var(--ink); padding-top: 10px; display: grid; gap: 8px; }
+.desk h2 { font-size: 0.9375rem; }
+.desk button { display: flex; align-items: center; gap: 12px; }
+.desk svg { flex: none; }
+.ring { position: fixed; z-index: 50; pointer-events: none; border: 3px solid var(--ink); outline: 4px solid var(--yellow); border-radius: 6px; }
+.pointer { position: fixed; z-index: 60; pointer-events: none; left: 0; top: 0; width: 28px; height: 28px; will-change: translate; }
+.pointer[data-down] svg { scale: 0.82; }
+.pointer::after { content: ''; position: absolute; left: -13px; top: -13px; width: 32px; height: 32px; border: 3px solid var(--ink); border-radius: 50%; opacity: 0; }
+.pointer[data-down]::after { opacity: 0.8; }
+.controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.controls button { width: auto; }
+.meter { height: 6px; background: var(--bench); }
+.meter i { display: block; height: 100%; background: var(--ink); }
+.draw { stroke-dasharray: 24; animation: draw 180ms ease-out; }
+@keyframes draw { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+.tooSmall { max-width: 34rem; margin: 0 auto; padding: 32px 20px; display: grid; gap: 16px; }
