@@ -10,6 +10,7 @@ export const right = (t: string, say: string, until?: Until): Step => step(say, 
 export const hover = (t: string, say: string, until: Until): Step => step(say, { do: 'hover', t }, until);
 export const type = (t: string, text: string, say: string, until?: Until): Step => step(say, { do: 'type', t, text }, until);
 export const typeEnter = (t: string, text: string, say: string, until?: Until): Step => step(say, { do: 'type', t, text, enter: true }, until);
+export const write = (t: string, text: string, say: string, until?: Until): Step => step(say, { do: 'write', t, text }, until);
 export const press = (keys: string, say: string, until?: Until, t?: string): Step => step(say, { do: 'press', keys, ...(t && { t }) }, until);
 export const drag = (t: string, to: string, say: string, until: Until): Step => step(say, { do: 'drag', t, to }, until);
 export const select = (t: string, text: string, say: string, until?: Until): Step => step(say, { do: 'select', t, text }, until);
@@ -24,6 +25,7 @@ export const go = {
   hover: (t: string): Action => ({ do: 'hover', t }),
   type: (t: string, text: string): Action => ({ do: 'type', t, text }),
   typeEnter: (t: string, text: string): Action => ({ do: 'type', t, text, enter: true }),
+  write: (t: string, text: string): Action => ({ do: 'write', t, text }),
   press: (keys: string, t?: string): Action => ({ do: 'press', keys, ...(t && { t }) }),
   drag: (t: string, to: string): Action => ({ do: 'drag', t, to }),
   select: (t: string, text: string): Action => ({ do: 'select', t, text }),

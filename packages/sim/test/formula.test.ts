@@ -59,7 +59,7 @@ describe('functions', () => {
   const list = { A1: 'Flour', A2: 'Yeast', A3: 'Flour', A4: 'Salt', B1: '10', B2: '4', B3: '6', B4: 'none' };
   it.each([
     ['=SUM(B1:B4)', 20], ['=AVERAGE(B1:B3)', 20 / 3], ['=MIN(B1:B4)', 4], ['=MAX(B1:B4)', 10], ['=COUNT(B1:B4)', 3], ['=COUNTA(B1:B5)', 4], ['=COUNTBLANK(B1:B5)', 1],
-    ['=MEDIAN(B1:B3)', 6], ['=SUMIF(A1:A4,"Flour",B1:B4)', 16], ['=COUNTIF(A1:A4,"flour")', 2], ['=COUNTIF(B1:B4,">5")', 2], ['=COUNTIF(A1:A4,"*a*")', 2],
+    ['=MEDIAN(B1:B3)', 6], ['=LARGE(B1:B3,1)-MAX(B1:B3)', 0], ['=SMALL(B1:B3,1)-MIN(B1:B3)', 0], ['=SUMIF(A1:A4,"Flour",B1:B4)', 16], ['=COUNTIF(A1:A4,"flour")', 2], ['=COUNTIF(B1:B4,">5")', 2], ['=COUNTIF(A1:A4,"*a*")', 2],
     ['=AVERAGEIF(A1:A4,"Flour",B1:B4)', 8], ['=SUMIFS(B1:B4,A1:A4,"Flour",B1:B4,">6")', 10], ['=VLOOKUP("Yeast",A1:B4,2,FALSE)', 4],
     ['=VLOOKUP("Rye",A1:B4,2,FALSE)', '#N/A'], ['=VLOOKUP("Yeast",A1:B4,3,FALSE)', '#REF!'], ['=XLOOKUP("Salt",A1:A4,B1:B4)', 'none'], ['=XLOOKUP("Rye",A1:A4,B1:B4,"not found")', 'not found'],
     ['=INDEX(B1:B4,MATCH("Yeast",A1:A4,0))', 4], ['=IF(B1>5,"many","few")', 'many'], ['=IF(B2>5,"many")', false], ['=IFERROR(1/0,"check")', 'check'], ['=IF(TRUE,1,1/0)', 1],

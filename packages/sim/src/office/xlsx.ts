@@ -119,10 +119,11 @@ export function readXlsx(data: Uint8Array): XlsxResult {
       if (type === 'drawing') {
         for (const chart of relations(files, target).values()) {
           if (chart.type !== 'chart') continue;
-          const xml = parseXml(text(files, chart.target));
-          const kind = all(xml, 'c:pieChart').length ? 'pie' : all(xml, 'c:lineChart').length ? 'line' : 'column';
-          const refs = all(xml, 'c:f').map((f) => textOf(f).split('!').at(-1)?.replaceAll('$', '') ?? '');
-          const title = all(xml, 'c:title')[0];
+          // Excel writes c:title, some other programs write title.
+          const xml = parseXml(text(files, chart.target).replace(/(<\/?)c:/g, '$1'));
+          const kind = all(xml, 'pieChart').length ? 'pie' : all(xml, 'lineChart').length ? 'line' : 'column';
+          const refs = all(xml, 'f').map((f) => textOf(f).split('!').at(-1)?.replaceAll('$', '') ?? '');
+          const title = all(xml, 'title')[0];
           sheet.charts.push({ id: chart.target, kind, range: refs.at(-1) ?? '', title: title ? all(title, 'a:t').map(textOf).join('') : '', at: { col: 0, row: 0 } });
         }
       }

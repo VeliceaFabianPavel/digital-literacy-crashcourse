@@ -132,6 +132,8 @@ export function Page({ id, data, look, clearLook, setCell }: PageProps) {
       if (!s?.anchorNode || !el.contains(s.anchorNode)) return;
       const from = pointIn(el, s.anchorNode, s.anchorOffset);
       const to = pointIn(el, s.focusNode, s.focusOffset);
+      // Without the real focus, as in a demonstration, nobody moves this selection along when letters are typed.
+      if (from && to && document.activeElement !== el) s.removeAllRanges();
       const w = store.get().windows.find((x) => x.id === id);
       if (!from || !to || w?.app !== 'word' || same(w.data.sel, { from, to })) return;
       clearLook();

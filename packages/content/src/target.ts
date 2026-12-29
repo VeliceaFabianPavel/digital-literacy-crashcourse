@@ -20,10 +20,12 @@ export function findTarget(name: string, root: ParentNode = document): HTMLEleme
 
 /** Can he click it, or does another window lie on top of it? */
 export function isReachable(el: HTMLElement): boolean {
-  const box = el.getBoundingClientRect();
+  const place = el.getBoundingClientRect();
   const points = [[0.5, 0.5], [0.15, 0.5], [0.85, 0.5]] as const;
   return points.some(([x, y]) => {
-    const hit = document.elementFromPoint(box.left + box.width * x, box.top + box.height * y);
-    return hit !== null && (el.contains(hit) || hit.contains(el));
+    const hit = document.elementFromPoint(place.left + place.width * x, place.top + place.height * y);
+    // The open box of a spreadsheet lies over its cell and belongs to it.
+    const box = hit?.closest<HTMLElement>('[data-for]')?.dataset.for === el.dataset.t;
+    return hit !== null && (box || el.contains(hit) || hit.contains(el));
   });
 }

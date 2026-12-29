@@ -5,7 +5,7 @@
 - [x] Phase 2: desktop, windows, Start, File Explorer, Notepad, Settings
 - [x] Phase 3: teaching engine, day 1, first practice file with its check
 - [x] Phase 4: browser, email, meeting, chat; days 2 and 3
-- [ ] Phase 5: word processor and spreadsheet; day 4
+- [x] Phase 5: word processor and spreadsheet; day 4 with its three practice files
 - [ ] Phase 6: security and AI; days 5 and 6
 - [ ] Phase 7: troubleshooting and final assessment
 - [ ] Phase 8: all practice files and the mentor handbook

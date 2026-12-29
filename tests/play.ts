@@ -57,6 +57,7 @@ export async function act(page: Page, action: Action): Promise<void> {
     }
     return page.keyboard.press(keysOf(action.keys));
   }
+  if (action.do === 'write') return page.keyboard.type(action.text);
   if (action.do === 'select') {
     const el = await find(page, action.t);
     const ends = await el.evaluate((node, words) => {

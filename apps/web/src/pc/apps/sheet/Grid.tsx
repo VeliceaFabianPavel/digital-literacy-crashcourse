@@ -219,7 +219,7 @@ export function Grid({ id, data, sheet, results, shown, refs, editor, scroller, 
           })}
           {sheet.charts.map((c) => <ChartBox key={c.id} id={id} chart={c} sheet={sheet} results={results} shown={shown} plan={plan} chosen={chosen === c.id} choose={choose} />)}
           {error && <ErrorSign key={data.cell} text={`${error}: ${ERROR_HELP[error]}`} style={{ left: Math.max(0, box({ from: active, to: active }).left - 26), top: box({ from: active, to: active }).top - 1 }} />}
-          <div className={css.editor} style={{ left: box({ from: active, to: active }).left, top: box({ from: active, to: active }).top, minWidth: box({ from: active, to: active }).width }}>{editor}</div>
+          <div className={css.editor} data-for={`cell:${data.cell}`} style={{ left: box({ from: active, to: active }).left, top: box({ from: active, to: active }).top, minWidth: box({ from: active, to: active }).width }}>{editor}</div>
           {filter !== null && heads && <div className={css.filterPlace} style={{ left: Math.max(0, (plan.left[filter + 1] ?? 0) - 230), top: (plan.top[heads.from.row + 1] ?? 0) + 2 }}><FilterBox key={filter} id={id} sheet={sheet} col={filter} results={results} shown={shown} close={() => setFilter(null)} /></div>}
         </div>
       </div>

@@ -138,6 +138,8 @@ const FUNCTIONS: Record<string, Fn> = {
     const mid = Math.floor(n.length / 2);
     return n.length % 2 ? (n[mid] ?? 0) : ((n[mid - 1] ?? 0) + (n[mid] ?? 0)) / 2;
   },
+  LARGE: (a) => numbers(a.slice(0, 1)).sort((x, y) => y - x)[num(a, 1) - 1] ?? fail('#NUM!'),
+  SMALL: (a) => numbers(a.slice(0, 1)).sort((x, y) => x - y)[num(a, 1) - 1] ?? fail('#NUM!'),
   COUNT: (a) => a.flatMap(cells).filter((v) => typeof v === 'number').length,
   COUNTA: (a) => a.flatMap(cells).filter((v) => v !== null).length,
   COUNTBLANK: (a) => a.flatMap(cells).filter((v) => v === null || v === '').length,

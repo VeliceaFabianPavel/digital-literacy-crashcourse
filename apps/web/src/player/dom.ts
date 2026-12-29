@@ -85,7 +85,7 @@ export function selectWords(block: HTMLElement, words: string): boolean {
     }
     at += length;
   }
-  block.closest<HTMLElement>('[contenteditable="true"]')?.focus({ preventScroll: true });
+  focusNear(block);
   const selection = window.getSelection();
   selection?.removeAllRanges();
   selection?.addRange(range);
@@ -148,6 +148,12 @@ export async function perform(action: Action, screen: HTMLElement, desk: ParentN
       pressKeys('Enter', screen);
       return;
     }
+    case 'write':
+      for (const letter of action.text) {
+        setValue(el, letter);
+        await sleep(pace / 3);
+      }
+      return;
     case 'select':
       selectWords(el, action.text);
       return;

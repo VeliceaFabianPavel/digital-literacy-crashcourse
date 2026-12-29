@@ -17,6 +17,16 @@ export function ticks(max: number, min = 0): number[] {
 }
 
 const cut = (text: string, room: number) => (text.length > room ? `${text.slice(0, Math.max(1, room - 1))}…` : text);
+/** A long label goes on up to three lines, as "Harbour / Street / Bakery". */
+export function wrap(label: string, room: number): string[] {
+  const parts: string[] = [];
+  for (const word of label.split(' ')) {
+    const last = parts.at(-1);
+    if (last !== undefined && (`${last} ${word}`.length <= room || parts.length === 3)) parts[parts.length - 1] = `${last} ${word}`;
+    else parts.push(word);
+  }
+  return parts.map((part) => cut(part, room));
+}
 const number = (n: number) => (Math.abs(n) >= 1000 ? n.toLocaleString('en-GB', { maximumFractionDigits: 2 }) : formatGeneral(n));
 
 function Legend({ names, y }: { names: string[]; y: number }) {
@@ -56,17 +66,18 @@ function Plot({ kind, data }: { kind: 'column' | 'line'; data: ChartData }) {
   const all = series.flatMap((s) => s.values);
   const lines = ticks(Math.max(0, ...all), Math.min(0, ...all));
   const [low, high] = [lines[0] ?? 0, lines.at(-1) ?? 1];
-  const bottom = CHART.h - BOX.bottom - (series.length > 1 ? 18 : 0);
   const width = CHART.w - BOX.left - BOX.right;
+  const every = Math.ceil(labels.length / 12);
+  const under = labels.map((l) => wrap(l, Math.floor((width / Math.max(1, labels.length)) * every / 5.4)));
+  const bottom = CHART.h - BOX.bottom - (series.length > 1 ? 18 : 0) - (Math.max(1, ...under.map((l) => l.length)) - 1) * 12;
   const y = (n: number) => bottom - ((n - low) / (high - low)) * (bottom - BOX.top);
   const slot = width / Math.max(1, labels.length);
   const bar = Math.min(24, (slot * 0.68) / Math.max(1, series.length));
   const middle = (i: number) => BOX.left + slot * (i + 0.5);
-  const every = Math.ceil(labels.length / 12);
   return (
     <>
       {lines.map((n) => <g key={n}><line x1={BOX.left} x2={CHART.w - BOX.right} y1={y(n)} y2={y(n)} stroke={n === 0 ? '#8a8a8a' : '#e0e0e0'} /><text x={BOX.left - 6} y={y(n) + 4} textAnchor="end">{number(n)}</text></g>)}
-      {labels.map((label, i) => i % every === 0 && <text key={i} x={middle(i)} y={bottom + 15} textAnchor="middle">{cut(label, Math.floor((slot * every) / 6))}</text>)}
+      {under.map((parts, i) => i % every === 0 && <text key={i} textAnchor="middle">{parts.map((part, k) => <tspan key={k} x={middle(i)} y={bottom + 15 + k * 12}>{part}</tspan>)}</text>)}
       {series.map((s, k) => {
         const color = COLORS[k % COLORS.length];
         const tip = (i: number) => <title>{`Series "${s.name}" Point "${labels[i]}" Value: ${number(s.values[i] ?? 0)}`}</title>;

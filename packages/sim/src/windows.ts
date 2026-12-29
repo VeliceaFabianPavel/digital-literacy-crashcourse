@@ -243,7 +243,7 @@ export function openNode(pc: Pc, node: FsNode, screen = DEFAULT_SCREEN): void {
     return;
   }
   if (content.type === 'text') openApp(pc, 'notepad', { file: id, text: content.text, saved: content.text }, screen);
-  if (content.type === 'doc') openApp(pc, 'word', { file: id, doc: content.doc, saved: content.doc }, screen);
+  if (content.type === 'doc') openApp(pc, 'word', { file: id, doc: content.doc, saved: content.doc, panel: content.doc.comments.some((c) => !c.resolved) ? 'comments' : null }, screen);
   if (content.type === 'sheet') openApp(pc, 'sheet', { file: id, book: content.book, saved: content.book }, screen);
   if (content.type === 'pdf' || content.type === 'image') openApp(pc, 'viewer', { file: id }, screen);
   if (content.type === 'zip') openApp(pc, 'explorer', { folder: id }, screen);
