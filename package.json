@@ -19,6 +19,7 @@
     "start": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning apps/server/src/main.ts",
     "invite": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning apps/server/src/invite.ts",
     "backup": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning apps/server/src/backup.ts",
+    "restore": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning apps/server/src/restore.ts",
     "typecheck": "tsc -p tsconfig.json && tsc -p apps/web/src/worker",
     "lint": "biome lint .",
     "test": "vitest run",

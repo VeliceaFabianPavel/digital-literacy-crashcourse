@@ -1,10 +1,11 @@
 import type { CourseEvent } from '@lumen/content/progress';
 import type { FastifyInstance } from 'fastify';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildApp } from '../src/app.ts';
+import { backUp, isLate, restore, untilNight } from '../src/copies.ts';
 import { hashPin } from '../src/secrets.ts';
 import { Store, type Role } from '../src/store.ts';
 
@@ -168,14 +169,34 @@ describe('deleting and copying', () => {
     expect(store.eventsAfter(0).events).toEqual([]);
   });
 
-  it('copies the database while it is open', () => {
-    store.addEvents([event('zip')]);
-    const file = join(folder, 'copy.db');
-    store.copyTo(file);
-    const copy = new Store(file);
-    expect(copy.eventsAfter(0).events).toHaveLength(1);
-    expect(copy.nameOf('mentor')).toBe('Kim');
-    copy.close();
+  it('copies the database while it is open, keeps 30 copies, and knows when the last one is old', () => {
+    const copies = join(folder, 'copies');
+    expect(isLate(copies)).toBe(true);
+    for (let day = 1; day <= 33; day += 1) backUp(store, copies, new Date(Date.UTC(2027, 0, day, 3)));
+    expect(readdirSync(copies)).toHaveLength(30);
+    expect(isLate(copies, new Date(Date.UTC(2027, 1, 3, 2)))).toBe(false);
+    expect(isLate(copies, new Date(Date.UTC(2027, 1, 3, 4)))).toBe(true);
+    expect(untilNight(new Date(2027, 3, 12, 2, 0))).toBe(60 * 60_000);
+    expect(untilNight(new Date(2027, 3, 12, 4, 0))).toBe(23 * 60 * 60_000);
+  });
+
+  it('brings a copy back and keeps the database from before', () => {
+    const [database, copies] = [join(folder, 'course.db'), join(folder, 'copies')];
+    const course = new Store(database);
+    course.invite('mentor', 'Kim', KEYS.mentor, hashes.mentor);
+    course.addEvents([event('zip')]);
+    const copy = backUp(course, copies);
+    course.addEvents([event('usb')]);
+    course.close();
+    const before = restore(copy, database);
+    const [now, old] = [new Store(database), new Store(before)];
+    expect(now.eventsAfter(0).events).toHaveLength(1);
+    expect(now.nameOf('mentor')).toBe('Kim');
+    expect(old.eventsAfter(0).events).toHaveLength(2);
+    now.close();
+    old.close();
+    writeFileSync(join(folder, 'letter.db'), 'This is not a database, only a letter with this name.');
+    expect(() => restore(join(folder, 'letter.db'), database)).toThrow();
   });
 });
 
