@@ -41,7 +41,7 @@ function startData(app: AppId): AppData[AppId] {
     notepad: { file: null, text: '', saved: '' },
     settings: { page: 'home', back: [] },
     browser: { tabs: [{ id: 't1', url: HOME, back: [], forward: [], private: false }], active: 't1', panel: null, typed: null, next: 2 },
-    mail: { folder: 'inbox', open: null, query: '', compose: null, panel: null },
+    mail: { folder: 'inbox', open: null, query: '', compose: null, writing: false, rules: false },
     word: { file: null, doc: blankDoc, saved: blankDoc, undo: [], redo: [], sel: null, tab: 'Home', panel: null, zoom: 100 },
     sheet: { file: null, book: emptyBook(), saved: emptyBook(), undo: [], redo: [], sheet: 0, cell: 'A1', range: 'A1', editing: null, tab: 'Home', panel: null },
     viewer: { file: null, zoom: 100 },

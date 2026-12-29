@@ -3,9 +3,6 @@ import type { FileContent } from './fs.ts';
 export type WebAction =
   | { kind: 'go'; url: string }
   | { kind: 'download'; name: string; file: string }
-  | { kind: 'submit'; form: string }
-  | { kind: 'sign-in'; site: string }
-  | { kind: 'allow'; permission: Permission }
   | { kind: 'fact'; fact: string; say?: string };
 
 export type Permission = 'notifications' | 'location' | 'camera' | 'microphone';
@@ -29,11 +26,9 @@ export type WebBlock =
   | { kind: 'picture'; image: string; alt: string; note?: string }
   | { kind: 'pictures'; items: { id: string; image: string; alt: string; licence: string; by: string; file: string }[] }
   | { kind: 'button'; text: string; action: WebAction; quiet?: boolean }
-  | { kind: 'form'; id: string; fields: Field[]; submit: string; then: string }
-  | { kind: 'signin'; site: string; service: string; fake: boolean; then: string }
-  | { kind: 'alarm'; title: string; lines: string[]; phone: string }
-  | { kind: 'drive' }
-  | { kind: 'account' };
+  | { kind: 'form'; id: string; fields: Field[]; submit: string; next: string }
+  | { kind: 'signin'; site: string; service: string; fake: boolean; next: string }
+  | { kind: 'alarm'; title: string; lines: string[]; phone: string };
 
 export type SiteStyle = 'plain' | 'shop' | 'news' | 'public' | 'blog' | 'forum' | 'reference' | 'service' | 'junk';
 

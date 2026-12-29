@@ -196,3 +196,15 @@ export function reportPhishing(box: Mailbox, id: string): void {
   box.reported.push(id);
   patchMessage(box, id, { folder: 'deleted', read: true });
 }
+
+export const folderName = (id: string): string => FIXED_FOLDERS.find((f) => f.id === id)?.name ?? id;
+
+export const suggest = (box: Mailbox, text: string): Person[] => {
+  const typed = text.split(/[;,]/).at(-1)?.trim().toLowerCase() ?? '';
+  if (!typed) return [];
+  return box.contacts.filter((p) => (p.name.toLowerCase().split(' ').some((w) => w.startsWith(typed)) || p.name.toLowerCase().startsWith(typed)) && p.address !== typed).slice(0, 5);
+};
+
+/** Puts a chosen person in the place of the last thing he typed. */
+export const acceptPerson = (text: string, person: Person): string =>
+  [...text.split(/[;,]/).slice(0, -1).map((t) => t.trim()).filter(Boolean), person.address].map((t) => `${t}; `).join('');

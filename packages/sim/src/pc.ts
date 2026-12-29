@@ -3,7 +3,7 @@ import { emptyMailbox, type Compose, type Mailbox, type Person } from './mail.ts
 import type { Doc, Span } from './doc.ts';
 import type { Book } from './sheet/book.ts';
 import type { CopiedCells } from './sheet/edit.ts';
-import { emptyWeb, type Permission, type Tab, type WebState } from './web.ts';
+import { emptyWeb, type Tab, type WebState } from './web.ts';
 
 export type AppId =
   | 'explorer' | 'notepad' | 'settings' | 'browser' | 'mail' | 'word' | 'sheet' | 'viewer' | 'meet' | 'chat'
@@ -23,7 +23,7 @@ export interface ExplorerData {
 export interface NotepadData { file: string | null; text: string; saved: string }
 export interface SettingsData { page: string; back: string[] }
 export interface BrowserData { tabs: Tab[]; active: string; panel: 'downloads' | 'history' | 'menu' | null; typed: string | null; next: number }
-export interface MailData { folder: string; open: string | null; query: string; compose: Compose | null; panel: 'rules' | 'attach' | null }
+export interface MailData { folder: string; open: string | null; query: string; compose: Compose | null; writing: boolean; rules: boolean }
 export interface WordData {
   file: string | null;
   doc: Doc;
@@ -378,7 +378,3 @@ export function addMinutes(iso: string, minutes: number): string {
   date.setUTCMinutes(date.getUTCMinutes() + minutes);
   return date.toISOString().slice(0, 19);
 }
-
-export const askPermission = (pc: Pc, site: string, permission: Permission, allowed: boolean): void => {
-  pc.web.permissions[site] = { permission, allowed };
-};

@@ -15,3 +15,6 @@ export { cycleAbsolute, shiftFormula, tokenize } from './sheet/parse.ts';
 export { FUNCTION_NAMES } from './sheet/functions.ts';
 export * from './sheet/refs.ts';
 export * from './sheet/values.ts';
+export * from './browser.ts';
+export * from './mailapp.ts';
+export * from './talk.ts';
