@@ -128,3 +128,7 @@ This version has no sign-in and no mentor page. The progress stays in his browse
 2. Open **Actions > GitHub Pages > Run workflow**.
 
 The address is then `https://veliceafabianpavel.github.io/digital-literacy-crashcourse/`. For another repository name or your own domain, set `BASE_PATH`, for example `BASE_PATH=/ npm run build:static`. The workflow takes the name of the repository by itself.
+
+Your account has its own domain, so GitHub sends visitors on to `infinity-atom.me/digital-literacy-crashcourse/`. Give him the address with `https://` in front. Without `https` a browser does not let the course work offline, so the course changes to `https` by itself.
+
+After a change on `main`, run the workflow again. If the source under **Settings > Pages** is a branch, GitHub also publishes the plain files of the repository after each push, and the course is gone until the next run.
