@@ -1,4 +1,4 @@
-import { emptyFs, type Fs, type Sort } from './fs.ts';
+import { emptyFs, type Fs, type FsNode, type Sort } from './fs.ts';
 import { emptyMailbox, type Compose, type Mailbox, type Person } from './mail.ts';
 import type { Doc, Span } from './doc.ts';
 import type { Book } from './sheet/book.ts';
@@ -106,7 +106,7 @@ export type Dialog =
   | { kind: 'extension'; id: string; name: string }
   | { kind: 'note'; title: string; text: string; icon: 'info' | 'warning' | 'error' }
   | { kind: 'confirm-delete'; ids: string[] | null }
-  | { kind: 'save-as'; win: string; name: string; folder: string; type: 'same' | 'pdf' }
+  | { kind: 'save-as'; win: string; name: string; folder: string; type: 'same' | 'pdf'; replace: boolean; close?: boolean }
   | { kind: 'open'; win: string; folder: string; filter: string[]; pick: string | null; purpose: 'open' | 'attach' | 'ask' }
   | { kind: 'print'; win: string; printer: string; copies: number }
   | { kind: 'properties'; id: string }
@@ -167,6 +167,8 @@ export interface System {
   updates: string[];
   storage: { total: number; items: { id: string; name: string; gb: number; clean: boolean }[]; picked: string[] };
   startup: { id: string; name: string; on: boolean; impact: 'High' | 'Medium' | 'Low' }[];
+  /** Programs that use the processor, for Task Manager. */
+  load: { id: string; name: string; cpu: number; memory: number }[];
   privacy: Record<'camera' | 'microphone' | 'location', { on: boolean; apps: Record<string, boolean> }>;
   signIn: { pin: boolean; passkeys: string[]; requireSignIn: 'Never' | 'When PC wakes up from sleep' };
   extensions: boolean;
@@ -232,6 +234,8 @@ export interface Shell {
   hint: string | null;
 }
 
+export type DeskItem = 'usb' | 'printer' | 'router' | 'phone';
+
 export type Clipboard =
   | { kind: 'files'; ids: string[]; cut: boolean }
   | { kind: 'text'; text: string }
@@ -248,11 +252,16 @@ export interface Pc {
   nextWin: number;
   topZ: number;
   shell: Shell;
+  /** The files on the desktop: what is selected and which name he is typing. */
+  desktop: { selected: string[]; anchor: string | null; renaming: string | null };
+  /** Things on the desk beside the PC that he can touch in this task. */
+  desk: DeskItem[];
   dialog: Dialog | null;
   clipboard: Clipboard | null;
   notices: Notice[];
   system: System;
-  usb: { plugged: boolean; writing: string[]; ejected: boolean };
+  /** `shelf` keeps what was on the stick when he pulled it out. */
+  usb: { plugged: boolean; writing: string[]; ejected: boolean; shelf: Record<string, FsNode> };
   mail: Mailbox;
   web: WebState;
   shares: Record<string, Share>;
@@ -285,6 +294,8 @@ export function newPc(now: string, owner: Person, pinned: AppId[]): Pc {
     nextWin: 1,
     topZ: 1,
     shell: emptyShell(),
+    desktop: { selected: [], anchor: null, renaming: null },
+    desk: [],
     dialog: null,
     clipboard: null,
     notices: [],
@@ -323,6 +334,7 @@ export function newPc(now: string, owner: Person, pinned: AppId[]): Pc {
         { id: 'deals', name: 'Deal Finder Helper', on: true, impact: 'High' },
         { id: 'security', name: 'Windows Security notification icon', on: true, impact: 'Low' },
       ],
+      load: [],
       privacy: {
         camera: { on: true, apps: { Meetings: true, 'Deal Finder': false } },
         microphone: { on: true, apps: { Meetings: true, 'Deal Finder': true } },
@@ -332,7 +344,7 @@ export function newPc(now: string, owner: Person, pinned: AppId[]): Pc {
       extensions: false,
       installed: ['Browser', 'Calculator', 'Deal Finder', 'Mail', 'Maps', 'Meetings', 'Notepad', 'Snipping Tool', 'Spreadsheet', 'Team chat', 'Tunebox', 'Word processor'],
     },
-    usb: { plugged: false, writing: [], ejected: false },
+    usb: { plugged: false, writing: [], ejected: false, shelf: {} },
     mail: emptyMailbox(owner),
     web: emptyWeb(),
     shares: {},

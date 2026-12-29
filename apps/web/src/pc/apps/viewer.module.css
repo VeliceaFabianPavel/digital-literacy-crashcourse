@@ -1,0 +1,6 @@
+.tools { display: flex; align-items: center; gap: 4px; padding: 4px 10px; background: var(--w-card); border-bottom: 1px solid var(--w-line); font-size: var(--t13); flex: none; }
+.tools button { min-width: 32px; height: 30px; padding: 0 8px; border: 0; border-radius: 4px; background: none; color: inherit; display: inline-flex; gap: 6px; align-items: center; justify-content: center; font: inherit; }
+.tools button:hover { background: var(--w-hover); }
+.stage { flex: 1; min-height: 0; overflow: auto; background: #e4e4e4; padding: 18px; }
+.sheet { width: 640px; min-height: 800px; margin: 0 auto; padding: 52px 58px; background: #fff; box-shadow: 0 1px 5px rgb(0 0 0 / 0.3); }
+.photo { display: block; max-width: 100%; width: 640px; margin: 0 auto; box-shadow: 0 1px 5px rgb(0 0 0 / 0.3); }

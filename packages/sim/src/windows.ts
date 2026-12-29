@@ -129,10 +129,12 @@ export function closeWindow(pc: Pc, id: string): void {
   pc.windows = pc.windows.filter((w) => w.id !== id);
 }
 
+const differs = (a: unknown, b: unknown): boolean => a !== b && JSON.stringify(a) !== JSON.stringify(b);
+
 export function isDirty(w: Win): boolean {
   if (w.app === 'notepad') return w.data.text !== w.data.saved;
-  if (w.app === 'word') return w.data.doc !== w.data.saved;
-  if (w.app === 'sheet') return w.data.book !== w.data.saved;
+  if (w.app === 'word') return differs(w.data.doc, w.data.saved);
+  if (w.app === 'sheet') return differs(w.data.book, w.data.saved);
   if (w.app === 'snip') return !w.data.saved;
   return false;
 }

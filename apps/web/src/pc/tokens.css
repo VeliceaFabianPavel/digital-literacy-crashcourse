@@ -1,0 +1,51 @@
+.pc {
+  --ts: 1;
+  --w-font: 'Segoe UI Variable Text', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+  --w-text: #1b1b1b;
+  --w-text-2: #5c5c5c;
+  --w-text-3: #6f6f6f;
+  --w-mica: #f0f3f9;
+  --w-bg: #f3f3f3;
+  --w-layer: #fff;
+  --w-card: #fbfbfb;
+  --w-line: #e3e3e3;
+  --w-line-strong: #8a8a8a;
+  --w-hover: rgb(0 0 0 / 0.045);
+  --w-press: rgb(0 0 0 / 0.08);
+  --w-accent: #005fb8;
+  --w-accent-hover: #0a6cc7;
+  --w-accent-soft: #d6e8f8;
+  --w-on-accent: #fff;
+  --w-red: #c42b1c;
+  --w-green: #0f7b0f;
+  --w-amber: #9d5d00;
+  --w-shadow: 0 8px 28px rgb(0 0 0 / 0.24), 0 0 1px rgb(0 0 0 / 0.4);
+  --w-shadow-small: 0 4px 14px rgb(0 0 0 / 0.18), 0 0 1px rgb(0 0 0 / 0.35);
+  --t11: calc(11px * var(--ts));
+  --t12: calc(12px * var(--ts));
+  --t13: calc(13px * var(--ts));
+  --t14: calc(14px * var(--ts));
+  --t18: calc(18px * var(--ts));
+  --t20: calc(20px * var(--ts));
+  --t28: calc(28px * var(--ts));
+}
+.pc[data-contrast='true'] {
+  --w-text: #fff;
+  --w-text-2: #fff;
+  --w-text-3: #fff;
+  --w-mica: #000;
+  --w-bg: #000;
+  --w-layer: #000;
+  --w-card: #000;
+  --w-line: #fff;
+  --w-line-strong: #fff;
+  --w-hover: #1aebff33;
+  --w-press: #1aebff55;
+  --w-accent: #1aebff;
+  --w-accent-hover: #7df4ff;
+  --w-accent-soft: #004b52;
+  --w-on-accent: #000;
+  --w-red: #ff8a80;
+  --w-green: #6bff6b;
+  --w-amber: #ffe066;
+}

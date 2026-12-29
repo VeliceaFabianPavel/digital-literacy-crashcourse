@@ -1,0 +1,13 @@
+.page { background: #fff; color: #1b1b1b; font: 14.5px/1.5 Calibri, Carlito, 'Segoe UI', sans-serif; text-align: left; user-select: text; }
+.page p { margin: 0 0 9px; min-height: 1.5em; white-space: pre-wrap; overflow-wrap: break-word; }
+.page .title { font-size: 34px; line-height: 1.2; margin-bottom: 12px; }
+.page .h1 { font-size: 21px; color: #1f4e79; margin: 16px 0 6px; line-height: 1.3; }
+.page .h2 { font-size: 17px; color: #1f4e79; margin: 12px 0 4px; line-height: 1.3; }
+.page .bullet, .page .number { padding-left: 34px; position: relative; margin-bottom: 3px; }
+.page .bullet::before { content: '•'; position: absolute; left: 16px; }
+.page .number::before { content: attr(data-n) '.'; position: absolute; left: 12px; }
+.page table { border-collapse: collapse; margin: 6px 0 12px; }
+.page td, .page th { border: 1px solid #8a8a8a; padding: 4px 10px; min-width: 60px; font-weight: 400; text-align: left; vertical-align: top; }
+.page tr[data-head] th { font-weight: 700; background: #f0f0f0; }
+.page hr { border: 0; border-top: 1px dashed #8a8a8a; margin: 14px 0; }
+.page svg { width: 260px; height: auto; margin: 6px 0 12px; display: block; }

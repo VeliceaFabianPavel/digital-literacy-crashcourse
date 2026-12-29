@@ -1,0 +1,6 @@
+.menus { display: flex; align-items: center; padding: 3px 6px; background: var(--w-card); border-bottom: 1px solid var(--w-line); font-size: var(--t13); flex: none; }
+.menu { min-height: 30px; padding: 0 10px; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; }
+.menu:hover { background: var(--w-hover); }
+.text { flex: 1; width: 100%; padding: 8px 12px; border: 0; resize: none; background: var(--w-layer); color: var(--w-text); font: calc(15px * var(--ts)) / 1.45 Consolas, 'Cascadia Mono', monospace; user-select: text; }
+.text:focus-visible { outline: 0 !important; }
+.status { display: flex; gap: 22px; min-height: 26px; align-items: center; padding: 0 14px; background: var(--w-mica); border-top: 1px solid var(--w-line); font-size: var(--t12); color: var(--w-text-2); flex: none; }
