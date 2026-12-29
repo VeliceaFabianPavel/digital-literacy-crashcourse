@@ -601,7 +601,7 @@ export const CV_SKILL: Skill = {
     {
       title: 'One page, newest first',
       text: [
-        'An employer looks at a [[CV]] for less than a minute. Help them to find three things: what you do now, what you can do, and how to reach you.',
+        'An employer has many [[CV|CVs]] on the table. Help them to find three things quickly: what you do now, what you can do, and how to reach you.',
         'Begin with your name, your town, your phone and your email. Then come the headings: Work, Skills, School.',
         'Under Work, the newest job is at the top. Write the years, the company and what you did there. "Packed 60 orders a day" says more than "hard-working".',
       ],

@@ -1,5 +1,6 @@
 .search { display: flex; align-items: center; gap: 8px; width: 260px; height: 24px; margin: 5px 10px; padding: 0 10px; background: var(--w-layer); border: 1px solid var(--w-line); border-radius: 4px; }
-.search input { flex: 1; min-width: 0; border: 0; background: none; color: inherit; font: inherit; outline: none; }
+.search input { flex: 1; min-width: 0; border: 0; background: none; color: inherit; font: inherit; }
+:is(.search, .row) input:focus-visible { outline: 0; }
 .search:focus-within { border-color: var(--w-accent); }
 .commands, .answers { display: flex; align-items: center; gap: 2px; padding: 5px 8px; background: var(--w-layer); border-bottom: 1px solid var(--w-line); flex: none; font-size: var(--t13); }
 .command { min-width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 9px; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; white-space: nowrap; }
@@ -54,7 +55,7 @@
 .compose { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .row { position: relative; display: flex; align-items: center; margin: 0 16px; border-bottom: 1px solid var(--w-line); flex: none; }
 .row label { width: 58px; color: var(--w-text-2); }
-.row input { flex: 1; min-width: 0; height: 34px; border: 0; background: none; color: inherit; font: inherit; font-size: var(--t13); outline: none; }
+.row input { flex: 1; min-width: 0; height: 34px; border: 0; background: none; color: inherit; font: inherit; font-size: var(--t13); }
 .row:focus-within { border-bottom-color: var(--w-accent); box-shadow: 0 1px 0 var(--w-accent); }
 .copies { display: flex; justify-content: flex-end; gap: 6px; margin: 2px 16px; min-height: 26px; flex: none; }
 .copies button { min-width: 36px; height: 26px; border: 0; border-radius: 4px; background: none; color: var(--w-accent); font: inherit; }

@@ -1,4 +1,4 @@
-import { nextStep, skillById, type LearnStep, type Question, type Skill } from '@lumen/content';
+import { nextStep, shownOptions, skillById, type LearnStep, type Question, type Skill } from '@lumen/content';
 import { lazy, Suspense, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router';
 import css from '../course/course.module.css';
@@ -60,16 +60,17 @@ function Lesson({ skill }: { skill: Skill }) {
 
 export function QuestionCard({ question, answered, next, nextLabel }: { question: Question; answered: (right: boolean) => void; next: () => void; nextLabel: string }) {
   const [picked, setPicked] = useState<number[]>([]);
-  const right = picked.some((i) => question.options[i]?.right);
+  const options = shownOptions(question);
+  const right = picked.some((i) => options[i]?.right);
   const pick = (i: number) => {
-    if (!picked.length) answered(Boolean(question.options[i]?.right));
+    if (!picked.length) answered(Boolean(options[i]?.right));
     setPicked([...picked, i]);
   };
   return (
     <div className={css.body}>
       <h2>{question.ask}</h2>
       <ul className={css.options}>
-        {question.options.map((o, i) => {
+        {options.map((o, i) => {
           const was = picked.includes(i);
           return (
             <li key={o.text}>

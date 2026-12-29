@@ -1,6 +1,6 @@
 import { basePc } from '../src/base.ts';
 import { describe, expect, it } from 'vitest';
-import { ALL_QUESTIONS, ALL_TASKS, COMPETENCE_IDS, DAYS, FINAL_TASKS, LAST_DAY, REAL_TASKS, SKILLS, startMorning } from '../src/index.ts';
+import { ALL_QUESTIONS, ALL_TASKS, COMPETENCE_IDS, DAYS, FINAL_TASKS, LAST_DAY, REAL_TASKS, shownOptions, SKILLS, startMorning } from '../src/index.ts';
 import { validateContent } from '../src/schema.ts';
 
 describe('the course content', () => {
@@ -13,6 +13,9 @@ describe('the course content', () => {
   });
 
   it('asks a question for every area', () => {
+    const places = ALL_QUESTIONS.filter((q) => q.options.length === 3).map((q) => shownOptions(q).findIndex((o) => o.right));
+    for (const place of [0, 1, 2]) expect(places.filter((p) => p === place).length, `right answers in place ${place + 1}`).toBeGreaterThan(places.length / 4);
+    for (const q of ALL_QUESTIONS) expect(new Set(shownOptions(q))).toEqual(new Set(q.options));
     expect(new Set(ALL_QUESTIONS.map((q) => q.competence[0]))).toEqual(new Set(['1', '2', '3', '4', '5']));
   });
 

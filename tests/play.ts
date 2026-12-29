@@ -45,6 +45,28 @@ async function centre(page: Page, name: string): Promise<{ x: number; y: number;
   return { ...at, el };
 }
 
+const inFirefox = (page: Page): boolean => page.context().browser()?.browserType().name() === 'firefox';
+
+/** Types a text. In Firefox, Playwright puts letters such as é into the page without the events of a keyboard, so these are sent by hand. */
+async function type(page: Page, text: string): Promise<void> {
+  if (!inFirefox(page)) return page.keyboard.type(text);
+  for (const part of text.split(/([^\x20-\x7e]+)/)) {
+    if (/^[\x20-\x7e]*$/.test(part)) await page.keyboard.type(part);
+    else {
+      await page.evaluate((letters) => {
+        const el = document.activeElement;
+        if (el instanceof HTMLTextAreaElement || el instanceof HTMLInputElement) {
+          const { value, selectionStart, selectionEnd } = el;
+          const before = value.slice(0, selectionStart ?? value.length) + letters;
+          Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el), 'value')?.set?.call(el, before + value.slice(selectionEnd ?? value.length));
+          el.setSelectionRange(before.length, before.length);
+          el.dispatchEvent(new InputEvent('input', { bubbles: true, data: letters, inputType: 'insertText' }));
+        } else el?.dispatchEvent(new InputEvent('beforeinput', { bubbles: true, cancelable: true, data: letters, inputType: 'insertText' }));
+      }, part);
+    }
+  }
+}
+
 /** Does one action with the real mouse and keyboard. */
 export async function act(page: Page, action: Action): Promise<void> {
   if (action.do === 'wait') return page.waitForTimeout(action.ms);
@@ -59,7 +81,7 @@ export async function act(page: Page, action: Action): Promise<void> {
     }
     return page.keyboard.press(keysOf(action.keys));
   }
-  if (action.do === 'write') return page.keyboard.type(action.text);
+  if (action.do === 'write') return type(page, action.text);
   if (action.do === 'select') {
     const el = await find(page, action.t);
     const ends = await el.evaluate((node, words) => {
@@ -95,7 +117,7 @@ export async function act(page: Page, action: Action): Promise<void> {
     case 'double':
       await page.mouse.dblclick(x, y);
       // Firefox gets two single clicks from Playwright and never a double-click, also on an empty page. The event is sent by hand there.
-      if (page.context().browser()?.browserType().name() === 'firefox') await page.evaluate(([left = 0, top = 0]) => document.elementFromPoint(left, top)?.dispatchEvent(new MouseEvent('dblclick', { bubbles: true, clientX: left, clientY: top })), [x, y]);
+      if (inFirefox(page)) await page.evaluate(([left = 0, top = 0]) => document.elementFromPoint(left, top)?.dispatchEvent(new MouseEvent('dblclick', { bubbles: true, clientX: left, clientY: top })), [x, y]);
       return;
     case 'right':
       return page.mouse.click(x, y, { button: 'right' });
@@ -106,7 +128,7 @@ export async function act(page: Page, action: Action): Promise<void> {
       // In a document he writes at the end of the line, in a spreadsheet over the old text of the cell.
       if (action.t.startsWith('line:')) await page.keyboard.press('End');
       else if (!action.t.startsWith('cell:')) await page.keyboard.press(action.add ? 'Control+End' : 'Control+a');
-      await page.keyboard.type(action.text);
+      await type(page, action.text);
       if (action.enter) await page.keyboard.press('Enter');
       return;
     case 'slide':

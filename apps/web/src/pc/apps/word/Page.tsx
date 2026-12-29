@@ -106,6 +106,7 @@ export function Page({ id, data, look, clearLook, setCell }: PageProps) {
   const [focused, setFocused] = useState(false);
   const [drawn, setDrawn] = useState(0);
   const lastTyped = useRef(0);
+  const pointing = useRef(false);
   const { sel } = data;
   const edit = (make: (d: Doc, s: Span) => Edit, goesOn = false) => store.update((pc) => editWord(pc, id, make, goesOn));
 
@@ -119,6 +120,7 @@ export function Page({ id, data, look, clearLook, setCell }: PageProps) {
   // React must not change the text while the browser does, so every key is answered here.
   const latest = useRef(type);
   latest.current = type;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a page that was drawn again is a new element
   useEffect(() => {
     const el = root.current;
     if (!el) return;
@@ -153,6 +155,7 @@ export function Page({ id, data, look, clearLook, setCell }: PageProps) {
     };
     // Accents and other alphabets write into the page first. The page is drawn again when the letter is ready.
     const composed = (e: CompositionEvent) => {
+      if (e.target !== el) return;
       latest.current(e.data);
       setDrawn((n) => n + 1);
     };
@@ -172,6 +175,18 @@ export function Page({ id, data, look, clearLook, setCell }: PageProps) {
       const job = jobs[e.key];
       if (job && !e.ctrlKey) run(job);
     };
+    // The mouse decides where the cursor goes. Until its button is up, the text is not drawn again: Firefox would lose the place that was hit.
+    const down = () => {
+      if (document.activeElement === el) return;
+      pointing.current = true;
+      window.addEventListener('pointerup', up, { once: true });
+    };
+    const up = () => {
+      moved();
+      pointing.current = false;
+      setFocused(document.activeElement === el);
+    };
+    el.addEventListener('pointerdown', down);
     el.addEventListener('click', clicked);
     el.addEventListener('keydown', pressed);
     el.addEventListener('beforeinput', before);
@@ -179,6 +194,8 @@ export function Page({ id, data, look, clearLook, setCell }: PageProps) {
     el.addEventListener('compositionend', composed);
     document.addEventListener('selectionchange', moved);
     return () => {
+      window.removeEventListener('pointerup', up);
+      el.removeEventListener('pointerdown', down);
       el.removeEventListener('click', clicked);
       el.removeEventListener('keydown', pressed);
       el.removeEventListener('beforeinput', before);
@@ -186,7 +203,7 @@ export function Page({ id, data, look, clearLook, setCell }: PageProps) {
       el.removeEventListener('compositionend', composed);
       document.removeEventListener('selectionchange', moved);
     };
-  }, [store, id, clearLook, setCell]);
+  }, [store, id, clearLook, setCell, drawn]);
 
   /** Nothing lies over this window, so the keyboard belongs to the text. */
   const ready = usePc((pc) => !pc.shell.menu && !pc.dialog && !pc.shell.start && pc.topZ === win(pc, id)?.z);
@@ -201,10 +218,11 @@ export function Page({ id, data, look, clearLook, setCell }: PageProps) {
     if (!from || !to || !now) return;
     if (now.anchorNode !== from.node || now.anchorOffset !== from.offset || now.focusNode !== to.node || now.focusOffset !== to.offset) now.setBaseAndExtent(from.node, from.offset, to.node, to.offset);
   };
+  useLayoutEffect(() => { if (drawn) root.current?.focus({ preventScroll: true }); }, [drawn]);
   // biome-ignore lint/correctness/useExhaustiveDependencies: the cursor goes back to its place whenever the text was drawn again
-  useLayoutEffect(placeCursor, [data.doc, sel, drawn]);
+  useLayoutEffect(placeCursor, [data.doc, sel, drawn, focused]);
 
-  const picked = sel && !focused && !isCaret(sel) ? ordered(sel) : null;
+  const picked = sel && !focused && !pointing.current && !isCaret(sel) ? ordered(sel) : null;
   const marksOf = (b: Extract<Block, { kind: 'p' }>, i: number): Mark[] => {
     const text = blockText(b);
     const writing = focused && sel && isCaret(sel) && sel.from.block === i ? sel.from.offset : -1;
@@ -240,7 +258,7 @@ export function Page({ id, data, look, clearLook, setCell }: PageProps) {
         tabIndex={0}
         data-t="word-page"
         spellCheck={false}
-        onFocus={(e) => { setFocused(e.target === root.current); placeCursor(); }}
+        onFocus={(e) => { if (pointing.current) return; setFocused(e.target === root.current); placeCursor(); }}
         onBlur={() => setFocused(false)}
         onContextMenu={openMenu}
         onDrop={(e) => e.preventDefault()}

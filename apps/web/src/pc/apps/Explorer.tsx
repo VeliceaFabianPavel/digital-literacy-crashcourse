@@ -153,7 +153,7 @@ export default function Explorer({ id }: { id: string }) {
           ))}
         </div>
       )}
-      <div className={data.view === 'large' ? css.grid : data.view === 'list' ? css.columns : undefined}>
+      <div role="listbox" aria-label={title} aria-multiselectable="true" className={data.view === 'large' ? css.grid : data.view === 'list' ? css.columns : undefined}>
         {items.map((n) => <FileItem key={n.id} node={n} place={place} order={order} look={data.view} />)}
       </div>
       {items.length === 0 && <p className={css.empty}>{data.query ? 'No items match your search.' : inBin ? 'The Recycle Bin is empty.' : 'This folder is empty.'}</p>}
@@ -205,9 +205,9 @@ export default function Explorer({ id }: { id: string }) {
         <span className={css.split} />
         <button type="button" className={css.command} aria-label="Cut" title="Cut (Ctrl + X)" data-t="cut" disabled={!one} onClick={run((pc) => toClipboard(pc, data.selected, true))}><Cut16Regular /></button>
         <button type="button" className={css.command} aria-label="Copy" title="Copy (Ctrl + C)" data-t="copy" disabled={!one} onClick={run((pc) => toClipboard(pc, data.selected, false))}><Copy16Regular /></button>
-        <button type="button" className={css.command} aria-label="Paste" title="Paste (Ctrl + V)" data-t="paste" disabled={!canPaste || readOnly} onClick={run((pc) => { paste(pc, data.folder); })}><ClipboardPaste16Regular /></button>
-        <button type="button" className={css.command} aria-label="Rename" title="Rename (F2)" data-t="rename" disabled={!one || inBin} onClick={run((pc) => startRename(pc, place))}><Rename16Regular /></button>
-        <button type="button" className={css.command} aria-label="Share" title="Share" data-t="share" disabled={chosen[0]?.kind !== 'file' || inBin} onClick={run((pc) => { pc.dialog = { kind: 'share', file: data.selected[0] ?? '', access: 'edit', scope: 'anyone', who: '', step: 'main' }; })}><Share16Regular /></button>
+        <button type="button" className={`${css.command} ${css.never}`} aria-label="Paste" title="Paste (Ctrl + V)" data-t="paste" disabled={!canPaste || readOnly} onClick={run((pc) => { paste(pc, data.folder); })}><ClipboardPaste16Regular /></button>
+        <button type="button" className={`${css.command} ${css.never}`} aria-label="Rename" title="Rename (F2)" data-t="rename" disabled={!one || inBin} onClick={run((pc) => startRename(pc, place))}><Rename16Regular /></button>
+        <button type="button" className={`${css.command} ${css.never}`} aria-label="Share" title="Share" data-t="share" disabled={chosen[0]?.kind !== 'file' || inBin} onClick={run((pc) => { pc.dialog = { kind: 'share', file: data.selected[0] ?? '', access: 'edit', scope: 'anyone', who: '', step: 'main' }; })}><Share16Regular /></button>
         <button type="button" className={css.command} aria-label="Delete" title="Delete (Delete)" data-t="delete" disabled={!one} onClick={run((pc) => deleteItems(pc, data.selected, false))}><Delete16Regular /></button>
         <span className={css.split} />
         <Drop t="sort" label="Sort" className={css.command} entries={sortEntries(store, id)}><ArrowSort16Regular /> <span className={css.word}>Sort</span> <ChevronDown16Regular /></Drop>
@@ -238,7 +238,7 @@ export default function Explorer({ id }: { id: string }) {
         >
           <MoreHorizontal16Regular />
         </Drop>
-        <button type="button" className={css.command} style={{ marginLeft: 'auto' }} onClick={notPart('Details pane')}><PanelRight16Regular /> <span className={css.word}>Details</span></button>
+        <button type="button" className={css.command} aria-label="Details" style={{ marginLeft: 'auto' }} onClick={notPart('Details pane')}><PanelRight16Regular /> <span className={css.word}>Details</span></button>
       </div>
       <div className={css.middle}>
         <nav className={css.side} aria-label="Navigation pane">
@@ -255,9 +255,9 @@ export default function Explorer({ id }: { id: string }) {
         <div
           ref={list}
           className={css.files}
-          role="listbox"
+          role="group"
           aria-label={title}
-          aria-multiselectable="true"
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: an empty folder must take the focus, or Ctrl+V does nothing in it
           tabIndex={0}
           data-t="file-area"
           data-drop={readOnly ? undefined : data.folder}
@@ -276,7 +276,7 @@ export default function Explorer({ id }: { id: string }) {
               <p className={css.section}>Quick access</p>
               <div className={css.quickFolders}>{QUICK.flatMap((q) => fs.nodes[q] ?? []).map(folderButton)}</div>
               <p className={css.section}>Recent</p>
-              {items.map((n) => <FileItem key={n.id} node={n} place={place} order={order} look="details" />)}
+              <div role="listbox" aria-label="Recent" aria-multiselectable="true">{items.map((n) => <FileItem key={n.id} node={n} place={place} order={order} look="details" />)}</div>
             </>
           ) : data.folder === 'thispc' && !data.query ? (
             <>

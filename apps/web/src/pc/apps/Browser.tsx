@@ -99,12 +99,12 @@ export default function Browser({ id }: { id: string }) {
   return (
     <>
       <TitleBar id={id}>
-        <div className={css.tabs} role="tablist" aria-label="Tabs">
+        <div className={css.tabs} role="group" aria-label="Tabs">
           {data.tabs.map((t) => {
             const name = titleFor(t.url, findPage(PAGES, t.url));
             return (
               <div key={t.id} className={css.tab} data-on={t.id === data.active || undefined} data-private={t.private || undefined}>
-                <button type="button" role="tab" aria-selected={t.id === data.active} data-t={`tab:${readAddress(t.url).host}`} title={name} onClick={() => change((d) => Object.assign(d, { active: t.id, typed: null, panel: null }))} onAuxClick={(e) => { if (e.button === 1) shut(t.id); }}>
+                <button type="button" aria-current={t.id === data.active} data-t={`tab:${readAddress(t.url).host}`} title={name} onClick={() => change((d) => Object.assign(d, { active: t.id, typed: null, panel: null }))} onAuxClick={(e) => { if (e.button === 1) shut(t.id); }}>
                   {t.private ? <EyeOff16Regular /> : <Globe16Regular />}<span>{name}</span>
                 </button>
                 <button type="button" className={css.x} aria-label={`Close tab ${name}`} data-t={`close-tab:${readAddress(t.url).host}`} onClick={() => shut(t.id)}><Dismiss12Regular /></button>
@@ -142,7 +142,7 @@ export default function Browser({ id }: { id: string }) {
       </div>
       {web.bookmarks.length > 0 && (
         <nav className={css.bookmarks} aria-label="Bookmarks">
-          {web.bookmarks.map((b) => <button key={b.url} type="button" data-t={`saved:${readAddress(b.url).host}`} title={b.url} onClick={() => go(b.url)}><Star16Regular /> {b.title}</button>)}
+          {web.bookmarks.map((b) => <button key={b.url} type="button" data-t={`saved:${readAddress(b.url).host}`} title={b.url} onClick={() => go(b.url)}><Star16Regular /> <span>{b.title}</span></button>)}
         </nav>
       )}
       <div className={css.stage}>

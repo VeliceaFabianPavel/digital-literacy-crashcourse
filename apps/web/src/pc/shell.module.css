@@ -89,6 +89,7 @@
 .lock time { font-size: 76px; font-weight: 600; line-height: 1; text-align: center; }
 .lock time span { display: block; font-size: 22px; font-weight: 400; margin-top: 10px; }
 .lock form { display: grid; gap: 12px; justify-items: center; }
+.lock button { color: #1b1b1b; }
 .lock input { font: inherit; padding: 6px 12px; border-radius: 4px; border: 1px solid #fff; background: #fff; color: #1b1b1b; }
 .progress { position: absolute; z-index: 7100; left: 50%; top: 30%; translate: -50% 0; width: 380px; padding: 16px 18px; background: var(--w-layer); border: 1px solid var(--w-line); border-radius: 8px; box-shadow: var(--w-shadow); }
 .progressBar { height: 14px; margin-top: 10px; background: #e6e6e6; border: 1px solid #bcbcbc; }

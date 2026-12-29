@@ -6,10 +6,11 @@
 .name { flex: none; max-width: 46%; margin: 0; align-self: center; padding-left: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--t13); }
 .name span { margin-left: 8px; color: var(--w-text-2); font-size: var(--t12); }
 .tabs { display: flex; flex: none; align-items: center; padding: 0 8px; background: var(--w-mica); font-size: var(--t13); overflow: hidden; }
-.tabs > button { position: relative; flex: none; min-height: 30px; padding: 0 10px; border: 0; background: none; color: inherit; font: inherit; }
-.tabs > button:hover { background: var(--w-hover); }
-.tabs > button[aria-selected='true'] { font-weight: 600; }
-.tabs > button[aria-selected='true']::after { content: ''; position: absolute; left: 9px; right: 9px; bottom: 0; height: 3px; background: var(--w-accent); }
+.tabs > div { display: flex; }
+.tabs button { position: relative; flex: none; min-height: 30px; padding: 0 10px; border: 0; background: none; color: inherit; font: inherit; }
+.tabs button:hover { background: var(--w-hover); }
+.tabs button[aria-selected='true'] { font-weight: 600; }
+.tabs button[aria-selected='true']::after { content: ''; position: absolute; left: 9px; right: 9px; bottom: 0; height: 3px; background: var(--w-accent); }
 .tabs > .share { display: flex; align-items: center; gap: 6px; margin-left: auto; min-height: 26px; border-radius: 4px; background: var(--w-accent); color: var(--w-on-accent); }
 .tabs > .share:hover { background: var(--w-accent-hover); }
 .ribbon { display: flex; flex: none; min-height: 72px; margin: 4px 6px; padding: 4px 2px 2px; border: 1px solid var(--w-line); border-radius: 8px; background: var(--w-layer); font-size: var(--t12); }

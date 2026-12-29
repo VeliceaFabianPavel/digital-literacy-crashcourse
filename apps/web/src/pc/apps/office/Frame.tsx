@@ -111,9 +111,11 @@ export function Frame({ id, app, tab, setTab, tabs, ribbon, undo, redo, info, ch
         </div>
       ) : (
         <>
-          <div className={css.tabs} role="tablist" aria-label="Ribbon">
-            <button type="button" role="tab" aria-selected={false} data-t="tab-File" onClick={() => { setPage('info'); setTab('File'); }}>File</button>
-            {tabs.map((t) => <button key={t} type="button" role="tab" aria-selected={tab === t} data-t={`tab-${t}`} onClick={ribbon[t] ? () => setTab(t) : notPart(`The tab ${t}`)}>{t}</button>)}
+          <div className={css.tabs}>
+            <div role="tablist" aria-label="Ribbon">
+              <button type="button" role="tab" aria-selected={false} data-t="tab-File" onClick={() => { setPage('info'); setTab('File'); }}>File</button>
+              {tabs.map((t) => <button key={t} type="button" role="tab" aria-selected={tab === t} data-t={`tab-${t}`} onClick={ribbon[t] ? () => setTab(t) : notPart(`The tab ${t}`)}>{t}</button>)}
+            </div>
             <button type="button" className={css.share} data-t="share-button" onClick={run((pc) => askShare(pc, id))}><Share16Regular /> Share</button>
           </div>
           {/* A click on a button must not take the cursor out of the text. */}

@@ -6,7 +6,7 @@
   color: var(--w-text);
   border: 1px solid rgb(0 0 0 / 0.28);
   border-radius: 8px;
-  overflow: hidden;
+  overflow: clip;
   box-shadow: var(--w-shadow-small);
 }
 .window[data-front] { box-shadow: var(--w-shadow); }

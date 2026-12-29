@@ -18,7 +18,8 @@
 .bar button:disabled { opacity: 0.38; }
 .address { flex: 1; min-width: 0; height: 32px; margin: 0 6px; display: flex; align-items: center; gap: 4px; padding: 0 6px 0 10px; border: 1px solid var(--w-line); border-radius: 16px; background: var(--w-bg); color: var(--w-text); }
 .address:focus-within { border-color: var(--w-accent); box-shadow: inset 0 0 0 1px var(--w-accent); background: var(--w-layer); }
-.address input { flex: 1; min-width: 0; height: 28px; border: 0; background: none; color: inherit; font: inherit; font-size: var(--t13); outline: none; }
+.address input { flex: 1; min-width: 0; height: 28px; border: 0; background: none; color: inherit; font: inherit; font-size: var(--t13); }
+:is(.address, .searchBox) input:focus-visible { outline: 0; }
 .address input::placeholder { color: var(--w-text-2); }
 .address button { min-width: 26px; height: 26px; }
 .address > svg { flex: none; }
@@ -27,6 +28,8 @@
 .private { display: flex; align-items: center; gap: 6px; padding: 0 8px; font-size: var(--t12); }
 .bookmarks { display: flex; gap: 2px; padding: 3px 8px; background: var(--w-layer); border-bottom: 1px solid var(--w-line); overflow: hidden; flex: none; }
 .bookmarks button { display: flex; align-items: center; gap: 6px; max-width: 200px; height: 26px; padding: 0 8px; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; font-size: var(--t12); white-space: nowrap; overflow: hidden; }
+.bookmarks svg { flex: none; }
+.bookmarks span { overflow: hidden; text-overflow: ellipsis; }
 .bookmarks button:hover { background: var(--w-hover); }
 
 .stage { position: relative; flex: 1; min-height: 0; background: #fff; color: #1b1b1b; }
@@ -57,7 +60,7 @@
 .searchBox { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 440px; height: 34px; padding: 0 14px; border: 1px solid #8a8a8a; border-radius: 4px; background: #fff; }
 .searchBox[data-big] { max-width: 540px; height: 46px; }
 .searchBox:focus-within { border-color: #14532d; box-shadow: inset 0 0 0 1px #14532d; }
-.searchBox input { flex: 1; min-width: 0; border: 0; background: none; color: inherit; font: inherit; font-size: var(--t14); outline: none; }
+.searchBox input { flex: 1; min-width: 0; border: 0; background: none; color: inherit; font: inherit; font-size: var(--t14); }
 .results header { display: flex; align-items: center; gap: 20px; padding: 14px 24px; border-bottom: 1px solid #ddd; }
 .results header b { font-size: var(--t20); color: #14532d; }
 .list { max-width: 660px; padding: 14px 24px 40px; font-size: var(--t14); line-height: 1.45; }

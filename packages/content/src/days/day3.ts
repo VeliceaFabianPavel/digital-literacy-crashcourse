@@ -611,7 +611,7 @@ const meetAgain: Task = {
   ],
   other: [go.click('task:meet'), go.click('join'), go.click('meet-hand'), go.click('meet-mic'), go.typeEnter('meet-chat-text', 'thank you all'), go.click('leave')],
   wrong: { act: [go.click('task:meet'), go.click('meet-mic'), go.click('join'), go.click('meet-hand'), go.typeEnter('meet-chat-text', 'Thank you, bye')], expect: 'still in the meeting' },
-  hints: { question: 'Closing your eyes does not close a meeting. Which button does?', area: 'The red button is at the top right.' },
+  hints: { question: 'The others still see and hear you. Which button ends the meeting for you?', area: 'The red button is at the top right.' },
   reply: 'I saw your hand. Bye!',
 };
 
@@ -828,7 +828,7 @@ export const DAY3: Skill[] = [
           'Switch the microphone off when you do not speak. This is called [[mute]]. Then nobody hears your phone or your keyboard.',
           'You can also write in the chat, or raise your hand with a button.',
           'With "Share" the others see something from your PC. Share one window, not the entire screen. Otherwise everybody reads your messages too.',
-          'At the end, click the red button "Leave". Closing your eyes does not end a meeting.',
+          'At the end, click the red button "Leave". Then the others cannot see or hear you any more.',
         ],
       },
     ],

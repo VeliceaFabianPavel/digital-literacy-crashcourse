@@ -42,6 +42,9 @@
 .gauge i { display: block; height: 100%; background: #26a0da; }
 .gauge i[data-full] { background: #da2626; }
 .status { display: flex; gap: 18px; align-items: center; min-height: 24px; padding: 0 12px; background: var(--w-layer); border-top: 1px solid var(--w-line); font-size: var(--t12); flex: none; }
+@container (max-width: 620px) {
+  .word { display: none; }
+}
 @container (max-width: 960px) {
-  .commands[data-bin] .word { display: none; }
+  .commands[data-bin] :is(.word, .never) { display: none; }
 }

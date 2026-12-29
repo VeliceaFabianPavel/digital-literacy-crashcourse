@@ -25,6 +25,7 @@
 .side form, .chat form { display: flex; gap: 6px; padding: 8px; border-top: 1px solid var(--w-line); }
 .side input, .chat textarea { flex: 1; min-width: 0; height: 34px; padding: 0 10px; border: 1px solid var(--w-line-strong); border-radius: 4px; background: var(--w-layer); color: inherit; font: inherit; font-size: var(--t13); }
 .side form button, .chat form button { width: 36px; border: 0; border-radius: 4px; background: var(--w-accent); color: var(--w-on-accent); display: grid; place-items: center; }
+.chat form button { height: 34px; }
 .picker { position: absolute; right: 12px; top: 66px; z-index: 10; width: 330px; max-height: calc(100% - 78px); overflow: auto; padding: 14px; background: var(--w-layer); color: var(--w-text); border-radius: 8px; box-shadow: var(--w-shadow); }
 .picker h3 { margin: 0 0 8px; font-size: var(--t14); }
 .picker h4 { margin: 10px 0 4px; font-size: var(--t12); }
