@@ -93,7 +93,10 @@ export async function act(page: Page, action: Action): Promise<void> {
       return;
     }
     case 'double':
-      return page.mouse.dblclick(x, y);
+      await page.mouse.dblclick(x, y);
+      // Firefox gets two single clicks from Playwright and never a double-click, also on an empty page. The event is sent by hand there.
+      if (page.context().browser()?.browserType().name() === 'firefox') await page.evaluate(([left = 0, top = 0]) => document.elementFromPoint(left, top)?.dispatchEvent(new MouseEvent('dblclick', { bubbles: true, clientX: left, clientY: top })), [x, y]);
+      return;
     case 'right':
       return page.mouse.click(x, y, { button: 'right' });
     case 'hover':
