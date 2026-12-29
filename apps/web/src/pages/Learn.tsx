@@ -5,6 +5,7 @@ import css from '../course/course.module.css';
 import { courseState, record, useCourse } from '../course/store.ts';
 import { Head, Page, Prose } from '../course/ui.tsx';
 import { KeyCaps } from '../player/parts.tsx';
+import { TooSmall, useWide } from '../player/Workbench.tsx';
 import { t } from '../text/en.ts';
 
 const Practice = lazy(() => import('./Practice.tsx'));
@@ -17,12 +18,13 @@ function Lesson({ skill }: { skill: Skill }) {
   const [params, setParams] = useSearchParams();
   const go = useNavigate();
   const course = useCourse();
+  const wide = useWide();
   const at = Math.min(Math.max(Number(params.get('page') ?? 1), 1), skill.lesson.length);
   const page = skill.lesson[at - 1];
   const last = at === skill.lesson.length;
   const finish = async () => {
     if (!courseState().skills[skill.id]?.lesson) await record({ kind: 'step', skill: skill.id, step: 'lesson' });
-    await go(`/learn/${skill.id}/see`);
+    await go(`/learn/${skill.id}/${wide ? 'see' : 'questions'}`);
   };
   if (!page) return null;
   const done = nextStep(course, skill) === null;
@@ -40,10 +42,11 @@ function Lesson({ skill }: { skill: Skill }) {
             </dl>
           )}
           <div className={css.actions}>
-            {last ? <button type="button" className={css.next} data-next="" onClick={() => void finish()}>{t.learn.watch}</button> : <button type="button" className={css.next} data-next="" onClick={() => setParams({ page: String(at + 1) })}>{t.learn.nextPage}</button>}
+            {last ? <button type="button" className={css.next} data-next="" onClick={() => void finish()}>{wide ? t.learn.watch : t.learn.toQuestions}</button> : <button type="button" className={css.next} data-next="" onClick={() => setParams({ page: String(at + 1) })}>{t.learn.nextPage}</button>}
             {at > 1 && <button type="button" className={css.link} onClick={() => setParams({ page: String(at - 1) })}>{t.learn.backPage}</button>}
           </div>
-          {done && (
+          {!wide && <p className={css.meaning}>{t.small.text}</p>}
+          {done && wide && (
             <div className={css.small}>
               <p className={css.soft}>{t.learn.more}</p>
               <p className={css.actions}>{STEP_NAMES.slice(1).map(([step, name]) => <Link key={step} to={`/learn/${skill.id}/${step}`}>{name}</Link>)}</p>
@@ -103,15 +106,18 @@ function Questions({ skill }: { skill: Skill }) {
 export function Learn() {
   const { skill: id = '', step = 'lesson' } = useParams();
   const go = useNavigate();
+  const wide = useWide();
   const skill = skillById(id);
   if (!skill) return <Navigate to="/" replace />;
   if (step === 'lesson') return <Lesson skill={skill} />;
   if (step === 'questions') return <Questions key={skill.id} skill={skill} />;
   if (step !== 'see' && step !== 'help' && step !== 'alone') return <Navigate to={`/learn/${id}/lesson`} replace />;
+  const toQuestions = <Link className={css.next} to={`/learn/${id}/questions`}>{t.learn.toQuestions}</Link>;
+  if (!wide) return <Page><TooSmall>{toQuestions}</TooSmall></Page>;
   const next = NEXT[step] ?? 'questions';
   return (
     <Suspense fallback={<p style={{ padding: 24 }}>{t.bench.loading}</p>}>
-      <Practice key={`${id}.${step}`} task={step === 'alone' ? skill.alone : skill.practice} day={skill.day} mode={step} leave={() => void go('/')} next={() => void go(`/learn/${id}/${next}`)} small={<Link className={css.next} to={`/learn/${id}/questions`}>{t.learn.toQuestions}</Link>} />
+      <Practice key={`${id}.${step}`} task={step === 'alone' ? skill.alone : skill.practice} day={skill.day} mode={step} leave={() => void go('/')} next={() => void go(`/learn/${id}/${next}`)} />
     </Suspense>
   );
 }

@@ -1,6 +1,6 @@
 import { bestTime, type Task, type TaskMode } from '@lumen/content';
 import type { Pc } from '@lumen/sim';
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { dropThing, getThing, putThing } from '../course/db.ts';
 import { ownLooks, sendToOwnPc } from '../course/own.ts';
 import { courseState, record } from '../course/store.ts';
@@ -22,8 +22,6 @@ interface Props {
   next: () => void;
   skip?: () => void;
   nextLabel?: string;
-  /** What he can do instead on a small screen. */
-  small?: ReactNode;
 }
 
 /** The task that he left in the middle, so that he can go on at the same place. */
@@ -55,7 +53,7 @@ function usePausedBench(task: Task, day: number, mode: PracticeMode): { bench: B
   return ready;
 }
 
-export default function Practice({ task, day, mode, leave, next, skip, nextLabel, small }: Props) {
+export default function Practice({ task, day, mode, leave, next, skip, nextLabel }: Props) {
   const wide = useWide();
   const ready = usePausedBench(task, day, mode);
   const [best] = useState(() => bestTime(courseState(), task.id));
@@ -78,7 +76,7 @@ export default function Practice({ task, day, mode, leave, next, skip, nextLabel
   const bench = ready?.bench;
   const guided = useCallback((pc: Pc) => bench && void finish(bench, pc, { done: true, help: 0, tries: 1, seconds: 0 }), [bench, finish]);
 
-  if (!wide) return <TooSmall>{small}<button type="button" className={css.plain} onClick={leave}>{t.learn.toDay}</button></TooSmall>;
+  if (!wide) return <TooSmall><button type="button" className={css.plain} onClick={leave}>{t.learn.toDay}</button></TooSmall>;
   if (!bench) return null;
   if (mode === 'see') {
     const seen = () => {

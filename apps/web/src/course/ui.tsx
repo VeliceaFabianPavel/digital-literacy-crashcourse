@@ -13,7 +13,7 @@ export function Page({ children, wide = false }: { children: ReactNode; wide?: b
         <Link className={css.mark} to="/">{t.appName}</Link>
         <nav aria-label={t.nav.label}>
           <NavLink to="/" end>{t.nav.today}</NavLink>
-          <NavLink to="/pc">{t.nav.pc}</NavLink>
+          <NavLink className={css.wideOnly ?? ''} to="/pc">{t.nav.pc}</NavLink>
           <NavLink to="/skills">{t.nav.skills}</NavLink>
           <NavLink to="/files">{t.nav.files}</NavLink>
           <NavLink to="/words">{t.nav.words}</NavLink>
